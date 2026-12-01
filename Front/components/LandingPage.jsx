@@ -218,13 +218,6 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant, onOpe
             <span className="block mt-1">고민할 시간에 검증하세요.</span>
           </h1>
 
-          {/* 노란 형광펜 서브 카피 */}
-          <div className="mt-6 flex justify-center">
-            <p className="inline-block text-xl sm:text-2xl font-extrabold text-slate-900 bg-[#FDE047] px-3 py-0.5 rounded-sm shadow-xs">
-              AI 분석은 30초 안팎, 최종 판단은 사람이 합니다.
-            </p>
-          </div>
-
           {/* CTA 버튼 2종 */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <button
@@ -578,7 +571,7 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant, onOpe
           <div className="mt-12 text-center space-y-4">
             <p className="text-base font-bold text-slate-700">
               이 중 하나라도 해당된다면,{' '}
-              <span className="text-[#4F6EF7]">Check-Mate는 팀을 위해 만들어졌습니다.</span>
+              <span className="text-[#4F6EF7]">Check-Mate가 바로 우리 팀에 필요한 도구입니다.</span>
             </p>
             <button
               onClick={() => onEnterWorkspace('evaluator')}
