@@ -22,8 +22,19 @@ import {
   syncPortalSubmissionToDb,
   syncInviteToDb,
   syncCustomJobToDb,
+  deductCreditAtomicDb,
+  syncBatchJobToDb,
+  syncInterviewScheduleToDb,
+  syncBaselineToDb,
+  deleteBaselineFromDb,
+  appendAuditLogToDb,
   hydrateStoresFromSupabase
 } from './supabaseStore.js';
+import {
+  createRoleGuard,
+  buildBaselineFewShotAddendum,
+  registerEnterpriseRoutes
+} from './enterpriseFeatures.js';
 
 dotenv.config();
 
@@ -636,6 +647,12 @@ const handleEvaluation = async (req, res) => {
           message: '다른 기업의 워크스페이스에 대한 평가 권한이 없습니다.'
         });
       }
+      if (String(verified.role || '').toUpperCase() === 'INTERVIEWER') {
+        return res.status(403).json({
+          error: 'ROLE_FORBIDDEN',
+          message: '면접관(Interviewer) 권한은 조회 전용입니다. AI 서류 평가는 관리자 또는 채용 담당자만 실행할 수 있습니다.'
+        });
+      }
     }
 
     const tenantId = requestedTenantId;
@@ -666,6 +683,11 @@ const handleEvaluation = async (req, res) => {
     const cleanText = piiResult.anonymizedText;
 
     try {
+      const baselineAddendum = buildBaselineFewShotAddendum(baselinesStore, tenantId, jobTemplate.id);
+      const combinedAddendum = [buildPromptAddendumFromSettings(promptSettings), baselineAddendum]
+        .filter(Boolean)
+        .join('\n');
+
       // 4-Agent Orchestration Pipeline (Grounding -> Critic -> Supervisor + Interviewer) on Claude.
       // No single-prompt fallback and no fake scores: failures are reported honestly.
       const multiAgentResult = await executeMultiAgentEvaluation({
@@ -673,16 +695,22 @@ const handleEvaluation = async (req, res) => {
         jobTemplate,
         cleanText,
         originalRawText: cleanText,
-        promptAddendum: buildPromptAddendumFromSettings(promptSettings),
+        promptAddendum: combinedAddendum,
         tenantId
       });
 
       let remainingCredit = null;
       if (tenant) {
-        tenant.usedCredit = Math.min(tenant.totalCredit, (Number(tenant.usedCredit) || 0) + 1);
-        remainingCredit = Math.max(0, tenant.totalCredit - tenant.usedCredit);
+        const atomicDb = await deductCreditAtomicDb(tenantId, 1);
+        if (atomicDb && atomicDb.success) {
+          tenant.usedCredit = atomicDb.usedCredit;
+          remainingCredit = atomicDb.remainingCredit;
+        } else {
+          tenant.usedCredit = Math.min(tenant.totalCredit, (Number(tenant.usedCredit) || 0) + 1);
+          remainingCredit = Math.max(0, tenant.totalCredit - tenant.usedCredit);
+          syncTenantToDb(tenant);
+        }
         persistTenants();
-        syncTenantToDb(tenant);
       }
 
       return res.status(200).json({
@@ -1412,7 +1440,9 @@ app.get('/api/v1/billing/history/:tenantId', (req, res) => {
   });
 });
 
-app.post('/api/v1/billing/cancel', (req, res) => {
+const requireAdminGuard = createRoleGuard(verifySsoToken, ['ADMIN']);
+
+app.post('/api/v1/billing/cancel', requireAdminGuard, (req, res) => {
   const tenantId = String(req.body?.tenantId || '').trim();
   const tenant = tenantsStore.get(tenantId);
   if (!tenant) {
@@ -1498,7 +1528,7 @@ app.get('/api/v1/tenants/:tenantId/retention', (req, res) => {
   });
 });
 
-app.patch('/api/v1/tenants/:tenantId/retention', (req, res) => {
+app.patch('/api/v1/tenants/:tenantId/retention', requireAdminGuard, (req, res) => {
   const tenant = tenantsStore.get(req.params.tenantId);
   if (!tenant) return res.status(404).json({ error: 'TENANT_NOT_FOUND', message: '기업 정보를 찾을 수 없습니다.' });
   const days = Number(req.body?.retentionDays);
@@ -1512,7 +1542,7 @@ app.patch('/api/v1/tenants/:tenantId/retention', (req, res) => {
   return res.status(200).json({ success: true, tenantId: tenant.id, retentionDays: days });
 });
 
-app.post('/api/v1/tenants/:tenantId/purge-expired', (req, res) => {
+app.post('/api/v1/tenants/:tenantId/purge-expired', requireAdminGuard, (req, res) => {
   const tenant = tenantsStore.get(req.params.tenantId);
   if (!tenant) return res.status(404).json({ error: 'TENANT_NOT_FOUND', message: '기업 정보를 찾을 수 없습니다.' });
   const now = Date.now();
@@ -1666,7 +1696,7 @@ app.get('/api/v1/tenants/:tenantId/members', (req, res) => {
   return res.status(200).json({ tenantId, members, invites });
 });
 
-app.post('/api/v1/tenants/:tenantId/invites', async (req, res) => {
+app.post('/api/v1/tenants/:tenantId/invites', requireAdminGuard, async (req, res) => {
   const tenantId = String(req.params.tenantId || '').trim();
   const tenant = tenantsStore.get(tenantId);
   if (!tenant) return res.status(404).json({ error: 'TENANT_NOT_FOUND', message: '기업 정보를 찾을 수 없습니다.' });
@@ -1793,6 +1823,76 @@ app.get('/api/v1/system/domain-status', (req, res) => {
   });
 });
 
+// -------------------------------------------------------------
+// [11] Enterprise v2 Stores & Routes (Async Queue, Password Reset,
+//      Interview Scheduler, Hired-Alumni Baselines, Audit Log CSV)
+// -------------------------------------------------------------
+const batchJobsStore = new Map();
+const interviewSchedulesStore = new Map();
+const baselinesStore = new Map();
+const auditLogsStore = [];
+const passwordResetStore = new Map();
+
+function recordAudit({
+  tenantId = 'toss-payments',
+  actorName = '시스템',
+  actorRole = 'SYSTEM',
+  action = 'EVENT',
+  targetName = '',
+  beforeScore = null,
+  afterScore = null,
+  reason = '',
+  metadata = {}
+}) {
+  const entry = {
+    id: `aud_${crypto.randomBytes(6).toString('hex')}`,
+    tenantId: String(tenantId || 'toss-payments').trim(),
+    actorName: String(actorName || '시스템').slice(0, 50),
+    actorRole: String(actorRole || 'SYSTEM').slice(0, 30),
+    action: String(action || 'EVENT').slice(0, 60),
+    targetName: String(targetName || '').slice(0, 120),
+    beforeScore,
+    afterScore,
+    reason: String(reason || '').slice(0, 300),
+    metadata,
+    createdAt: new Date().toISOString()
+  };
+  auditLogsStore.unshift(entry);
+  if (auditLogsStore.length > 2000) auditLogsStore.length = 2000;
+  appendAuditLogToDb(entry).catch(() => {});
+  return entry;
+}
+
+registerEnterpriseRoutes(app, {
+  tenantsStore,
+  usersStore,
+  batchJobsStore,
+  interviewSchedulesStore,
+  baselinesStore,
+  auditLogsStore,
+  passwordResetStore,
+  verifySsoToken,
+  hashPassword,
+  persistUsers,
+  persistTenants,
+  syncUserToDb,
+  syncTenantToDb,
+  syncBatchJobToDb,
+  syncInterviewScheduleToDb,
+  syncBaselineToDb,
+  deleteBaselineFromDb,
+  appendAuditLogToDb,
+  deductCreditAtomicDb,
+  executeMultiAgentEvaluation,
+  isClaudeConfigured,
+  anonymizePII,
+  JOB_TEMPLATES,
+  buildPromptAddendumFromSettings,
+  isMailConfigured,
+  sendMail,
+  recordAudit
+});
+
 // Hydrate from Supabase on server startup when configured
 if (isServerSupabaseEnabled()) {
   hydrateStoresFromSupabase({
@@ -1803,7 +1903,11 @@ if (isServerSupabaseEnabled()) {
     portalSubmissionsStore,
     sharedEvaluationsStore,
     invitesStore,
-    customJobsStore
+    customJobsStore,
+    batchJobsStore,
+    interviewSchedulesStore,
+    baselinesStore,
+    auditLogsStore
   }).then((res) => {
     if (res.hydrated) console.log('✅ Hydrated multi-tenant stores from Supabase PostgreSQL');
   });

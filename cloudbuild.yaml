@@ -34,7 +34,7 @@ steps:
       - '--region=${_REGION}'
       - '--platform=managed'
       - '--allow-unauthenticated'
-      - '--update-env-vars=NODE_ENV=production,CORS_ALLOWED_ORIGINS=${_CORS_ALLOWED_ORIGINS}'
+      - '--update-env-vars=NODE_ENV=production,CORS_ALLOWED_ORIGINS=${_CORS_ALLOWED_ORIGINS},SHARE_API_ENABLED=true'
 
   # Step 3: Build & push frontend with the gateway & Supabase config baked in
   - id: build-frontend

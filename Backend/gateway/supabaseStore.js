@@ -212,6 +212,145 @@ export async function syncCustomJobToDb(job) {
   }
 }
 
+export async function deductCreditAtomicDb(tenantId, amount = 1) {
+  const sb = getServerSupabase();
+  if (!sb || !tenantId) return null;
+  try {
+    const { data, error } = await sb.rpc('deduct_tenant_credit_atomic', {
+      p_tenant_id: tenantId,
+      p_amount: Math.max(1, Number(amount) || 1)
+    });
+    if (error) {
+      console.warn('[SupabaseStore] deductCreditAtomicDb:', error.message);
+      return null;
+    }
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) return null;
+    return {
+      success: Boolean(row.success),
+      remainingCredit: Number(row.remaining_credit) || 0,
+      usedCredit: Number(row.used_credit) || 0,
+      totalCredit: Number(row.total_credit) || 0
+    };
+  } catch (err) {
+    console.warn('[SupabaseStore] deductCreditAtomicDb error:', err.message);
+    return null;
+  }
+}
+
+export async function syncBatchJobToDb(job) {
+  const sb = getServerSupabase();
+  if (!sb || !job?.jobId) return false;
+  try {
+    const { error } = await sb.from('batch_evaluation_jobs').upsert({
+      job_id: job.jobId,
+      tenant_id: job.tenantId,
+      job_template_id: job.jobTemplateId || 'tech_backend',
+      status: job.status || 'queued',
+      total_count: Number(job.totalCount) || 0,
+      completed_count: Number(job.completedCount) || 0,
+      failed_count: Number(job.failedCount) || 0,
+      notify_email: job.notifyEmail || null,
+      notification_sent: Boolean(job.notificationSent),
+      results: job.results || [],
+      errors: job.errors || [],
+      created_by: job.createdBy || null,
+      updated_at: new Date().toISOString(),
+      completed_at: job.completedAt || null
+    }, { onConflict: 'job_id' });
+    if (error) console.warn('[SupabaseStore] syncBatchJobToDb:', error.message);
+    return !error;
+  } catch (err) {
+    console.warn('[SupabaseStore] syncBatchJobToDb error:', err.message);
+    return false;
+  }
+}
+
+export async function syncInterviewScheduleToDb(link) {
+  const sb = getServerSupabase();
+  if (!sb || !link?.scheduleId) return false;
+  try {
+    const { error } = await sb.from('interview_schedule_links').upsert({
+      schedule_id: link.scheduleId,
+      tenant_id: link.tenantId,
+      company_name: link.companyName,
+      candidate_name: link.candidateName,
+      candidate_email: link.candidateEmail || null,
+      job_title: link.jobTitle,
+      duration_minutes: Number(link.durationMinutes) || 45,
+      location: link.location || null,
+      slots: link.slots || [],
+      booked_slot: link.bookedSlot || null,
+      status: link.status || 'open',
+      created_by: link.createdBy || null,
+      booked_at: link.bookedAt || null
+    }, { onConflict: 'schedule_id' });
+    if (error) console.warn('[SupabaseStore] syncInterviewScheduleToDb:', error.message);
+    return !error;
+  } catch (err) {
+    console.warn('[SupabaseStore] syncInterviewScheduleToDb error:', err.message);
+    return false;
+  }
+}
+
+export async function syncBaselineToDb(baseline) {
+  const sb = getServerSupabase();
+  if (!sb || !baseline?.id) return false;
+  try {
+    const { error } = await sb.from('calibration_baselines').upsert({
+      id: baseline.id,
+      tenant_id: baseline.tenantId,
+      title: baseline.title,
+      job_id: baseline.jobId || 'all',
+      target_score: Number(baseline.targetScore) || 88,
+      excerpt: baseline.excerpt,
+      strength_note: baseline.strengthNote || '',
+      created_by: baseline.createdBy || ''
+    }, { onConflict: 'id' });
+    if (error) console.warn('[SupabaseStore] syncBaselineToDb:', error.message);
+    return !error;
+  } catch (err) {
+    console.warn('[SupabaseStore] syncBaselineToDb error:', err.message);
+    return false;
+  }
+}
+
+export async function deleteBaselineFromDb(baselineId) {
+  const sb = getServerSupabase();
+  if (!sb || !baselineId) return false;
+  try {
+    const { error } = await sb.from('calibration_baselines').delete().eq('id', baselineId);
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+export async function appendAuditLogToDb(entry) {
+  const sb = getServerSupabase();
+  if (!sb || !entry?.id) return false;
+  try {
+    const { error } = await sb.from('audit_logs').insert({
+      id: entry.id,
+      tenant_id: entry.tenantId,
+      actor_name: entry.actorName,
+      actor_role: entry.actorRole,
+      action: entry.action,
+      target_name: entry.targetName || '',
+      before_score: typeof entry.beforeScore === 'number' ? entry.beforeScore : null,
+      after_score: typeof entry.afterScore === 'number' ? entry.afterScore : null,
+      reason: entry.reason || '',
+      metadata: entry.metadata || {},
+      created_at: entry.createdAt || new Date().toISOString()
+    });
+    if (error) console.warn('[SupabaseStore] appendAuditLogToDb:', error.message);
+    return !error;
+  } catch (err) {
+    console.warn('[SupabaseStore] appendAuditLogToDb error:', err.message);
+    return false;
+  }
+}
+
 export async function hydrateStoresFromSupabase({
   tenantsStore,
   usersStore,
@@ -220,22 +359,42 @@ export async function hydrateStoresFromSupabase({
   portalSubmissionsStore,
   sharedEvaluationsStore,
   invitesStore,
-  customJobsStore
+  customJobsStore,
+  batchJobsStore,
+  interviewSchedulesStore,
+  baselinesStore,
+  auditLogsStore
 }) {
   const sb = getServerSupabase();
   if (!sb) return { hydrated: false };
   try {
-    const [tenantsRes, usersRes, ordersRes, linksRes, subsRes, sharesRes, invitesRes, jobsRes] =
-      await Promise.all([
-        sb.from('tenants').select('*'),
-        sb.from('users').select('*'),
-        sb.from('billing_orders').select('*'),
-        sb.from('portal_links').select('*'),
-        sb.from('portal_submissions').select('*'),
-        sb.from('shared_evaluation_snapshots').select('*'),
-        sb.from('team_invites').select('*'),
-        sb.from('custom_job_templates').select('*')
-      ]);
+    const [
+      tenantsRes,
+      usersRes,
+      ordersRes,
+      linksRes,
+      subsRes,
+      sharesRes,
+      invitesRes,
+      jobsRes,
+      batchJobsRes,
+      schedulesRes,
+      baselinesRes,
+      auditLogsRes
+    ] = await Promise.all([
+      sb.from('tenants').select('*'),
+      sb.from('users').select('*'),
+      sb.from('billing_orders').select('*'),
+      sb.from('portal_links').select('*'),
+      sb.from('portal_submissions').select('*'),
+      sb.from('shared_evaluation_snapshots').select('*'),
+      sb.from('team_invites').select('*'),
+      sb.from('custom_job_templates').select('*'),
+      batchJobsStore ? sb.from('batch_evaluation_jobs').select('*').limit(100) : Promise.resolve({ data: [] }),
+      interviewSchedulesStore ? sb.from('interview_schedule_links').select('*').limit(200) : Promise.resolve({ data: [] }),
+      baselinesStore ? sb.from('calibration_baselines').select('*').limit(200) : Promise.resolve({ data: [] }),
+      auditLogsStore ? sb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(500) : Promise.resolve({ data: [] })
+    ]);
 
     for (const row of tenantsRes.data || []) {
       tenantsStore.set(row.id, {
@@ -359,6 +518,78 @@ export async function hydrateStoresFromSupabase({
         focusTags: row.focus_tags || [],
         createdAt: row.created_at
       });
+    }
+    if (batchJobsStore) {
+      for (const row of batchJobsRes.data || []) {
+        batchJobsStore.set(row.job_id, {
+          jobId: row.job_id,
+          tenantId: row.tenant_id,
+          jobTemplateId: row.job_template_id,
+          status: row.status,
+          totalCount: row.total_count,
+          completedCount: row.completed_count,
+          failedCount: row.failed_count,
+          notifyEmail: row.notify_email,
+          notificationSent: row.notification_sent,
+          results: row.results || [],
+          errors: row.errors || [],
+          createdBy: row.created_by,
+          createdAt: row.created_at,
+          completedAt: row.completed_at
+        });
+      }
+    }
+    if (interviewSchedulesStore) {
+      for (const row of schedulesRes.data || []) {
+        interviewSchedulesStore.set(row.schedule_id, {
+          scheduleId: row.schedule_id,
+          tenantId: row.tenant_id,
+          companyName: row.company_name,
+          candidateName: row.candidate_name,
+          candidateEmail: row.candidate_email,
+          jobTitle: row.job_title,
+          durationMinutes: row.duration_minutes,
+          location: row.location,
+          slots: row.slots || [],
+          bookedSlot: row.booked_slot,
+          status: row.status,
+          createdBy: row.created_by,
+          createdAt: row.created_at,
+          bookedAt: row.booked_at
+        });
+      }
+    }
+    if (baselinesStore) {
+      for (const row of baselinesRes.data || []) {
+        baselinesStore.set(row.id, {
+          id: row.id,
+          tenantId: row.tenant_id,
+          title: row.title,
+          jobId: row.job_id,
+          targetScore: row.target_score,
+          excerpt: row.excerpt,
+          strengthNote: row.strength_note,
+          createdBy: row.created_by,
+          createdAt: row.created_at
+        });
+      }
+    }
+    if (auditLogsStore) {
+      for (const row of auditLogsRes.data || []) {
+        auditLogsStore.push({
+          id: row.id,
+          tenantId: row.tenant_id,
+          actorName: row.actor_name,
+          actorRole: row.actor_role,
+          action: row.action,
+          targetName: row.target_name,
+          beforeScore: row.before_score,
+          afterScore: row.after_score,
+          reason: row.reason,
+          metadata: row.metadata || {},
+          createdAt: row.created_at
+        });
+      }
     }
     return { hydrated: true };
   } catch (err) {

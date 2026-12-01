@@ -229,3 +229,62 @@ export async function parseCandidateFilesBatch(files, failures = []) {
 
   return results;
 }
+
+/**
+ * Extracts a normalized candidate name key from filenames like:
+ * "홍길동_이력서.pdf", "홍길동_자기소개서.docx", "홍길동-포트폴리오.txt" -> "홍길동"
+ */
+export function extractCandidateGroupKey(filename = '') {
+  const base = String(filename || '')
+    .split('/')
+    .pop()
+    .replace(/\.[^.]+$/, '')
+    .trim();
+  // Strip common Korean/English HR document suffixes
+  const cleaned = base
+    .replace(/[\s_-]*(?:이력서|자기소개서|자소서|경력기술서|포트폴리오|지원서|입사지원서|resume|cv|portfolio|coverletter|최종|수정본|v\d+|\(\d+\))+/gi, '')
+    .replace(/^[\d\s._-]+|[\d\s._-]+$/g, '')
+    .trim();
+  return cleaned || base;
+}
+
+/**
+ * Groups multiple uploaded files belonging to the same candidate (e.g., resume + cover letter + portfolio)
+ * into a single combined candidate document for unified AI evaluation.
+ */
+export function groupCandidateFilesByName(parsedFiles = []) {
+  const groups = new Map();
+
+  for (const item of parsedFiles) {
+    const key = extractCandidateGroupKey(item.filename);
+    const normalizedKey = key.replace(/\s+/g, '').toLowerCase();
+    if (!groups.has(normalizedKey)) {
+      groups.set(normalizedKey, {
+        candidateKey: key,
+        items: []
+      });
+    }
+    groups.get(normalizedKey).items.push(item);
+  }
+
+  return Array.from(groups.values()).map(({ candidateKey, items }) => {
+    if (items.length === 1) {
+      return {
+        ...items[0],
+        candidateNameHint: candidateKey,
+        mergedFiles: [items[0].filename]
+      };
+    }
+    const mergedText = items
+      .map((it, idx) => `=== [첨부문서 ${idx + 1}: ${it.filename}] ===\n${it.extractedText}`)
+      .join('\n\n');
+    return {
+      filename: `${candidateKey} (${items.length}개 파일 통합)`,
+      candidateNameHint: candidateKey,
+      filesize: items.reduce((sum, it) => sum + (Number(it.filesize) || 0), 0),
+      filetype: Array.from(new Set(items.map((it) => it.filetype))).join('+'),
+      extractedText: mergedText,
+      mergedFiles: items.map((it) => it.filename)
+    };
+  });
+}

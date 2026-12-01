@@ -19,6 +19,7 @@ import MailModal from './components/MailModal';
 import BatchMailModal from './components/BatchMailModal';
 import PortalManageModal from './components/PortalManageModal';
 import CandidatePortalPage from './components/CandidatePortalPage';
+import CandidateSchedulePage from './components/CandidateSchedulePage';
 import OnboardingTrackerPanel from './components/OnboardingTrackerPanel';
 import AuthModal from './components/AuthModal';
 import BillingModal from './components/BillingModal';
@@ -27,6 +28,8 @@ import AtsIntegrationModal from './components/AtsIntegrationModal';
 import Footer from './components/Footer';
 import { suggestTemplateId } from './services/notificationService';
 import { logoutSession } from './services/authService';
+import { submitAsyncBatchJob, fetchBatchJobStatus } from './services/batchJobService';
+import { appendAuditLog } from './services/enterpriseComplianceService';
 import SampleBadge from './components/SampleBadge';
 import { isSampleResult, isDemoMockResult } from './utils/sampleResult';
 
@@ -54,10 +57,17 @@ export default function App() {
     return new URLSearchParams(window.location.search).get('portal') || null;
   });
 
+  const [activeScheduleId, setActiveScheduleId] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('schedule') || null;
+  });
+
+  const [activeBatchJob, setActiveBatchJob] = useState(null);
+
   const [showLanding, setShowLanding] = useState(() => {
     if (typeof window === 'undefined') return true;
     const params = new URLSearchParams(window.location.search);
-    return !params.get('share') && !params.get('portal');
+    return !params.get('share') && !params.get('portal') && !params.get('schedule');
   });
   const [activeTab, setActiveTab] = useState('evaluator');
   const [currentJob, setCurrentJob] = useState(JOB_TEMPLATES[0]);
@@ -179,11 +189,36 @@ export default function App() {
     }
   };
 
-  // Batch evaluation handler for multiple uploaded files
+  // Batch evaluation handler for multiple uploaded files (uses server 4-worker async queue when >= 3 candidates)
   const handleBatchAnalyze = async (candidates) => {
     if (!hasPermission('RUN_EVALUATION')) {
       alert(`[권한 제한] 현재 계정(${currentUser.roleTitle})은 서류 업로드 및 AI 평가 가동 권한이 없습니다.`);
       return;
+    }
+
+    // For 3+ candidates, enqueue into non-blocking server 4-worker async queue with completion email!
+    if (candidates.length >= 3) {
+      try {
+        const queued = await submitAsyncBatchJob({
+          tenantId: currentTenant.id,
+          applyJobId: currentJob.id,
+          candidates,
+          notifyEmail: currentUser?.email || '',
+          createdBy: currentUser?.name || '채용 담당자'
+        });
+        if (queued?.job?.jobId) {
+          setActiveBatchJob(queued.job);
+          setToastMessage(queued.message || `${candidates.length}명이 백그라운드 병렬 큐에 등록되었습니다.`);
+          return;
+        }
+      } catch (queueErr) {
+        if (queueErr?.code === 'CREDIT_EXHAUSTED' || queueErr?.status === 402) {
+          setToastMessage('잔여 평가 건수가 모두 소진되었습니다. 요금제를 충전해 주세요.');
+          setBillingModalState({ open: true, planId: null });
+          return;
+        }
+        // Fallback cleanly to client-side sequential evaluation if queue endpoint is unreachable
+      }
     }
 
     setIsAnalyzing(true);
@@ -271,6 +306,18 @@ export default function App() {
     setApplicantList(updatedList);
     saveTenantApplicants(updatedList);
 
+    // Record immutable compliance audit log entry for HITL score calibration
+    appendAuditLog({
+      tenantId: currentTenant.id,
+      actorName: currentUser?.name || '채용 담당자',
+      actorRole: currentUser?.role || 'RECRUITER',
+      action: 'HITL_SCORE_CALIBRATED',
+      targetName: calibratedApplicant.name,
+      beforeScore: originalDraft?.summary?.totalScore ?? null,
+      afterScore: updatedAnalysis?.summary?.totalScore ?? null,
+      reason: calibratedApplicant.reviewerNote
+    }).catch(() => {});
+
     // Persist calibrated data to IndexedDB cache
     try {
       await saveAnalysisToCache(calibratedApplicant.rawText, calibratedApplicant.applyJobId, calibratedApplicant);
@@ -298,6 +345,17 @@ export default function App() {
     setApplicantList(updatedList);
     // Persist to tenant storage (same path as handleSaveHITL) so the rollback survives reload
     saveTenantApplicants(updatedList);
+
+    appendAuditLog({
+      tenantId: currentTenant.id,
+      actorName: currentUser?.name || '채용 담당자',
+      actorRole: currentUser?.role || 'RECRUITER',
+      action: 'HITL_SCORE_REVERTED',
+      targetName: revertedApplicant.name,
+      beforeScore: selectedApplicant.analysis?.summary?.totalScore ?? null,
+      afterScore: originalAnalysis?.summary?.totalScore ?? null,
+      reason: 'AI 원본 점수로 원복'
+    }).catch(() => {});
 
     try {
       await saveAnalysisToCache(revertedApplicant.rawText, revertedApplicant.applyJobId, revertedApplicant);
@@ -549,6 +607,51 @@ export default function App() {
   ];
 
   const showResult = activeTab === 'evaluator' && evalView === 'result' && selectedApplicant;
+
+  // Poll active server-side async batch job and auto-merge completed evaluations
+  useEffect(() => {
+    if (!activeBatchJob?.jobId) return undefined;
+    if (activeBatchJob.status === 'completed' || activeBatchJob.status === 'failed') return undefined;
+    const timer = window.setInterval(async () => {
+      const latest = await fetchBatchJobStatus(activeBatchJob.jobId);
+      if (!latest) return;
+      setActiveBatchJob(latest);
+      if (latest.status === 'completed' || latest.status === 'failed') {
+        window.clearInterval(timer);
+        if (Array.isArray(latest.results) && latest.results.length > 0) {
+          setApplicantList((prev) => {
+            const merged = [
+              ...latest.results,
+              ...prev.filter((a) => !latest.results.some((r) => r.id === a.id))
+            ].sort((a, b) => (b.analysis?.summary?.totalScore || 0) - (a.analysis?.summary?.totalScore || 0));
+            saveTenantApplicants(merged);
+            return merged;
+          });
+          setActiveTab('comparison');
+          setToastMessage(`백그라운드 대량 평가 완료! ${latest.completedCount}/${latest.totalCount}명 결과가 반영되었습니다.`);
+        }
+      }
+    }, 3000);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeBatchJob?.jobId, activeBatchJob?.status]);
+
+  if (activeScheduleId) {
+    return (
+      <CandidateSchedulePage
+        scheduleId={activeScheduleId}
+        onExit={() => {
+          setActiveScheduleId(null);
+          setShowLanding(false);
+          if (typeof window !== 'undefined') {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('schedule');
+            window.history.replaceState({}, '', url.toString());
+          }
+        }}
+      />
+    );
+  }
 
   if (activePortalId) {
     return (
@@ -824,6 +927,46 @@ export default function App() {
           <Footer />
         </main>
       </div>
+
+      {/* 비동기 대량 평가 백그라운드 큐 상태 배너 */}
+      {activeBatchJob && (
+        <div className="fixed right-5 bottom-6 z-[65] w-80 p-3.5 rounded-xl bg-surface border border-accent shadow-xl text-xs space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-fg">
+              {activeBatchJob.status === 'completed'
+                ? '대량 평가 완료'
+                : activeBatchJob.status === 'failed'
+                ? '대량 평가 오류'
+                : '백그라운드 병렬 평가 중 (4-Worker)'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveBatchJob(null)}
+              className="text-fg-subtle hover:text-fg text-[11px]"
+            >
+              닫기
+            </button>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-subtle overflow-hidden">
+            <div
+              className="h-full bg-accent transition-all duration-300"
+              style={{
+                width: `${Math.min(
+                  100,
+                  Math.round((((activeBatchJob.completedCount || 0) + (activeBatchJob.failedCount || 0)) / Math.max(1, activeBatchJob.totalCount || 1)) * 100)
+                )}%`
+              }}
+            />
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-fg-muted">
+            <span>
+              완료 {activeBatchJob.completedCount || 0} / {activeBatchJob.totalCount || 0}명
+              {activeBatchJob.failedCount ? ` (실패 ${activeBatchJob.failedCount})` : ''}
+            </span>
+            {activeBatchJob.notifyEmail && <span className="truncate max-w-[140px]">알림: {activeBatchJob.notifyEmail}</span>}
+          </div>
+        </div>
+      )}
 
       {/* 안내 토스트 (로드맵 기능 등) */}
       {toastMessage && (
