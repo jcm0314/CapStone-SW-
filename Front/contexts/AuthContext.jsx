@@ -159,6 +159,19 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     setIsAuthenticated(false);
+    setAuthToken(null);
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('checkmate_auth_token');
+    }
+  };
+
+  const resetToDemo = () => {
+    setCurrentUser(DEFAULT_USERS.RECRUITER);
+    setIsAuthenticated(true);
+    setAuthToken(null);
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('checkmate_auth_token');
+    }
   };
 
   // RBAC Permission Check Helper
@@ -203,6 +216,7 @@ export function AuthProvider({ children }) {
         loginWorkspaceUser,
         updateProfile,
         logout,
+        resetToDemo,
         hasPermission,
         roles: ROLES
       }}

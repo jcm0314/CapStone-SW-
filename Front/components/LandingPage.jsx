@@ -108,7 +108,7 @@ const TECH_MARQUEE = [
   'Tailwind CSS'
 ];
 
-export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
+export default function LandingPage({ onEnterWorkspace, onSelectApplicant, onOpenAuth, onOpenBilling }) {
   const [selectedSampleId, setSelectedSampleId] = useState('backend');
   const [customInput, setCustomInput] = useState(SAMPLE_PREVIEWS[0].snippet);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -167,10 +167,31 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
             </button>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenBilling?.()}
+              className="hidden sm:inline-flex px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              요금제
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenAuth?.('login')}
+              className="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              로그인
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenAuth?.('signup')}
+              className="hidden sm:inline-flex px-4 py-2 rounded-xl border border-[#4F6EF7] text-[#4F6EF7] hover:bg-blue-50 text-sm font-bold transition-colors cursor-pointer"
+            >
+              회원가입
+            </button>
             <button
               onClick={() => onEnterWorkspace('evaluator')}
-              className="px-5 py-2.5 rounded-xl bg-[#4F6EF7] hover:bg-[#3B5BDB] text-white text-sm font-bold shadow-sm shadow-blue-500/20 transition-all cursor-pointer"
+              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#4F6EF7] hover:bg-[#3B5BDB] text-white text-sm font-bold shadow-sm shadow-blue-500/20 transition-all cursor-pointer"
             >
               무료로 시작하기
             </button>

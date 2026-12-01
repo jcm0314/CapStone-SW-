@@ -14,6 +14,7 @@ export default function CandidatePortalPage({ portalId, onExitPortal }) {
   const [email, setEmail] = useState('');
   const [rawText, setRawText] = useState('');
   const [fileName, setFileName] = useState('');
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [parsing, setParsing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -57,6 +58,10 @@ export default function CandidatePortalPage({ portalId, onExitPortal }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!consentAccepted) {
+      setError('개인정보 수집·이용에 동의해 주셔야 지원서를 제출할 수 있습니다.');
+      return;
+    }
     setSubmitting(true);
     setError('');
     try {
@@ -65,6 +70,7 @@ export default function CandidatePortalPage({ portalId, onExitPortal }) {
         email,
         rawText,
         fileName,
+        consentAccepted: true,
         portalInfo: linkInfo
       });
       setSubmittedRecord(rec);
@@ -198,7 +204,7 @@ export default function CandidatePortalPage({ portalId, onExitPortal }) {
                   <input
                     id="portal-file"
                     type="file"
-                    accept=".pdf,.docx,.txt,.md"
+                    accept=".pdf,.docx,.hwpx,.hwp,.txt,.md"
                     onChange={handleFileChange}
                     className="hidden"
                   />
@@ -216,10 +222,23 @@ export default function CandidatePortalPage({ portalId, onExitPortal }) {
                   rows={10}
                   value={rawText}
                   onChange={(e) => setRawText(e.target.value)}
-                  placeholder="자기소개서 내용을 붙여넣거나 위에서 PDF 파일을 올려 주세요."
+                  placeholder="자기소개서 내용을 붙여넣거나 위에서 PDF·DOCX·한글(HWPX) 파일을 올려 주세요."
                   className="w-full p-3 rounded-lg border border-line bg-surface text-sm text-fg leading-relaxed"
                 />
               </div>
+
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-subtle border border-line text-xs text-fg-muted cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consentAccepted}
+                  onChange={(e) => setConsentAccepted(e.target.checked)}
+                  className="mt-0.5 rounded border-line"
+                />
+                <span>
+                  <strong className="text-fg">[필수] 개인정보 수집·이용 및 블라인드 처리 동의</strong><br />
+                  제출하신 이력서는 채용 전형 목적으로만 사용되며 AI 평가 전 이름·연락처·학교 등이 자동 가려집니다. 채용절차법에 따라 미선발 시 보관 기간 경과 후 자동 파기됩니다.
+                </span>
+              </label>
 
               <button
                 type="submit"

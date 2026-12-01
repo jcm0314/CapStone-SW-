@@ -120,6 +120,24 @@ export const FEATURES = [
     action: { type: 'tab', tab: 'onboarding' }
   },
   {
+    id: 'billing',
+    status: 'ready',
+    icon: 'CreditCard',
+    title: '요금제 · 결제',
+    desc: 'Starter(9.9만)·Pro(29만)·비수기 이용권(3.9만) 결제 및 영수증 관리',
+    keywords: '요금제 결제 구독 충전 카드 토스페이 영수증 billing payment',
+    action: { type: 'modal', modal: 'billing' }
+  },
+  {
+    id: 'team',
+    status: 'ready',
+    icon: 'ShieldCheck',
+    title: '팀원 · 보안 설정',
+    desc: '대표·인사담당자·면접관 초대, 탈락자 자동 파기(30/90/180일), 도메인·SPF/DKIM 점검',
+    keywords: '팀원 초대 권한 보안 자동 파기 채용절차법 개인정보 도메인 spf dkim team',
+    action: { type: 'modal', modal: 'team' }
+  },
+  {
     id: 'ats',
     status: 'ready',
     icon: 'Plug',

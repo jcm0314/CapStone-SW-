@@ -5,6 +5,11 @@
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { extractDocxText } from './docxReader';
+import {
+  extractHwpxText,
+  extractLegacyHwpText,
+  extractZipCandidateFiles
+} from './archiveAndHwpReader';
 
 // 워커·한글 CMap·표준 폰트는 CDN 이 아니라 앱과 같이 배포합니다.
 // (cdnjs 에는 cmaps 가 없어 한글 PDF 가 깨졌음. public/pdfjs 는 scripts/copyPdfAssets.js 가 채움)
@@ -157,6 +162,16 @@ export async function parseCandidateFile(file) {
     if (!extractedText || extractedText.length < 15) {
       throw new Error('DOCX 본문을 읽지 못했습니다. PDF나 TXT로 저장해서 올려 주세요.');
     }
+  } else if (ext === 'hwpx') {
+    extractedText = await extractHwpxText(await file.arrayBuffer());
+    if (!extractedText || extractedText.length < 15) {
+      throw new Error('한글(.hwpx) 본문을 읽지 못했습니다. PDF나 TXT로 저장해서 올려 주세요.');
+    }
+  } else if (ext === 'hwp') {
+    extractedText = extractLegacyHwpText(await file.arrayBuffer());
+    if (!extractedText || extractedText.length < 15) {
+      throw new Error('구형 한글(.hwp) 압축 문서는 브라우저에서 직접 읽기 어렵습니다. 한글에서 .hwpx 또는 .pdf로 저장해 올려 주세요.');
+    }
   } else if (ext === 'doc') {
     throw new Error('예전 Word 형식(.doc)은 읽을 수 없습니다. DOCX나 PDF로 저장해서 올려 주세요.');
   } else {
@@ -172,7 +187,7 @@ export async function parseCandidateFile(file) {
 }
 
 /**
- * Parses multiple candidate files in batch
+ * Parses multiple candidate files in batch (automatically unpacks .zip archives!)
  * @param {FileList|File[]} files
  * @returns {Promise<Array<{ filename: string, filesize: number, filetype: string, extractedText: string }>>}
  */
@@ -181,6 +196,28 @@ export async function parseCandidateFilesBatch(files, failures = []) {
   const results = [];
 
   for (const file of fileArray) {
+    const ext = String(file?.name || '').split('.').pop()?.toLowerCase();
+    if (ext === 'zip') {
+      try {
+        const innerFiles = await extractZipCandidateFiles(await file.arrayBuffer());
+        if (innerFiles.length === 0) {
+          failures.push({ filename: file.name, message: 'ZIP 안에 읽을 수 있는 지원서(.pdf, .docx, .hwpx, .txt)가 없습니다.' });
+          continue;
+        }
+        for (const inner of innerFiles) {
+          try {
+            const parsed = await parseCandidateFile(inner);
+            results.push(parsed);
+          } catch (innerErr) {
+            failures.push({ filename: `${file.name} > ${inner.name}`, message: innerErr.message });
+          }
+        }
+      } catch (zipErr) {
+        failures.push({ filename: file.name, message: zipErr.message || 'ZIP 압축 해제 실패' });
+      }
+      continue;
+    }
+
     try {
       const parsed = await parseCandidateFile(file);
       results.push(parsed);

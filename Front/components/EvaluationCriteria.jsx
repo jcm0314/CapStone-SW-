@@ -1,19 +1,34 @@
 import React, { useState, useEffect } from 'react';
-import { RotateCcw, Tags, Plus, X } from 'lucide-react';
+import { RotateCcw, Tags, Plus, X, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { JOB_TEMPLATES } from '../data/jobTemplates';
 import {
   PRIORITY_TIERS,
   DEFAULT_FOCUS_TAG_SUGGESTIONS,
   normalizeWeightsFromTags
 } from '../utils/tagWeightUtils';
+import { generateCustomJobCriteria, loadSavedCustomJobs } from '../services/jobCriteriaService';
+import { useTenant } from '../contexts/TenantContext';
 
 export default function EvaluationCriteria({ currentJob, setCurrentJob, onCriteriaChange }) {
+  const { currentTenant } = useTenant();
   const [competencies, setCompetencies] = useState(currentJob.competencies);
   const [tagInput, setTagInput] = useState('');
+  const [customJobs, setCustomJobs] = useState(() => loadSavedCustomJobs(currentTenant?.id));
+  const [showJdBuilder, setShowJdBuilder] = useState(false);
+  const [jdTitle, setJdTitle] = useState('');
+  const [jdText, setJdText] = useState('');
+  const [jdLoading, setJdLoading] = useState(false);
+  const [jdError, setJdError] = useState('');
 
   useEffect(() => {
     setCompetencies(currentJob.competencies);
   }, [currentJob.id]);
+
+  useEffect(() => {
+    setCustomJobs(loadSavedCustomJobs(currentTenant?.id));
+  }, [currentTenant?.id]);
+
+  const allTemplates = [...customJobs, ...JOB_TEMPLATES];
 
   const emitJobUpdate = (updatedJob) => {
     setCurrentJob(updatedJob);
@@ -25,9 +40,31 @@ export default function EvaluationCriteria({ currentJob, setCurrentJob, onCriter
   };
 
   const handleTemplateChange = (e) => {
-    const selected = JOB_TEMPLATES.find((j) => j.id === e.target.value) || JOB_TEMPLATES[0];
+    const selected = allTemplates.find((j) => j.id === e.target.value) || JOB_TEMPLATES[0];
     setCompetencies(selected.competencies);
-    emitJobUpdate({ ...selected, focusTags: currentJob.focusTags || [] });
+    emitJobUpdate({ ...selected, focusTags: selected.focusTags || currentJob.focusTags || [] });
+  };
+
+  const handleGenerateFromJd = async () => {
+    setJdError('');
+    setJdLoading(true);
+    try {
+      const created = await generateCustomJobCriteria({
+        tenantId: currentTenant?.id || 'toss-payments',
+        title: jdTitle,
+        jdText
+      });
+      setCustomJobs(loadSavedCustomJobs(currentTenant?.id || 'toss-payments'));
+      setCompetencies(created.competencies);
+      emitJobUpdate(created);
+      setShowJdBuilder(false);
+      setJdTitle('');
+      setJdText('');
+    } catch (err) {
+      setJdError(err?.message || '공고 분석 중 오류가 발생했습니다.');
+    } finally {
+      setJdLoading(false);
+    }
   };
 
   const handleWeightChange = (id, newWeight) => {
@@ -98,12 +135,55 @@ export default function EvaluationCriteria({ currentJob, setCurrentJob, onCriter
             onChange={handleTemplateChange}
             className="field !py-0.5 text-xs h-7"
           >
-            {JOB_TEMPLATES.map((job) => (
+            {allTemplates.map((job) => (
               <option key={job.id} value={job.id}>
-                {job.title}
+                {job.isCustom ? `[우리 회사] ${job.title}` : job.title}
               </option>
             ))}
           </select>
+        </div>
+
+        {/* Custom JD Auto Criteria Generator */}
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={() => setShowJdBuilder((v) => !v)}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-brand-line bg-brand-soft/40 text-brand-fg text-xs font-semibold hover:bg-brand-soft transition-colors"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              우리 회사 채용 공고(JD)로 5대 기준 자동 생성
+            </span>
+            {showJdBuilder ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+
+          {showJdBuilder && (
+            <div className="mt-2 p-3 rounded-xl border border-line bg-surface space-y-2.5">
+              {jdError && <p className="text-[11px] text-bad font-medium">{jdError}</p>}
+              <input
+                type="text"
+                value={jdTitle}
+                onChange={(e) => setJdTitle(e.target.value)}
+                placeholder="직무명 (예: 기계설비 현장 시공 관리자, 병원 원무팀)"
+                className="field text-xs"
+              />
+              <textarea
+                rows={3}
+                value={jdText}
+                onChange={(e) => setJdText(e.target.value)}
+                placeholder="채용 공고(주요 업무 · 자격 요건 · 우대 사항)를 붙여넣으면 해당 업종에 맞는 5대 역량과 가중치를 자동 생성해 저장합니다."
+                className="field text-xs leading-relaxed"
+              />
+              <button
+                type="button"
+                onClick={handleGenerateFromJd}
+                disabled={jdLoading}
+                className="w-full btn btn-primary btn-sm justify-center"
+              >
+                {jdLoading ? '맞춤 기준 생성 중...' : '5대 평가 기준 자동 생성 · 저장'}
+              </button>
+            </div>
+          )}
         </div>
         {currentJob.description && (
           <p className="text-[12px] text-fg-subtle leading-snug">{currentJob.description}</p>
