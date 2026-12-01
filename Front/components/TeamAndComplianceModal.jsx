@@ -10,7 +10,10 @@ import {
   Globe,
   CheckCircle2,
   AlertTriangle,
-  Clock
+  Clock,
+  Award,
+  FileSpreadsheet,
+  Download
 } from 'lucide-react';
 import {
   fetchTeamMembers,
@@ -21,6 +24,13 @@ import {
   purgeExpiredSubmissions,
   fetchDomainReadiness
 } from '../services/teamService';
+import {
+  fetchCalibrationBaselines,
+  createCalibrationBaseline,
+  deleteCalibrationBaseline,
+  fetchAuditLogs,
+  downloadAuditLogsCsv
+} from '../services/enterpriseComplianceService';
 import { useTenant } from '../contexts/TenantContext';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -53,19 +63,29 @@ export default function TeamAndComplianceModal({ isOpen, onClose }) {
   const [retentionDays, setRetentionDays] = useState(90);
   const [expiredCount, setExpiredCount] = useState(0);
   const [domainStatus, setDomainStatus] = useState(null);
+  const [baselines, setBaselines] = useState([]);
+  const [baseTitle, setBaseTitle] = useState('');
+  const [baseScore, setBaseScore] = useState(88);
+  const [baseExcerpt, setBaseExcerpt] = useState('');
+  const [baseStrength, setBaseStrength] = useState('');
+  const [auditLogs, setAuditLogs] = useState([]);
 
   const loadAll = async () => {
     if (!currentTenant?.id) return;
-    const [teamRes, retRes, domRes] = await Promise.all([
+    const [teamRes, retRes, domRes, baseList, auditList] = await Promise.all([
       fetchTeamMembers(currentTenant.id),
       fetchRetentionPolicy(currentTenant.id),
-      fetchDomainReadiness()
+      fetchDomainReadiness(),
+      fetchCalibrationBaselines(currentTenant.id),
+      fetchAuditLogs(currentTenant.id)
     ]);
     setMembers(teamRes.members || []);
     setInvites(teamRes.invites || []);
     setRetentionDays(retRes.retentionDays || 90);
     setExpiredCount(retRes.expiredCount || 0);
     setDomainStatus(domRes);
+    setBaselines(baseList || []);
+    setAuditLogs(auditList || []);
   };
 
   useEffect(() => {
@@ -137,6 +157,34 @@ export default function TeamAndComplianceModal({ isOpen, onClose }) {
     setStatusMsg(`보관 기간이 만료된 서류 ${res.purgedCount || 0}건을 안전하게 영구 파기했습니다.`);
   };
 
+  const handleAddBaseline = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setStatusMsg('');
+    try {
+      await createCalibrationBaseline({
+        tenantId: currentTenant.id,
+        title: baseTitle,
+        targetScore: Number(baseScore) || 88,
+        excerpt: baseExcerpt,
+        strengthNote: baseStrength,
+        createdBy: currentUser?.name || '채용 담당자'
+      });
+      setBaseTitle('');
+      setBaseExcerpt('');
+      setBaseStrength('');
+      setStatusMsg('사내 합격자 기준선(Few-shot)이 등록되었습니다. 다음 AI 평가부터 자동 보정에 반영됩니다.');
+      await loadAll();
+    } catch (err) {
+      setErrorMsg(err?.message || '기준선 등록에 실패했습니다.');
+    }
+  };
+
+  const handleDeleteBaseline = async (id) => {
+    await deleteCalibrationBaseline(currentTenant.id, id);
+    await loadAll();
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
@@ -155,11 +203,11 @@ export default function TeamAndComplianceModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        <div className="px-6 pt-3 border-b border-line flex items-center gap-5 text-xs font-semibold">
+        <div className="px-6 pt-3 border-b border-line flex items-center gap-4 text-xs font-semibold overflow-x-auto">
           <button
             type="button"
             onClick={() => { setTab('team'); setStatusMsg(''); setErrorMsg(''); }}
-            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 ${
+            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 whitespace-nowrap ${
               tab === 'team' ? 'border-accent text-fg' : 'border-transparent text-fg-subtle hover:text-fg'
             }`}
           >
@@ -168,11 +216,29 @@ export default function TeamAndComplianceModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={() => { setTab('retention'); setStatusMsg(''); setErrorMsg(''); }}
-            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 ${
+            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 whitespace-nowrap ${
               tab === 'retention' ? 'border-accent text-fg' : 'border-transparent text-fg-subtle hover:text-fg'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" /> 개인정보 자동 파기
+          </button>
+          <button
+            type="button"
+            onClick={() => { setTab('baselines'); setStatusMsg(''); setErrorMsg(''); }}
+            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 whitespace-nowrap ${
+              tab === 'baselines' ? 'border-accent text-fg' : 'border-transparent text-fg-subtle hover:text-fg'
+            }`}
+          >
+            <Award className="w-3.5 h-3.5" /> 합격자 기준선 ({baselines.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => { setTab('audit'); setStatusMsg(''); setErrorMsg(''); }}
+            className={`pb-2.5 border-b-2 inline-flex items-center gap-1.5 whitespace-nowrap ${
+              tab === 'audit' ? 'border-accent text-fg' : 'border-transparent text-fg-subtle hover:text-fg'
+            }`}
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5" /> 감사 로그 · CSV ({auditLogs.length})
           </button>
           <button
             type="button"
@@ -349,6 +415,144 @@ export default function TeamAndComplianceModal({ isOpen, onClose }) {
                   만료 서류 즉시 파기
                 </button>
               </div>
+            </div>
+          )}
+
+          {/* TAB 4: COMPANY HIRED-ALUMNI FEW-SHOT CALIBRATION BASELINES */}
+          {tab === 'baselines' && (
+            <div className="space-y-4">
+              <form onSubmit={handleAddBaseline} className="p-4 rounded-xl bg-subtle border border-line space-y-3">
+                <div className="text-xs font-bold text-fg">
+                  우리 회사 과거 합격자 기준선 등록 (최대 5개 · 개인정보 자동 익명화 후 AI 평가 Few-shot 반영)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                  <input
+                    type="text"
+                    value={baseTitle}
+                    onChange={(e) => setBaseTitle(e.target.value)}
+                    placeholder="기준선 제목 (예: 2025 설비팀 최종합격자)"
+                    className="sm:col-span-3 h-9 px-3 rounded-lg border border-line bg-surface text-xs text-fg"
+                    required
+                  />
+                  <input
+                    type="number"
+                    min={60}
+                    max={100}
+                    value={baseScore}
+                    onChange={(e) => setBaseScore(e.target.value)}
+                    placeholder="기준점수"
+                    className="h-9 px-3 rounded-lg border border-line bg-surface text-xs text-fg"
+                  />
+                </div>
+                <textarea
+                  rows={3}
+                  value={baseExcerpt}
+                  onChange={(e) => setBaseExcerpt(e.target.value)}
+                  placeholder="과거 합격자의 핵심 자기소개서 발췌 내용을 붙여넣으면 AI가 우리 회사 합격 수준에 맞춰 점수를 보정합니다 (30자 이상)."
+                  className="w-full p-2.5 rounded-lg border border-line bg-surface text-xs text-fg"
+                  required
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={baseStrength}
+                    onChange={(e) => setBaseStrength(e.target.value)}
+                    placeholder="채용팀 핵심 평가 포인트 (선택, 예: 정량 수치 및 현장 문제 해결력 우수)"
+                    className="flex-1 min-w-[200px] h-9 px-3 rounded-lg border border-line bg-surface text-xs text-fg"
+                  />
+                  <button type="submit" className="h-9 px-4 rounded-lg bg-accent text-accent-ink text-xs font-bold">
+                    합격자 기준선 등록
+                  </button>
+                </div>
+              </form>
+
+              {baselines.length === 0 ? (
+                <div className="p-6 text-center text-xs text-fg-subtle border border-dashed border-line rounded-xl">
+                  등록된 합격자 기준선이 없습니다. 과거 합격자 자소서 2~3건을 등록하면 우리 회사 맞춤 점수 캘리브레이션이 적용됩니다.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {baselines.map((b) => (
+                    <div key={b.id} className="p-3.5 rounded-xl border border-line bg-surface flex items-start justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-fg">{b.title}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-ok-soft text-ok text-[11px] font-bold">기준 {b.targetScore}점</span>
+                        </div>
+                        <p className="text-xs text-fg-muted line-clamp-2">{b.excerpt}</p>
+                        {b.strengthNote && <p className="text-[11px] text-brand-fg">포인트: {b.strengthNote}</p>}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteBaseline(b.id)}
+                        className="btn btn-ghost p-1.5 text-bad shrink-0"
+                        aria-label="기준선 삭제"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 5: IMMUTABLE COMPLIANCE AUDIT LOGS & CSV EXPORT */}
+          {tab === 'audit' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-subtle border border-line">
+                <div className="text-xs text-fg-muted">
+                  채용 공정성 검증을 위해 <strong className="text-fg">점수 보정 · 일괄 평가 · 자동 파기 · 면접 확정</strong> 이력을 모두 기록합니다.
+                </div>
+                <button
+                  type="button"
+                  onClick={() => downloadAuditLogsCsv(currentTenant.id, auditLogs)}
+                  className="h-8 px-3 rounded-lg bg-accent text-accent-ink text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" /> 감사 로그 CSV 다운로드
+                </button>
+              </div>
+
+              {auditLogs.length === 0 ? (
+                <div className="p-8 text-center text-xs text-fg-subtle border border-dashed border-line rounded-xl">
+                  기록된 감사 로그가 없습니다. 담당자 점수 보정이나 일괄 평가를 실행하면 자동으로 기록됩니다.
+                </div>
+              ) : (
+                <div className="overflow-x-auto border border-line rounded-xl">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-subtle text-fg-muted border-b border-line">
+                      <tr>
+                        <th className="py-2 px-3">일시</th>
+                        <th className="py-2 px-3">담당자</th>
+                        <th className="py-2 px-3">작업</th>
+                        <th className="py-2 px-3">대상</th>
+                        <th className="py-2 px-3">점수 변경</th>
+                        <th className="py-2 px-3">사유</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {auditLogs.slice(0, 50).map((log) => (
+                        <tr key={log.id}>
+                          <td className="py-2 px-3 text-fg-subtle tabular-nums whitespace-nowrap">
+                            {new Date(log.createdAt).toLocaleString('ko-KR')}
+                          </td>
+                          <td className="py-2 px-3 font-semibold text-fg whitespace-nowrap">
+                            {log.actorName} <span className="text-[10px] text-fg-subtle">({log.actorRole})</span>
+                          </td>
+                          <td className="py-2 px-3 font-mono text-[11px] text-brand-fg">{log.action}</td>
+                          <td className="py-2 px-3 text-fg">{log.targetName}</td>
+                          <td className="py-2 px-3 tabular-nums">
+                            {log.beforeScore !== null || log.afterScore !== null
+                              ? `${log.beforeScore ?? '-'} → ${log.afterScore ?? '-'}`
+                              : '-'}
+                          </td>
+                          <td className="py-2 px-3 text-fg-muted">{log.reason || '-'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           )}
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { X, Mail, Loader2, Check, AlertCircle } from 'lucide-react';
+import { X, Mail, Loader2, Check, AlertCircle, Calendar } from 'lucide-react';
 import { MAIL_TEMPLATES, fillTemplate, getEmailStatus, sendApplicantEmail } from '../services/notificationService';
+import { createInterviewScheduleLink } from '../services/interviewScheduleService';
 
 /**
  * 지원자에게 결과 메일 보내기 (Resend).
@@ -30,6 +31,27 @@ function MailModalContent({ onClose, applicant, companyName, initialTemplateId, 
   const [text, setText] = useState(() => fillFor(startId).text);
   const [status, setStatus] = useState({ state: 'idle', message: '' }); // idle | sending | sent | error
   const [emailEnabled, setEmailEnabled] = useState(null);
+  const [creatingSchedule, setCreatingSchedule] = useState(false);
+
+  const handleAttachScheduleLink = async () => {
+    setCreatingSchedule(true);
+    try {
+      const sch = await createInterviewScheduleLink({
+        tenantId: applicant.orgId || 'toss-payments',
+        companyName: companyName || 'Check-Mate 채용팀',
+        candidateName: applicant.name,
+        candidateEmail: to.trim(),
+        jobTitle: applicant.applyJobTitle || '채용 면접'
+      });
+      const snippet = `\n\n[면접 가능 시간 선택 및 Google 캘린더 등록]\n아래 링크에서 편하신 면접 시간을 선택해 주세요:\n${sch.scheduleUrl}`;
+      setText((prev) => (prev.includes(sch.scheduleUrl) ? prev : `${prev.trimEnd()}${snippet}`));
+      setStatus({ state: 'idle', message: '' });
+    } catch (err) {
+      setStatus({ state: 'error', message: err.message || '면접 일정 링크 생성에 실패했습니다.' });
+    } finally {
+      setCreatingSchedule(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -146,7 +168,20 @@ function MailModalContent({ onClose, applicant, companyName, initialTemplateId, 
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="mail-text" className="label">본문</label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="mail-text" className="label">본문</label>
+              {status.state !== 'sent' && (
+                <button
+                  type="button"
+                  onClick={handleAttachScheduleLink}
+                  disabled={creatingSchedule || sending}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-fg hover:underline disabled:opacity-60"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  {creatingSchedule ? '일정 링크 생성 중...' : '면접 일정 선택 링크 첨부 (Google 캘린더)'}
+                </button>
+              )}
+            </div>
             <textarea
               id="mail-text"
               rows={11}

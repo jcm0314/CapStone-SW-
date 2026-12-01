@@ -220,3 +220,82 @@ export async function logoutSession(token) {
   }
   return { success: true };
 }
+
+export async function requestPasswordReset(email) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!validateEmail(cleanEmail)) {
+    throw new Error('올바른 이메일 주소를 입력해 주세요.');
+  }
+  const baseUrl = getApiBaseUrl();
+  if (baseUrl) {
+    try {
+      const res = await fetch(`${baseUrl}/api/v1/auth/password-reset/request`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail })
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) return body;
+      if (res.status >= 400 && res.status < 500 && res.status !== 404) {
+        throw new Error(body.message || body.error || '비밀번호 재설정 요청에 실패했습니다.');
+      }
+    } catch (err) {
+      if (err?.message && !/fetch|network|Failed to fetch/i.test(err.message)) {
+        throw err;
+      }
+    }
+  }
+  // Local fallback reset token
+  const token = `rst_local_${Date.now().toString(36)}`;
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('checkmate_local_reset_token', JSON.stringify({ token, email: cleanEmail }));
+  }
+  return {
+    success: true,
+    emailSent: false,
+    resetToken: token,
+    message: '로컬 재설정 코드가 발급되었습니다. 아래 코드로 새 비밀번호를 설정해 주세요.'
+  };
+}
+
+export async function confirmPasswordReset({ token, newPassword }) {
+  const cleanToken = String(token || '').trim();
+  if (!cleanToken) throw new Error('재설정 인증 코드를 입력해 주세요.');
+  const pwCheck = validatePassword(newPassword);
+  if (!pwCheck.valid) throw new Error(pwCheck.message);
+
+  const baseUrl = getApiBaseUrl();
+  if (baseUrl && !cleanToken.startsWith('rst_local_')) {
+    try {
+      const res = await fetch(`${baseUrl}/api/v1/auth/password-reset/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: cleanToken, newPassword })
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) return body;
+      if (res.status >= 400 && res.status < 500 && res.status !== 404) {
+        throw new Error(body.message || body.error || '비밀번호 재설정에 실패했습니다.');
+      }
+    } catch (err) {
+      if (err?.message && !/fetch|network|Failed to fetch/i.test(err.message)) {
+        throw err;
+      }
+    }
+  }
+
+  const raw = typeof window !== 'undefined' ? localStorage.getItem('checkmate_local_reset_token') : null;
+  const saved = raw ? JSON.parse(raw) : null;
+  if (!saved || saved.token !== cleanToken) {
+    throw new Error('유효하지 않거나 만료된 재설정 코드입니다.');
+  }
+  const accounts = loadLocalAccounts();
+  if (accounts[saved.email]) {
+    const salt = createRandomSalt();
+    accounts[saved.email].salt = salt;
+    accounts[saved.email].passwordHash = await hashLocalPassword(newPassword, salt);
+    saveLocalAccounts(accounts);
+  }
+  localStorage.removeItem('checkmate_local_reset_token');
+  return { success: true, message: '비밀번호가 성공적으로 변경되었습니다. 새 비밀번호로 로그인해 주세요.' };
+}

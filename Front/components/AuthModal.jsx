@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { X, Mail, Lock, Building2, User, Eye, EyeOff, CheckCircle2, AlertCircle, ShieldCheck, ArrowRight } from 'lucide-react';
-import { loginAccount, signupAccount, validateEmail, validatePassword } from '../services/authService';
+import {
+  loginAccount,
+  signupAccount,
+  requestPasswordReset,
+  confirmPasswordReset,
+  validateEmail,
+  validatePassword
+} from '../services/authService';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant } from '../contexts/TenantContext';
 
@@ -32,6 +39,8 @@ export default function AuthModal({
   const [termsAccepted, setTermsAccepted] = useState(true);
   const [dpaAccepted, setDpaAccepted] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [resetToken, setResetToken] = useState('');
+  const [resetRequested, setResetRequested] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -50,6 +59,30 @@ export default function AuthModal({
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
+
+    if (mode === 'reset') {
+      setIsSubmitting(true);
+      try {
+        if (!resetRequested) {
+          const res = await requestPasswordReset(email);
+          setResetRequested(true);
+          if (res.resetToken) setResetToken(res.resetToken);
+          setSuccessMsg(res.message || '비밀번호 재설정 안내가 발송되었습니다.');
+        } else {
+          const res = await confirmPasswordReset({ token: resetToken, newPassword: password });
+          setSuccessMsg(res.message || '비밀번호가 변경되었습니다.');
+          setResetRequested(false);
+          setResetToken('');
+          setPassword('');
+          setMode('login');
+        }
+      } catch (err) {
+        setErrorMsg(err.message || '비밀번호 재설정에 실패했습니다.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
 
     if (mode === 'login') {
       if (!validateEmail(email)) {
@@ -166,10 +199,14 @@ export default function AuthModal({
             </span>
             <div>
               <h2 className="text-base font-bold text-fg leading-tight">
-                {mode === 'login' ? 'Check-Mate 로그인' : '기업 회원가입'}
+                {mode === 'login' ? 'Check-Mate 로그인' : mode === 'reset' ? '비밀번호 재설정' : '기업 회원가입'}
               </h2>
               <p className="text-xs text-fg-subtle">
-                {mode === 'login' ? '우리 회사 전용 채용 공간으로 접속합니다.' : '가입 즉시 회사별 독립 DB 공간이 생성됩니다.'}
+                {mode === 'login'
+                  ? '우리 회사 전용 채용 공간으로 접속합니다.'
+                  : mode === 'reset'
+                  ? '가입한 업무 이메일로 30분 유효 인증 코드를 발급합니다.'
+                  : '가입 즉시 회사별 독립 DB 공간이 생성됩니다.'}
               </p>
             </div>
           </div>
@@ -284,10 +321,37 @@ export default function AuthModal({
             </div>
           </div>
 
+          {mode === 'reset' && resetRequested && (
+            <div>
+              <label className="block text-xs font-semibold text-fg-muted mb-1">재설정 인증 코드 *</label>
+              <input
+                type="text"
+                value={resetToken}
+                onChange={(e) => setResetToken(e.target.value)}
+                placeholder="이메일 또는 발급된 인증 코드 입력"
+                className="w-full h-9 px-3 rounded-lg border border-line bg-surface text-xs font-mono text-fg"
+                required
+              />
+            </div>
+          )}
+
+          {(mode !== 'reset' || resetRequested) && (
           <div>
-            <label className="block text-xs font-semibold text-fg-muted mb-1">
-              비밀번호 * {mode === 'signup' && <span className="font-normal text-fg-subtle">(8자 이상)</span>}
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-semibold text-fg-muted">
+                {mode === 'reset' ? '새 비밀번호 (8자 이상) *' : '비밀번호 *'}{' '}
+                {mode === 'signup' && <span className="font-normal text-fg-subtle">(8자 이상)</span>}
+              </label>
+              {mode === 'login' && (
+                <button
+                  type="button"
+                  onClick={() => { setMode('reset'); setResetRequested(false); setErrorMsg(''); setSuccessMsg(''); }}
+                  className="text-[11px] font-semibold text-brand-fg hover:underline"
+                >
+                  비밀번호를 잊으셨나요?
+                </button>
+              )}
+            </div>
             <div className="relative">
               <Lock className="w-4 h-4 text-fg-subtle absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -309,6 +373,7 @@ export default function AuthModal({
               </button>
             </div>
           </div>
+          )}
 
           {mode === 'signup' && (
             <>
@@ -384,6 +449,8 @@ export default function AuthModal({
             <span>
               {isSubmitting
                 ? '처리 중...'
+                : mode === 'reset'
+                ? (resetRequested ? '새 비밀번호로 변경 완료' : '비밀번호 재설정 코드 발급')
                 : mode === 'login'
                 ? '이메일로 로그인'
                 : selectedPlan === 'Free'

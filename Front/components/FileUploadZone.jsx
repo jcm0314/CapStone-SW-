@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { UploadCloud, FileText, CheckCircle2, Trash2, FileCheck, FileCode } from 'lucide-react';
-import { parseCandidateFilesBatch } from '../utils/fileParser';
+import { parseCandidateFilesBatch, groupCandidateFilesByName } from '../utils/fileParser';
 import { guessApplicantName } from '../utils/nameGuesser';
 
 export default function FileUploadZone({ onFileSelected, onBatchAnalyze, isAnalyzing }) {
@@ -44,7 +44,8 @@ export default function FileUploadZone({ onFileSelected, onBatchAnalyze, isAnaly
     setFailedFiles([]);
     try {
       const failures = [];
-      const results = await parseCandidateFilesBatch(files, failures);
+      const rawResults = await parseCandidateFilesBatch(files, failures);
+      const results = rawResults.length > 1 ? groupCandidateFilesByName(rawResults) : rawResults;
       setFailedFiles(failures);
       if (results.length > 0) {
         setParsedFiles(prev => [...results, ...prev]);

@@ -853,4 +853,186 @@ describe('Check-Mate Express API Gateway Endpoints', () => {
       expect(typeof body.customMailDomainConfigured).toBe('boolean');
     });
   });
+
+  describe('Enterprise v2 (RBAC, 비밀번호 재설정, 비동기 대량 큐, 면접 일정/구글캘린더, 합격자 기준선, 감사로그 CSV)', () => {
+    it('면접관(INTERVIEWER) 토큰은 평가 실행·보관기간 변경에서 403 ROLE_FORBIDDEN으로 차단되어야 한다', async () => {
+      const email = `rbac_iv_${Date.now()}@sungwoon.co.kr`;
+      const invRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, role: 'INTERVIEWER', roleTitle: '실무 면접관' })
+      });
+      const { invite } = await invRes.json();
+      const accRes = await fetch(`${baseUrl}/api/v1/invites/${invite.inviteId}/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: '이면접', password: 'Password1234!' })
+      });
+      const { token } = await accRes.json();
+
+      const evalRes = await fetch(`${baseUrl}/api/v1/evaluate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-tenant-id': 'toss-payments',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          name: '지원자',
+          applyJobId: 'tech_backend',
+          rawText: 'Spring Boot 백엔드 5년 경력입니다.'
+        })
+      });
+      expect(evalRes.status).toBe(403);
+
+      const retRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/retention`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ retentionDays: 30 })
+      });
+      expect(retRes.status).toBe(403);
+    });
+
+    it('비밀번호 재설정 토큰 발급 → 변경 확정 → 새 비밀번호로 로그인 성공해야 한다', async () => {
+      const email = `pwreset_${Date.now()}@sungwoon.co.kr`;
+      await fetch(`${baseUrl}/api/v1/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: '비밀번호테스트사',
+          name: '김비번',
+          email,
+          password: 'OldPassword123!'
+        })
+      });
+
+      const reqRes = await fetch(`${baseUrl}/api/v1/auth/password-reset/request`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      expect(reqRes.status).toBe(200);
+      const { resetToken } = await reqRes.json();
+      expect(resetToken).toMatch(/^rst_/);
+
+      const confRes = await fetch(`${baseUrl}/api/v1/auth/password-reset/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, newPassword: 'NewPassword999!' })
+      });
+      expect(confRes.status).toBe(200);
+
+      const oldLogin = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: 'OldPassword123!' })
+      });
+      expect(oldLogin.status).toBe(401);
+
+      const newLogin = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: 'NewPassword999!' })
+      });
+      expect(newLogin.status).toBe(200);
+    });
+
+    it('비동기 대량 큐는 빈 목록(400)·150명 초과(400)를 차단하고 작업 목록을 조회해야 한다', async () => {
+      const emptyRes = await fetch(`${baseUrl}/api/v1/batch-jobs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tenantId: 'toss-payments', candidates: [] })
+      });
+      expect(emptyRes.status).toBe(400);
+
+      const overRes = await fetch(`${baseUrl}/api/v1/batch-jobs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'toss-payments',
+          candidates: Array.from({ length: 151 }, (_, i) => ({ name: `지원자${i}`, rawText: '테스트 본문' }))
+        })
+      });
+      expect(overRes.status).toBe(400);
+
+      const listRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/batch-jobs`);
+      expect(listRes.status).toBe(200);
+      const listBody = await listRes.json();
+      expect(Array.isArray(listBody.jobs)).toBe(true);
+    });
+
+    it('면접 일정 링크 생성 → 지원자 시간 확정 → Google 캘린더 URL 및 .ics 생성이 동작해야 한다', async () => {
+      const createRes = await fetch(`${baseUrl}/api/v1/interviews/links`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'toss-payments',
+          companyName: '(주)성운이엔지',
+          candidateName: '김지우',
+          jobTitle: 'PLC 설비 엔지니어',
+          slots: [
+            { id: 'slot_a', date: '2026-12-10', startTime: '14:00', endTime: '14:45' },
+            { id: 'slot_b', date: '2026-12-11', startTime: '10:00', endTime: '10:45' }
+          ]
+        })
+      });
+      expect(createRes.status).toBe(201);
+      const { schedule } = await createRes.json();
+      expect(schedule.scheduleId).toMatch(/^sch_/);
+
+      const bookRes = await fetch(`${baseUrl}/api/v1/interviews/links/${schedule.scheduleId}/book`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: 'slot_a', note: '오후 2시 가능합니다.' })
+      });
+      expect(bookRes.status).toBe(200);
+      const bookBody = await bookRes.json();
+      expect(bookBody.schedule.status).toBe('booked');
+      expect(bookBody.googleCalendarUrl).toContain('https://calendar.google.com/calendar/render?');
+      expect(bookBody.icsContent).toContain('BEGIN:VCALENDAR');
+    });
+
+    it('사내 합격자 기준선(Few-shot) 등록 시 개인정보 자동 익명화 및 감사 로그 CSV 내보내기가 동작해야 한다', async () => {
+      const bRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/baselines`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: '2025 백엔드 최종합격 기준선',
+          targetScore: 91,
+          excerpt: '010-1234-5678 단국대학교 출신 합격자 사례: 대용량 주문 API 응답 시간을 3.2초에서 0.42초로 86.8% 단축했습니다.',
+          strengthNote: '구체적 병목 분석과 수치 입증 우수'
+        })
+      });
+      expect(bRes.status).toBe(201);
+      const { baseline } = await bRes.json();
+      expect(baseline.excerpt).not.toContain('010-1234-5678');
+      expect(baseline.excerpt).toContain('[전화번호 익명화]');
+
+      const logRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/audit-logs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          actorName: '김대표',
+          actorRole: 'ADMIN',
+          action: 'HITL_SCORE_CALIBRATED',
+          targetName: '김지우',
+          beforeScore: 74,
+          afterScore: 81,
+          reason: '=CMD() 현장 경력 가점 반영'
+        })
+      });
+      expect(logRes.status).toBe(201);
+
+      const csvRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/audit-logs/export.csv`);
+      expect(csvRes.status).toBe(200);
+      const csvText = await csvRes.text();
+      expect(csvText).toContain('담당자,권한,작업유형');
+      expect(csvText).toContain('HITL_SCORE_CALIBRATED');
+      // Formula injection must be neutralized with leading single quote
+      expect(csvText).toContain("'=CMD()");
+    });
+  });
 });
