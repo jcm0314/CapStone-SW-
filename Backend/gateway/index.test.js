@@ -491,4 +491,366 @@ describe('Check-Mate Express API Gateway Endpoints', () => {
       expect(res.status).toBe(400);
     });
   });
+
+  describe('실제 이메일/비밀번호 회원가입 · 로그인 · 세션 검증 (/api/v1/auth/*)', () => {
+    it('회원가입 → 중복 이메일 차단(409) → 로그인 성공 → 비밀번호 오류 차단(401) → /auth/me 검증까지 동작해야 한다', async () => {
+      const uniqueEmail = `hr_${Date.now()}@sungwoon.co.kr`;
+      const signupRes = await fetch(`${baseUrl}/api/v1/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: '(주)성운이엔지',
+          name: '김대표',
+          email: uniqueEmail,
+          password: 'Password1234!',
+          industry: '제조·설비'
+        })
+      });
+      expect(signupRes.status).toBe(201);
+      const signupBody = await signupRes.json();
+      expect(signupBody.success).toBe(true);
+      expect(signupBody.user.email).toBe(uniqueEmail);
+      expect(signupBody.user.passwordHash).toBeUndefined();
+      expect(signupBody.tenant.name).toBe('(주)성운이엔지');
+      expect(signupBody.token).toMatch(/^chk_sso_/);
+
+      // Duplicate email must be rejected with 409
+      const dupRes = await fetch(`${baseUrl}/api/v1/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: '중복회사',
+          name: '홍길동',
+          email: uniqueEmail,
+          password: 'Password1234!'
+        })
+      });
+      expect(dupRes.status).toBe(409);
+
+      // Wrong password must fail with 401
+      const wrongPwRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: uniqueEmail, password: 'WrongPassword!' })
+      });
+      expect(wrongPwRes.status).toBe(401);
+
+      // Valid login must succeed
+      const loginRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: uniqueEmail, password: 'Password1234!' })
+      });
+      expect(loginRes.status).toBe(200);
+      const loginBody = await loginRes.json();
+      expect(loginBody.token).toMatch(/^chk_sso_/);
+      expect(loginBody.tenant.id).toBe(signupBody.tenant.id);
+
+      // /api/v1/auth/me with Bearer token
+      const meRes = await fetch(`${baseUrl}/api/v1/auth/me`, {
+        headers: { Authorization: `Bearer ${loginBody.token}` }
+      });
+      expect(meRes.status).toBe(200);
+      const meBody = await meRes.json();
+      expect(meBody.authenticated).toBe(true);
+      expect(meBody.user.email).toBe(uniqueEmail);
+    });
+  });
+
+  describe('요금제 선택 · 결제 승인 · 금액 위변조 차단 · 구독 해지 (/api/v1/billing/*)', () => {
+    it('요금제 목록 조회 → 주문 생성 → 금액 위변조 차단(400) → 정상 승인 & 크레딧 즉시 충전 → 내역 조회 → 해지까지 동작해야 한다', async () => {
+      const plansRes = await fetch(`${baseUrl}/api/v1/billing/plans`);
+      expect(plansRes.status).toBe(200);
+      const plansBody = await plansRes.json();
+      expect(plansBody.plans).toHaveLength(3);
+      expect(plansBody.plans.some((p) => p.id === 'starter' && p.priceKrw === 99000)).toBe(true);
+
+      // Create checkout order for Starter (99,000 KRW, +150 credits)
+      const checkoutRes = await fetch(`${baseUrl}/api/v1/billing/checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'billing-test-org',
+          planId: 'starter',
+          paymentMethod: 'card',
+          buyerName: '김대표',
+          buyerEmail: 'ceo@testorg.co.kr',
+          cardLast4: '4242'
+        })
+      });
+      expect(checkoutRes.status).toBe(201);
+      const checkoutBody = await checkoutRes.json();
+      expect(checkoutBody.order.amount).toBe(99000);
+      expect(checkoutBody.order.credits).toBe(150);
+
+      // Tampered amount must be rejected with 400
+      const tamperRes = await fetch(`${baseUrl}/api/v1/billing/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: checkoutBody.order.orderId,
+          paymentKey: 'pay_tamper_test',
+          amount: 100,
+          tenantId: 'billing-test-org'
+        })
+      });
+      expect(tamperRes.status).toBe(400);
+
+      // Valid confirmation succeeds and tops up credits immediately
+      const confirmRes = await fetch(`${baseUrl}/api/v1/billing/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: checkoutBody.order.orderId,
+          paymentKey: 'pay_valid_test',
+          amount: 99000,
+          tenantId: 'billing-test-org'
+        })
+      });
+      expect(confirmRes.status).toBe(200);
+      const confirmBody = await confirmRes.json();
+      expect(confirmBody.success).toBe(true);
+      expect(confirmBody.order.status).toBe('PAID');
+      expect(confirmBody.tenant.plan).toBe('Starter');
+      expect(confirmBody.tenant.totalCredit).toBe(150);
+      expect(confirmBody.receipt.approvalNumber).toBeTruthy();
+
+      // History returns paid order
+      const histRes = await fetch(`${baseUrl}/api/v1/billing/history/billing-test-org`);
+      expect(histRes.status).toBe(200);
+      const histBody = await histRes.json();
+      expect(histBody.orders).toHaveLength(1);
+      expect(histBody.orders[0].status).toBe('PAID');
+
+      // Cancel recurring subscription
+      const cancelRes = await fetch(`${baseUrl}/api/v1/billing/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tenantId: 'billing-test-org' })
+      });
+      expect(cancelRes.status).toBe(200);
+      const cancelBody = await cancelRes.json();
+      expect(cancelBody.tenant.subscriptionStatus).toBe('canceled');
+    });
+
+    it('B2B 세금계산서 정보 저장 및 정기결제 빌링키 발급 API가 정상 동작해야 한다', async () => {
+      const checkoutRes = await fetch(`${baseUrl}/api/v1/billing/checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'billing-b2b-org',
+          planId: 'pro',
+          paymentMethod: 'card',
+          buyerName: '박재무',
+          buyerEmail: 'finance@b2borg.co.kr',
+          taxInfo: {
+            requested: true,
+            businessNo: '123-45-67890',
+            companyName: '(주)비투비테스트',
+            ceoName: '박대표'
+          }
+        })
+      });
+      expect(checkoutRes.status).toBe(201);
+      const { order } = await checkoutRes.json();
+      expect(order.taxInfo.businessNo).toBe('123-45-67890');
+
+      const confirmRes = await fetch(`${baseUrl}/api/v1/billing/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: order.orderId,
+          paymentKey: 'pay_b2b_ok',
+          amount: 290000,
+          tenantId: 'billing-b2b-org'
+        })
+      });
+      expect(confirmRes.status).toBe(200);
+      const confirmBody = await confirmRes.json();
+      expect(confirmBody.receipt.taxInfo.companyName).toBe('(주)비투비테스트');
+
+      const bkRes = await fetch(`${baseUrl}/api/v1/billing/billing-key`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'billing-b2b-org',
+          customerKey: 'cust_b2b_01',
+          authKey: 'auth_test_key_123'
+        })
+      });
+      expect(bkRes.status).toBe(200);
+      const bkBody = await bkRes.json();
+      expect(bkBody.success).toBe(true);
+      expect(bkBody.billingKeyRegistered).toBe(true);
+    });
+  });
+
+  describe('1~3순위 멀티 기업 SaaS API (권한/크레딧 검사, 자동 파기, 맞춤 JD, 팀원 초대, 도메인 점검)', () => {
+    it('약관 미동의 회원가입(400), 평가 시 타사 토큰 차단(403) 및 잘못된 토큰 차단(401)이 동작해야 한다', async () => {
+      const noConsentRes = await fetch(`${baseUrl}/api/v1/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: '동의미체크사',
+          name: '김미체크',
+          email: `noconsent_${Date.now()}@test.co.kr`,
+          password: 'Password1234!',
+          termsAccepted: false,
+          dpaAccepted: true
+        })
+      });
+      expect(noConsentRes.status).toBe(400);
+
+      // Register Company A to get a real signed Bearer token
+      const regRes = await fetch(`${baseUrl}/api/v1/tenants/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: '권한검증기업A',
+          adminName: '대표A',
+          adminEmail: `adminA_${Date.now()}@companya.co.kr`
+        })
+      });
+      const regBody = await regRes.json();
+
+      // Invalid Bearer token -> 401
+      const badTokRes = await fetch(`${baseUrl}/api/v1/evaluate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-tenant-id': regBody.tenant.id,
+          Authorization: 'Bearer chk_sso_tampered.invalid'
+        },
+        body: JSON.stringify({
+          name: '홍길동',
+          applyJobId: 'tech_backend',
+          rawText: '백엔드 개발 경력 5년 Spring Boot Kafka 운영 경험이 있습니다.'
+        })
+      });
+      expect(badTokRes.status).toBe(401);
+
+      // Cross-tenant Bearer token -> 403
+      const crossRes = await fetch(`${baseUrl}/api/v1/evaluate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-tenant-id': 'toss-payments',
+          Authorization: `Bearer ${regBody.token}`
+        },
+        body: JSON.stringify({
+          name: '홍길동',
+          applyJobId: 'tech_backend',
+          rawText: '백엔드 개발 경력 5년 Spring Boot Kafka 운영 경험이 있습니다.'
+        })
+      });
+      expect(crossRes.status).toBe(403);
+    });
+
+    it('채용절차법 보관 기간 설정(30/90/180일) 및 만료 파기가 동작해야 한다', async () => {
+      const patchRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/retention`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ retentionDays: 30 })
+      });
+      expect(patchRes.status).toBe(200);
+      const patchBody = await patchRes.json();
+      expect(patchBody.retentionDays).toBe(30);
+
+      const badPatch = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/retention`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ retentionDays: 77 })
+      });
+      expect(badPatch.status).toBe(400);
+
+      const purgeRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/purge-expired`, {
+        method: 'POST'
+      });
+      expect(purgeRes.status).toBe(200);
+      const purgeBody = await purgeRes.json();
+      expect(typeof purgeBody.purgedCount).toBe('number');
+    });
+
+    it('회사별 맞춤 채용 공고(JD)로 5대 평가 기준(가중치 합 100%)을 자동 생성·조회해야 한다', async () => {
+      const genRes = await fetch(`${baseUrl}/api/v1/jobs/generate-criteria`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId: 'sungwoon-jd-test',
+          title: 'PLC 설비 공정 엔지니어',
+          jdText: '자동화 설비 설계, PLC 제어, CAD 도면 해석, 현장 안전 및 품질(QA/QC) 관리 담당자를 모집합니다.'
+        })
+      });
+      expect(genRes.status).toBe(201);
+      const genBody = await genRes.json();
+      expect(genBody.jobTemplate.title).toBe('PLC 설비 공정 엔지니어');
+      expect(genBody.jobTemplate.competencies).toHaveLength(5);
+      const weightSum = genBody.jobTemplate.competencies.reduce((s, c) => s + c.weight, 0);
+      expect(weightSum).toBe(100);
+
+      const listRes = await fetch(`${baseUrl}/api/v1/jobs/sungwoon-jd-test`);
+      expect(listRes.status).toBe(200);
+      const listBody = await listRes.json();
+      expect(listBody.jobs.some((j) => j.id === genBody.jobTemplate.id)).toBe(true);
+    });
+
+    it('팀원 초대 링크 생성 → 초대 조회 → 초대 수락(가입) → 멤버 목록 조회 → 초대 취소가 동작해야 한다', async () => {
+      const inviteEmail = `interviewer_${Date.now()}@sungwoon.co.kr`;
+      const createRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: inviteEmail,
+          role: 'INTERVIEWER',
+          roleTitle: '기술팀장 (면접관)',
+          invitedBy: '대표이사'
+        })
+      });
+      expect(createRes.status).toBe(201);
+      const { invite } = await createRes.json();
+      expect(invite.inviteId).toMatch(/^inv_/);
+
+      const getRes = await fetch(`${baseUrl}/api/v1/invites/${invite.inviteId}`);
+      expect(getRes.status).toBe(200);
+      const getBody = await getRes.json();
+      expect(getBody.invite.email).toBe(inviteEmail);
+
+      const acceptRes = await fetch(`${baseUrl}/api/v1/invites/${invite.inviteId}/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: '김면접', password: 'Password1234!' })
+      });
+      expect(acceptRes.status).toBe(201);
+      const acceptBody = await acceptRes.json();
+      expect(acceptBody.user.role).toBe('INTERVIEWER');
+      expect(acceptBody.token).toMatch(/^chk_sso_/);
+
+      const membersRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/members`);
+      expect(membersRes.status).toBe(200);
+      const membersBody = await membersRes.json();
+      expect(membersBody.members.some((m) => m.email === inviteEmail)).toBe(true);
+
+      // Create a second invite and revoke it
+      const create2 = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: `revoke_${Date.now()}@sungwoon.co.kr`, role: 'RECRUITER' })
+      });
+      const inv2 = (await create2.json()).invite;
+      const delRes = await fetch(`${baseUrl}/api/v1/tenants/toss-payments/invites/${inv2.inviteId}`, {
+        method: 'DELETE'
+      });
+      expect(delRes.status).toBe(200);
+    });
+
+    it('도메인 · SPF/DKIM · DB · PG 상용 준비 상태 점검 API가 정상 응답해야 한다', async () => {
+      const res = await fetch(`${baseUrl}/api/v1/system/domain-status`);
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(typeof body.supabaseDbConnected).toBe('boolean');
+      expect(typeof body.tossLiveMode).toBe('boolean');
+      expect(typeof body.customAppDomainConfigured).toBe('boolean');
+      expect(typeof body.customMailDomainConfigured).toBe('boolean');
+    });
+  });
 });

@@ -20,9 +20,13 @@ import BatchMailModal from './components/BatchMailModal';
 import PortalManageModal from './components/PortalManageModal';
 import CandidatePortalPage from './components/CandidatePortalPage';
 import OnboardingTrackerPanel from './components/OnboardingTrackerPanel';
+import AuthModal from './components/AuthModal';
+import BillingModal from './components/BillingModal';
+import TeamAndComplianceModal from './components/TeamAndComplianceModal';
 import AtsIntegrationModal from './components/AtsIntegrationModal';
 import Footer from './components/Footer';
 import { suggestTemplateId } from './services/notificationService';
+import { logoutSession } from './services/authService';
 import SampleBadge from './components/SampleBadge';
 import { isSampleResult, isDemoMockResult } from './utils/sampleResult';
 
@@ -42,8 +46,8 @@ import { useTheme } from './hooks/useTheme';
 import LandingPage from './components/LandingPage';
 
 export default function App() {
-  const { currentTenant, getTenantApplicants, saveTenantApplicants, deleteTenantApplicant, switchTenant, applicantsVersion } = useTenant();
-  const { currentUser, hasPermission } = useAuth();
+  const { currentTenant, getTenantApplicants, saveTenantApplicants, deleteTenantApplicant, switchTenant, applyTenantPlanUpdate, applicantsVersion } = useTenant();
+  const { currentUser, authToken, resetToDemo, hasPermission } = useAuth();
 
   const [activePortalId, setActivePortalId] = useState(() => {
     if (typeof window === 'undefined') return null;
@@ -69,6 +73,9 @@ export default function App() {
   const [mailTarget, setMailTarget] = useState(null); // { applicant, templateId }
   const [batchMailState, setBatchMailState] = useState(null); // { applicants, topNIds }
   const [showPortalModal, setShowPortalModal] = useState(false);
+  const [authModalState, setAuthModalState] = useState({ open: false, mode: 'login' });
+  const [billingModalState, setBillingModalState] = useState({ open: false, planId: null });
+  const [showTeamModal, setShowTeamModal] = useState(false);
   const [activeShareId, setActiveShareId] = useState(null);
   const [sharedBannerInfo, setSharedBannerInfo] = useState(null);
 
@@ -138,6 +145,12 @@ export default function App() {
         orgId: currentTenant.id
       };
 
+      // Sync real-time remaining credit returned by gateway
+      if (typeof newResult?.remainingCredit === 'number') {
+        const nextUsed = Math.max(0, (Number(currentTenant.totalCredit) || 0) - newResult.remainingCredit);
+        applyTenantPlanUpdate({ tenantId: currentTenant.id, usedCredit: nextUsed });
+      }
+
       // Add to list and select as current
       const updatedList = [tenantBoundResult, ...applicantList.filter(a => a.id !== tenantBoundResult.id)];
       setApplicantList(updatedList);
@@ -154,7 +167,12 @@ export default function App() {
       }
     } catch (err) {
       console.error("AI Analysis failed:", err);
-      alert(err.message || '[AI 평가 실패] 서류 분석 도중 오류가 발생했습니다.');
+      if (err?.code === 'CREDIT_EXHAUSTED' || err?.status === 402) {
+        setToastMessage('잔여 평가 건수가 모두 소진되었습니다. 요금제를 충전해 주세요.');
+        setBillingModalState({ open: true, planId: null });
+      } else {
+        alert(err.message || '[AI 평가 실패] 서류 분석 도중 오류가 발생했습니다.');
+      }
     } finally {
       setIsAnalyzing(false);
       setProgressState(null);
@@ -190,6 +208,10 @@ export default function App() {
           ...result,
           orgId: currentTenant.id
         };
+        if (typeof result?.remainingCredit === 'number') {
+          const nextUsed = Math.max(0, (Number(currentTenant.totalCredit) || 0) - result.remainingCredit);
+          applyTenantPlanUpdate({ tenantId: currentTenant.id, usedCredit: nextUsed });
+        }
         newEvaluatedApplicants.push(tenantBound);
       }
 
@@ -215,7 +237,12 @@ export default function App() {
       });
     } catch (err) {
       console.error("Batch Analysis failed:", err);
-      alert(`[일괄 평가 실패] ${err.message || '대량 서류 분석 도중 오류가 발생했습니다.'}`);
+      if (err?.code === 'CREDIT_EXHAUSTED' || err?.status === 402) {
+        setToastMessage('일괄 평가 중 잔여 건수가 소진되었습니다. 요금제를 충전해 주세요.');
+        setBillingModalState({ open: true, planId: null });
+      } else {
+        alert(`[일괄 평가 실패] ${err.message || '대량 서류 분석 도중 오류가 발생했습니다.'}`);
+      }
     } finally {
       setIsAnalyzing(false);
       setProgressState(null);
@@ -456,6 +483,9 @@ export default function App() {
         break;
       case 'modal':
         if (action.modal === 'profile') setShowSSOModal(true);
+        if (action.modal === 'auth') setAuthModalState({ open: true, mode: 'login' });
+        if (action.modal === 'billing') setBillingModalState({ open: true, planId: null });
+        if (action.modal === 'team') setShowTeamModal(true);
         if (action.modal === 'ats') setShowAtsModal(true);
         if (action.modal === 'portal') setShowPortalModal(true);
         if (action.modal === 'batch-mail') {
@@ -538,22 +568,56 @@ export default function App() {
     );
   }
 
+  const handleLogout = async () => {
+    await logoutSession(authToken);
+    resetToDemo();
+    setToastMessage('로그아웃되었습니다. 데모 모드로 전환됩니다.');
+  };
+
   if (showLanding && !sharedBannerInfo) {
     return (
-      <LandingPage
-        onEnterWorkspace={(tab = 'evaluator') => {
-          setActiveTab(tab);
-          setShowLanding(false);
-          window.scrollTo({ top: 0 });
-        }}
-        onSelectApplicant={(index) => {
-          const target = applicantList[index] || applicantList[0];
-          if (target) {
-            setSelectedApplicant(target);
-            setEvalView('result');
-          }
-        }}
-      />
+      <>
+        <LandingPage
+          onEnterWorkspace={(tab = 'evaluator') => {
+            setActiveTab(tab);
+            setShowLanding(false);
+            window.scrollTo({ top: 0 });
+          }}
+          onSelectApplicant={(index) => {
+            const target = applicantList[index] || applicantList[0];
+            if (target) {
+              setSelectedApplicant(target);
+              setEvalView('result');
+            }
+          }}
+          onOpenAuth={(mode = 'login') => setAuthModalState({ open: true, mode })}
+          onOpenBilling={(planId = null) => setBillingModalState({ open: true, planId })}
+        />
+        <AuthModal
+          isOpen={authModalState.open}
+          initialMode={authModalState.mode}
+          onClose={() => setAuthModalState((prev) => ({ ...prev, open: false }))}
+          onSuccess={({ mode, user }) => {
+            setShowLanding(false);
+            setActiveTab('evaluator');
+            setToastMessage(
+              mode === 'signup'
+                ? `'${user.tenantName || ''}' 기업 계정이 생성되었습니다.`
+                : `${user.name}님, 로그인되었습니다.`
+            );
+          }}
+          onProceedToBilling={(planId) => setBillingModalState({ open: true, planId })}
+        />
+        <BillingModal
+          isOpen={billingModalState.open}
+          initialPlanId={billingModalState.planId}
+          onClose={() => setBillingModalState({ open: false, planId: null })}
+          onPaid={({ order }) => {
+            setShowLanding(false);
+            setToastMessage(`${order.planName} 결제가 완료되어 +${order.credits}건이 충전되었습니다.`);
+          }}
+        />
+      </>
     );
   }
 
@@ -563,6 +627,9 @@ export default function App() {
         onOpenPromptStudio={() => setShowPromptStudio(true)}
         onOpenPalette={() => setIsPaletteOpen(true)}
         onOpenMenu={() => setIsMenuOpen(true)}
+        onOpenAuth={(mode = 'login') => setAuthModalState({ open: true, mode })}
+        onOpenBilling={(planId = null) => setBillingModalState({ open: true, planId })}
+        onLogout={handleLogout}
         theme={theme}
         onToggleTheme={toggleTheme}
         showSSOModal={showSSOModal}
@@ -858,6 +925,34 @@ export default function App() {
         result={selectedApplicant}
         currentJob={currentJob}
         tenantName={currentTenant?.name}
+      />
+
+      <AuthModal
+        isOpen={authModalState.open}
+        initialMode={authModalState.mode}
+        onClose={() => setAuthModalState((prev) => ({ ...prev, open: false }))}
+        onSuccess={({ mode, user }) => {
+          setToastMessage(
+            mode === 'signup'
+              ? `'${user.tenantName || ''}' 기업 계정이 생성되었습니다.`
+              : `${user.name}님, 로그인되었습니다.`
+          );
+        }}
+        onProceedToBilling={(planId) => setBillingModalState({ open: true, planId })}
+      />
+
+      <BillingModal
+        isOpen={billingModalState.open}
+        initialPlanId={billingModalState.planId}
+        onClose={() => setBillingModalState({ open: false, planId: null })}
+        onPaid={({ order }) => {
+          setToastMessage(`${order.planName} 결제가 완료되어 +${order.credits}건이 충전되었습니다.`);
+        }}
+      />
+
+      <TeamAndComplianceModal
+        isOpen={showTeamModal}
+        onClose={() => setShowTeamModal(false)}
       />
     </div>
   );

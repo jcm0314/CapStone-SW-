@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Search, SlidersHorizontal, Building2, ChevronDown, Menu, Moon, Sun } from 'lucide-react';
+import React from 'react';
+import { Search, SlidersHorizontal, Building2, ChevronDown, Menu, Moon, Sun, CreditCard, LogIn, LogOut } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant } from '../contexts/TenantContext';
 import SSOProfileModal from './SSOProfileModal';
@@ -16,15 +16,19 @@ export default function Header({
   onOpenPromptStudio,
   onOpenPalette,
   onOpenMenu,
+  onOpenAuth,
+  onOpenBilling,
+  onLogout,
   theme,
   onToggleTheme,
   showSSOModal,
   setShowSSOModal
 }) {
-  const { currentUser, hasPermission } = useAuth();
+  const { currentUser, isAuthenticated, hasPermission } = useAuth();
   const { currentTenant } = useTenant();
 
   const roleKey = currentUser?.role;
+  const isRealAccount = isAuthenticated && currentUser?.isDemo === false;
 
   return (
     <>
@@ -75,6 +79,16 @@ export default function Header({
 
             <button
               type="button"
+              onClick={() => onOpenBilling?.()}
+              className="hidden md:inline-flex btn btn-ghost btn-sm text-brand-fg font-semibold"
+              title="요금제 선택 및 결제"
+            >
+              <CreditCard className="w-4 h-4" />
+              <span>요금제 · 결제</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setShowSSOModal(true)}
               className="hidden sm:inline-flex btn btn-ghost btn-sm text-fg"
               title="회사 · 계정 전환"
@@ -83,6 +97,28 @@ export default function Header({
               <span className="max-w-[120px] truncate">{currentTenant.name}</span>
               <ChevronDown className="w-3.5 h-3.5 text-fg-subtle" />
             </button>
+
+            {!isRealAccount ? (
+              <button
+                type="button"
+                onClick={() => onOpenAuth?.('login')}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-accent text-accent-ink text-xs font-bold hover:opacity-95 transition-opacity"
+                title="이메일 로그인 또는 기업 회원가입"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">로그인 · 가입</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onLogout?.()}
+                className="hidden sm:inline-flex btn btn-ghost btn-sm text-fg-muted hover:text-bad"
+                title="로그아웃"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>로그아웃</span>
+              </button>
+            )}
 
             {/* Prompt Studio (Admin & Recruiter Only) */}
             {hasPermission('MANAGE_API_KEYS') && (

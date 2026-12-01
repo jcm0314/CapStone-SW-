@@ -113,6 +113,14 @@ async function analyzeWithBffGateway({ name, applyJobId, jobTemplate, cleanText,
     onProgress({ percent: 40, status: '🏢 평가 서버에서 4대 에이전트(Claude) 파이프라인 가동 중...' });
   }
 
+  let authToken = '';
+  try {
+    const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('checkmate_auth_token') : '';
+    if (stored && stored.startsWith('chk_sso_')) authToken = stored;
+  } catch {
+    authToken = '';
+  }
+
   let resp;
   try {
     resp = await fetch(`${apiBase}/api/v1/evaluate`, {
@@ -120,7 +128,8 @@ async function analyzeWithBffGateway({ name, applyJobId, jobTemplate, cleanText,
       headers: {
         'Content-Type': 'application/json',
         'X-Enterprise-Client-Id': 'checkmate-b2b-managed',
-        ...(tenantId ? { 'X-Tenant-Id': tenantId } : {})
+        ...(tenantId ? { 'X-Tenant-Id': tenantId } : {}),
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
       },
       body: JSON.stringify({
         name,
@@ -138,7 +147,10 @@ async function analyzeWithBffGateway({ name, applyJobId, jobTemplate, cleanText,
   const body = await resp.json().catch(() => ({}));
 
   if (!resp.ok || body.error) {
-    throw new Error(`[AI 평가 실패] ${body.message || body.error || `평가 서버 응답 오류 (HTTP ${resp.status})`}`);
+    const evalErr = new Error(`[AI 평가 실패] ${body.message || body.error || `평가 서버 응답 오류 (HTTP ${resp.status})`}`);
+    evalErr.code = body.error || `HTTP_${resp.status}`;
+    evalErr.status = resp.status;
+    throw evalErr;
   }
 
   // Attach local metadata

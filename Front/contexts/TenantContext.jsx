@@ -316,6 +316,64 @@ export function TenantProvider({ children }) {
     };
   }, []);
 
+  // Register or switch to an external tenant returned by Auth signup/login
+  const upsertAndSelectTenant = (tenantObj) => {
+    if (!tenantObj?.id) return null;
+    const normalized = {
+      ...tenantObj,
+      isCustom: tenantObj.isCustom ?? !TENANTS.some((t) => t.id === tenantObj.id),
+      defaultApplicants: tenantObj.defaultApplicants || []
+    };
+    if (normalized.isCustom) {
+      setCustomTenants((prev) => {
+        const next = [normalized, ...prev.filter((t) => t.id !== normalized.id)];
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(CUSTOM_TENANTS_KEY, JSON.stringify(next));
+        }
+        return next;
+      });
+    }
+    setCurrentTenant(normalized);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('checkmate_current_tenant_id', normalized.id);
+    }
+    return normalized;
+  };
+
+  // Apply plan/credit update right after payment confirmation, evaluation deduction, or subscription cancel
+  const applyTenantPlanUpdate = ({ tenantId, plan, creditsAdded = 0, totalCredit, usedCredit, subscriptionStatus, nextBillingDate }) => {
+    const targetId = tenantId || currentTenant.id;
+    const isPreset = TENANTS.some((t) => t.id === targetId);
+    const base = allTenants.find((t) => t.id === targetId) || currentTenant;
+    const nextTotal = typeof totalCredit === 'number'
+      ? totalCredit
+      : (Number(base?.totalCredit) || 0) + Number(creditsAdded || 0);
+    const nextUsed = typeof usedCredit === 'number' ? usedCredit : (Number(base?.usedCredit) || 0);
+    const updated = {
+      ...base,
+      id: targetId,
+      plan: plan || base?.plan || 'Starter',
+      totalCredit: nextTotal,
+      usedCredit: nextUsed,
+      subscriptionStatus: subscriptionStatus || base?.subscriptionStatus || 'active',
+      nextBillingDate: nextBillingDate ?? base?.nextBillingDate ?? null,
+      isCustom: !isPreset ? true : base?.isCustom
+    };
+    if (!isPreset) {
+      setCustomTenants((prev) => {
+        const next = [updated, ...prev.filter((t) => t.id !== targetId)];
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(CUSTOM_TENANTS_KEY, JSON.stringify(next));
+        }
+        return next;
+      });
+    }
+    if (currentTenant.id === targetId) {
+      setCurrentTenant(updated);
+    }
+    return updated;
+  };
+
   return (
     <TenantContext.Provider
       value={{
@@ -323,6 +381,8 @@ export function TenantProvider({ children }) {
         allTenants,
         switchTenant,
         createWorkspace,
+        upsertAndSelectTenant,
+        applyTenantPlanUpdate,
         getTenantApplicants,
         saveTenantApplicants,
         deleteTenantApplicant,

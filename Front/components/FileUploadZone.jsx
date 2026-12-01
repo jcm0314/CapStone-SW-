@@ -91,7 +91,7 @@ export default function FileUploadZone({ onFileSelected, onBatchAnalyze, isAnaly
       <input
         ref={fileInputRef}
         type="file"
-        accept=".txt,.pdf,.docx"
+        accept=".txt,.pdf,.docx,.hwpx,.hwp,.zip"
         multiple
         onChange={handleFileSelect}
         className="hidden"
@@ -117,7 +117,7 @@ export default function FileUploadZone({ onFileSelected, onBatchAnalyze, isAnaly
             {isLoading ? '서류 텍스트 추출 중...' : '파일을 끌어다 놓거나 눌러서 선택하세요'}
           </p>
           <p className="text-[11px] text-fg-muted mt-0.5">
-            <span className="text-brand-fg font-mono font-semibold">.PDF, .TXT, .DOCX</span> · 여러 개 한 번에 가능
+            <span className="text-brand-fg font-mono font-semibold">.PDF, .DOCX, .HWPX, .TXT, .ZIP</span> · 사람인·잡코리아 ZIP 통째로 업로드 가능
           </p>
         </div>
       </div>
