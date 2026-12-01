@@ -142,7 +142,7 @@ ${interviewQuestions.map((q, i) => `${i+1}. [${q.category}] ${q.question}\n - �
                   )}
                 </div>
                 <p className="text-xs text-fg-muted print:text-gray-600">
-                  직무: {applyJobTitle} | 평가 엔진: Anthropic Claude API | 검토 상태: {result.isHumanVerified ? '인간 검토관(HITL) 최종 확정' : 'AI 자동 분석 초안'}
+                  직무: {applyJobTitle} | 평가 엔진: Claude AI | 검토 상태: {result.isHumanVerified ? '담당자 최종 보정 완료' : 'AI 자동 분석 초안'}
                 </p>
               </div>
               <div className="text-right">
@@ -161,7 +161,7 @@ ${interviewQuestions.map((q, i) => `${i+1}. [${q.category}] ${q.question}\n - �
             <p className="text-xs text-fg-muted print:text-gray-800 leading-relaxed">{summary.decisionReason}</p>
             {result.reviewerNote && (
               <div className="mt-2 pt-2 border-t border-line text-[11px] text-warn print:text-amber-900">
-                <span className="font-semibold">인사담당자 HITL 보정 사유:</span> {result.reviewerNote}
+                <span className="font-semibold">담당자 점수 보정 사유:</span> {result.reviewerNote}
               </div>
             )}
           </div>

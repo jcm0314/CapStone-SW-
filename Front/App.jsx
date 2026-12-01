@@ -16,6 +16,10 @@ import TwoTrackPanel from './components/TwoTrackPanel';
 import PerQuestionEvaluation from './components/PerQuestionEvaluation';
 import CandidateFeedbackModal from './components/CandidateFeedbackModal';
 import MailModal from './components/MailModal';
+import BatchMailModal from './components/BatchMailModal';
+import PortalManageModal from './components/PortalManageModal';
+import CandidatePortalPage from './components/CandidatePortalPage';
+import OnboardingTrackerPanel from './components/OnboardingTrackerPanel';
 import AtsIntegrationModal from './components/AtsIntegrationModal';
 import Footer from './components/Footer';
 import { suggestTemplateId } from './services/notificationService';
@@ -41,10 +45,15 @@ export default function App() {
   const { currentTenant, getTenantApplicants, saveTenantApplicants, deleteTenantApplicant, switchTenant, applicantsVersion } = useTenant();
   const { currentUser, hasPermission } = useAuth();
 
+  const [activePortalId, setActivePortalId] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('portal') || null;
+  });
+
   const [showLanding, setShowLanding] = useState(() => {
     if (typeof window === 'undefined') return true;
     const params = new URLSearchParams(window.location.search);
-    return !params.get('share');
+    return !params.get('share') && !params.get('portal');
   });
   const [activeTab, setActiveTab] = useState('evaluator');
   const [currentJob, setCurrentJob] = useState(JOB_TEMPLATES[0]);
@@ -58,6 +67,8 @@ export default function App() {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showCandidateFeedback, setShowCandidateFeedback] = useState(false);
   const [mailTarget, setMailTarget] = useState(null); // { applicant, templateId }
+  const [batchMailState, setBatchMailState] = useState(null); // { applicants, topNIds }
+  const [showPortalModal, setShowPortalModal] = useState(false);
   const [activeShareId, setActiveShareId] = useState(null);
   const [sharedBannerInfo, setSharedBannerInfo] = useState(null);
 
@@ -109,7 +120,7 @@ export default function App() {
     }
 
     setIsAnalyzing(true);
-    setProgressState({ percent: 15, status: '🔒 7종 개인식별정보(PII) 로컬 마스킹 처리 중...' });
+    setProgressState({ percent: 15, status: '🔒 개인정보 자동 가림 처리 중...' });
 
     try {
       // 실패하면 가짜 점수로 대체하지 않고 오류를 그대로 보여줍니다
@@ -285,6 +296,31 @@ export default function App() {
     }
   };
 
+  const handleBatchMailSent = (sentItems = []) => {
+    if (!sentItems.length) return;
+    const byId = new Map(sentItems.map((item) => [item.applicantId, item]));
+    const updatedList = applicantList.map((app) => {
+      const info = byId.get(app.id);
+      if (!info) return app;
+      return {
+        ...app,
+        contactEmail: app.contactEmail || info.to,
+        lastMail: { templateId: info.templateId, to: info.to, sentAt: info.sentAt }
+      };
+    });
+    setApplicantList(updatedList);
+    saveTenantApplicants(updatedList);
+    setToastMessage(`${sentItems.length}명에게 합불 결과 메일을 발송했습니다.`);
+  };
+
+  const handleImportPortalSubmission = (sub) => {
+    if (!sub) return;
+    const matchedJob = JOB_TEMPLATES.find((j) => j.id === sub.jobId);
+    if (matchedJob) setCurrentJob(matchedJob);
+    goView('new');
+    handleAnalyze({ name: sub.name, rawText: sub.rawText });
+  };
+
   // 서류·면접 2-Track 면접 기록 저장
   const handleSaveTwoTrack = (applicantId, interviewTrack) => {
     const updatedList = applicantList.map((app) =>
@@ -295,7 +331,7 @@ export default function App() {
     if (selectedApplicant?.id === applicantId) {
       setSelectedApplicant(updatedList.find((a) => a.id === applicantId) || selectedApplicant);
     }
-    setToastMessage('서류·면접 2-Track 기록이 저장되었습니다.');
+    setToastMessage('서류·면접 비교 기록이 저장되었습니다.');
   };
 
   // 지원자 삭제 (목록 + localStorage + Supabase)
@@ -363,7 +399,7 @@ export default function App() {
 
   const goView = (view) => {
     setIsMenuOpen(false);
-    if (view === 'comparison' || view === 'credits') {
+    if (view === 'comparison' || view === 'credits' || view === 'onboarding') {
       setActiveTab(view);
     } else {
       setActiveTab('evaluator');
@@ -421,6 +457,14 @@ export default function App() {
       case 'modal':
         if (action.modal === 'profile') setShowSSOModal(true);
         if (action.modal === 'ats') setShowAtsModal(true);
+        if (action.modal === 'portal') setShowPortalModal(true);
+        if (action.modal === 'batch-mail') {
+          if (applicantList.length === 0) {
+            setToastMessage('일괄 발송할 평가 완료 지원자가 없습니다.');
+          } else {
+            setBatchMailState({ applicants: applicantList, topNIds: null });
+          }
+        }
         if (action.modal === 'hitl') requireApplicant(() => setShowHITLEditor(true));
         if (action.modal === 'share') requireApplicant(() => setShowShareModal(true));
         if (action.modal === 'report') requireApplicant(() => setShowExportModal(true));
@@ -475,6 +519,24 @@ export default function App() {
   ];
 
   const showResult = activeTab === 'evaluator' && evalView === 'result' && selectedApplicant;
+
+  if (activePortalId) {
+    return (
+      <CandidatePortalPage
+        portalId={activePortalId}
+        onExitPortal={() => {
+          setActivePortalId(null);
+          setShowLanding(false);
+          setShowPortalModal(true);
+          if (typeof window !== 'undefined') {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('portal');
+            window.history.replaceState({}, '', url.toString());
+          }
+        }}
+      />
+    );
+  }
 
   if (showLanding && !sharedBannerInfo) {
     return (
@@ -678,6 +740,15 @@ export default function App() {
                   setShowExportModal(true);
                 }}
                 onSendMail={(app, opts) => openMail(app, opts)}
+                onOpenBatchMail={(payload) => setBatchMailState(payload)}
+              />
+            )}
+
+            {activeTab === 'onboarding' && (
+              <OnboardingTrackerPanel
+                tenantId={currentTenant?.id}
+                companyName={currentTenant?.name}
+                applicants={applicantList}
               />
             )}
 
@@ -753,6 +824,24 @@ export default function App() {
         initialTemplateId={mailTarget?.templateId}
         companyName={currentTenant?.name}
         onSent={handleMailSent}
+      />
+
+      <BatchMailModal
+        isOpen={Boolean(batchMailState)}
+        onClose={() => setBatchMailState(null)}
+        applicants={batchMailState?.applicants || []}
+        topNIds={batchMailState?.topNIds || null}
+        companyName={currentTenant?.name}
+        onBatchSent={handleBatchMailSent}
+      />
+
+      <PortalManageModal
+        isOpen={showPortalModal}
+        onClose={() => setShowPortalModal(false)}
+        tenantId={currentTenant?.id}
+        companyName={currentTenant?.name}
+        onOpenPortalPreview={(portalId) => setActivePortalId(portalId)}
+        onImportSubmission={handleImportPortalSubmission}
       />
 
       <AtsIntegrationModal

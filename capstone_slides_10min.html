@@ -34,7 +34,7 @@
 
     /* Header & Footer */
     .slide-header {
-      padding: 48px 80px 24px 80px;
+      padding: 46px 80px 22px 80px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -44,8 +44,7 @@
     .eyebrow {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: #2563EB;
       margin-bottom: 8px;
     }
@@ -68,11 +67,11 @@
     }
     .slide-body {
       flex: 1;
-      padding: 40px 80px 32px 80px;
+      padding: 36px 80px 30px 80px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 28px;
+      gap: 26px;
       min-height: 0;
     }
     .slide-footer {
@@ -87,15 +86,6 @@
       color: #64748B;
       background: #F8FAFC;
       flex-shrink: 0;
-    }
-    .slide-dark {
-      background: linear-gradient(135deg, #0B1120 0%, #111C38 55%, #172554 100%);
-      color: #FFFFFF;
-    }
-    .slide-dark .slide-footer {
-      background: rgba(15, 23, 42, 0.72);
-      border-top-color: rgba(148, 163, 184, 0.2);
-      color: #94A3B8;
     }
 
     /* Grids & Cards */
@@ -226,6 +216,7 @@
       font-size: 20px;
       font-weight: 700;
     }
+
     /* Editorial Cover & Closing Themes (Zero-Blue Crafted Design) */
     .slide-editorial-cover {
       background-color: #F6F3EC;
@@ -250,17 +241,15 @@
 <body>
 
 <!-- =========================================================================
-     SLIDE 1: TITLE (00:00 ~ 00:20) — Swiss Editorial × Architectural Grid
+     SLIDE 1: TITLE (00:00 ~ 00:20) — Editorial Cover
      ========================================================================= -->
 <section class="slide slide-editorial-cover">
-  <!-- Left Signature 3-Color Highlighter Accent Spine -->
   <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 14px; display: flex; flex-direction: column;">
     <div style="flex: 1; background: #15803D;"></div>
     <div style="flex: 1; background: #D97706;"></div>
     <div style="flex: 1; background: #BE123C;"></div>
   </div>
 
-  <!-- Top-Right Subtle Architectural 4-Agent Geometry SVG -->
   <svg viewBox="0 0 640 520" style="position: absolute; right: 56px; top: 116px; width: 580px; height: 470px; pointer-events: none; opacity: 0.94;">
     <defs>
       <radialGradient id="warmGlow" cx="65%" cy="35%" r="55%">
@@ -274,44 +263,42 @@
     <circle cx="390" cy="210" r="132" fill="none" stroke="#141413" stroke-opacity="0.18" stroke-width="1.2" />
     <line x1="258" y1="210" x2="522" y2="210" stroke="#141413" stroke-opacity="0.15" stroke-width="1.2" />
     <line x1="390" y1="78" x2="390" y2="342" stroke="#141413" stroke-opacity="0.15" stroke-width="1.2" />
-    <!-- 4-Agent Nodes -->
     <circle cx="390" cy="78" r="10" fill="#15803D" />
     <circle cx="522" cy="210" r="10" fill="#BE123C" />
     <circle cx="390" cy="342" r="10" fill="#D97706" />
     <circle cx="258" cy="210" r="10" fill="#141413" />
     <polygon points="390,94 506,210 390,326 274,210" fill="none" stroke="#141413" stroke-opacity="0.28" stroke-width="1.5" />
-    <!-- Center Checkmark Emblem -->
     <circle cx="390" cy="210" r="38" fill="#141413" />
     <path d="M374 211 L385 222 L408 197" fill="none" stroke="#F6F3EC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-    <!-- Tiny Mono Labels -->
-    <text x="410" y="83" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#15803D">01 GROUNDING</text>
-    <text x="458" y="192" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#BE123C">02 CRITIC</text>
-    <text x="410" y="348" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#B45309">03 SUPERVISOR</text>
-    <text x="128" y="215" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#44403C">04 INTERVIEWER</text>
+    <text x="410" y="83" font-size="13.5" font-weight="800" fill="#15803D">01 근거 추출</text>
+    <text x="454" y="192" font-size="13.5" font-weight="800" fill="#BE123C">02 과장 검증</text>
+    <text x="410" y="348" font-size="13.5" font-weight="800" fill="#B45309">03 최종 채점</text>
+    <text x="150" y="215" font-size="13.5" font-weight="800" fill="#44403C">04 면접 질문</text>
   </svg>
 
-  <!-- Top Editorial Meta Bar -->
   <div style="padding: 52px 96px 0 108px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2;">
     <div style="display: flex; align-items: center; gap: 16px;">
       <span style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: #141413; color: #F6F3EC; font-weight: 900; font-size: 20px;">C</span>
-      <span class="mono" style="font-size: 15px; font-weight: 800; letter-spacing: 0.14em; color: #44403C;">DANKOOK UNIV · SOFTWARE ENGINEERING</span>
+      <span style="font-size: 16px; font-weight: 800; letter-spacing: 0.08em; color: #44403C;">단국대학교 소프트웨어학과 · 캡스톤 디자인</span>
     </div>
     <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="padding: 8px 18px; border: 1.5px solid #B45309; border-radius: 999px; font-size: 14.5px; font-weight: 800; color: #92400E; background: #FEF3C7;">
+        🏆 2026 다이나믹 창업캠프 2등
+      </span>
       <span class="mono" style="padding: 8px 18px; border: 1.5px solid #141413; border-radius: 999px; font-size: 14px; font-weight: 800; color: #141413; background: rgba(246, 243, 236, 0.9);">
         2026 CAPSTONE DESIGN · FINAL
       </span>
     </div>
   </div>
 
-  <!-- Main Centerpiece -->
   <div style="flex: 1; padding: 36px 96px 40px 108px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 2;">
-    <div style="margin-top: 34px; max-width: 1120px;">
+    <div style="margin-top: 48px; max-width: 1120px;">
       <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;">
         <span style="width: 10px; height: 10px; border-radius: 999px; background: #15803D;"></span>
         <span style="width: 10px; height: 10px; border-radius: 999px; background: #D97706;"></span>
         <span style="width: 10px; height: 10px; border-radius: 999px; background: #BE123C;"></span>
-        <span style="font-size: 17px; font-weight: 800; color: #57534E; letter-spacing: 0.04em; margin-left: 4px;">
-          TRUSTWORTHY MULTI-AGENT AI SYSTEM
+        <span style="font-size: 17px; font-weight: 800; color: #57534E; margin-left: 4px;">
+          개인정보는 가리고, 평가는 자소서 원문 근거로
         </span>
       </div>
 
@@ -324,41 +311,139 @@
       </div>
     </div>
 
-    <!-- Bottom Asymmetric Editorial Bar -->
     <div style="border-top: 2px solid #141413; padding-top: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;">
       <div style="display: flex; align-items: flex-end; gap: 64px;">
         <div>
-          <div class="mono" style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #78716C; margin-bottom: 8px;">PRESENTER</div>
+          <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.08em; color: #78716C; margin-bottom: 8px;">발표자</div>
           <div style="font-size: 34px; font-weight: 900; color: #141413; letter-spacing: -0.02em;">장천명</div>
           <div style="font-size: 17px; font-weight: 600; color: #57534E; margin-top: 4px;">단국대학교 소프트웨어학과</div>
         </div>
         <div style="height: 68px; width: 1.5px; background: #D6D3CD;"></div>
         <div>
-          <div class="mono" style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #78716C; margin-bottom: 8px;">CORE ARCHITECTURE</div>
+          <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.08em; color: #78716C; margin-bottom: 8px;">핵심 특징</div>
           <div style="font-size: 18px; font-weight: 700; color: #292524; line-height: 1.55;">
-            Selective HITL PII 차단 · 3단계 Fuzzy 바인딩<br />
-            감사 추적(Auditability) · PostgreSQL RLS 격리
+            개인정보 2단계 차단 · 4단계 AI 교차 검증<br />
+            3색 원문 형광펜 근거 · 회사별 데이터 완전 분리
           </div>
         </div>
       </div>
 
-      <!-- Crafted Dark Charcoal QR Dock -->
       <div style="background: #141413; color: #F6F3EC; border-radius: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px;">
         <div style="background: #FFFFFF; border-radius: 12px; padding: 10px; text-align: center;">
           <img src="docs/assets/qr_live.svg" alt="Live QR" style="width: 100px; height: 100px; display: block;" />
-          <div style="font-size: 12px; font-weight: 800; color: #141413; margin-top: 6px;">Live Service</div>
+          <div style="font-size: 12px; font-weight: 800; color: #141413; margin-top: 6px;">실제 서비스</div>
         </div>
         <div style="background: #FFFFFF; border-radius: 12px; padding: 10px; text-align: center;">
           <img src="docs/assets/qr_github.svg" alt="GitHub QR" style="width: 100px; height: 100px; display: block;" />
-          <div style="font-size: 12px; font-weight: 800; color: #141413; margin-top: 6px;">GitHub Repo</div>
+          <div style="font-size: 12px; font-weight: 800; color: #141413; margin-top: 6px;">GitHub 코드</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer" style="background: #EFECE4; border-top: 1px solid #DFDAD0; color: #57534E; padding-left: 108px;">
-    <span>Check-Mate · Dankook University Department of Software Engineering</span>
-    <span class="mono" style="font-weight: 800; color: #141413;">01 / 15</span>
+    <span>Check-Mate · 단국대학교 소프트웨어학과 캡스톤 디자인</span>
+    <span class="mono" style="font-weight: 800; color: #141413;">01 / 13</span>
+  </div>
+</section>
+
+<!-- =========================================================================
+     SLIDE 2: TABLE OF CONTENTS (목차)
+     ========================================================================= -->
+<section class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="eyebrow">CONTENTS · 발표 순서</div>
+      <h2 class="slide-title">목차</h2>
+    </div>
+    <span class="part-pill">전체 6단계 구성</span>
+  </div>
+
+  <div class="slide-body" style="padding: 36px 80px 30px 80px; gap: 24px;">
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1;">
+      <!-- Part 1 -->
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #2563EB;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-blue">PART 01</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #64748B;">p. 03</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">프로젝트 필요성</h3>
+          <p style="font-size: 18px; color: #475569; line-height: 1.55;">기존 채용 검토 한계(AS-IS) vs Check-Mate(TO-BE) · 대표 입장 비용 절감</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #1D4ED8;">문제 정의 &amp; 도입 효과</div>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #0EA5E9;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-blue">PART 02</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #64748B;">p. 04 – 05</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">실제 구현 화면</h3>
+          <p style="font-size: 18px; color: #475569; line-height: 1.55;">3색 원문 형광펜 · 맞춤 면접 질문 · 점수 보정 · 서류-면접 15점 편차 경고</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #0284C7;">실제 배포 서비스 미리보기</div>
+      </div>
+
+      <!-- Part 3 -->
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #0F172A;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-slate">PART 03</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #64748B;">p. 06 – 07</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">시스템 구조</h3>
+          <p style="font-size: 18px; color: #475569; line-height: 1.55;">6종 기술 스택 · ①→⑥ 동작 흐름 · 회사별 데이터베이스 완전 분리</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #334155;">아키텍처 &amp; 데이터 분리</div>
+      </div>
+
+      <!-- Part 4 -->
+      <div class="card-blue" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #1D4ED8;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-blue">PART 04 · 핵심</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #1E40AF;">p. 08 – 10</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">3대 핵심 기술</h3>
+          <p style="font-size: 18px; color: #334155; line-height: 1.55;">4개 멀티 에이전트 교차 검증 · 개인정보 2단계 차단 · 형광펜 매칭 알고리즘</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #1D4ED8;">어떻게 정확도와 신뢰를 확보했나</div>
+      </div>
+
+      <!-- Part 5 -->
+      <div class="card-amber" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #F59E0B;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-amber">PART 05 · 증명</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #92400E;">p. 11 – 12</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">실험 검증 &amp; 현장 실증</h3>
+          <p style="font-size: 18px; color: #334155; line-height: 1.55;">5대 유형 변별력 실험 · ROI · 🏆 창업캠프 2등 · DCC·성운이엔지 실증</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #B45309;">숫자와 현장으로 증명한 완성도</div>
+      </div>
+
+      <!-- Part 6 -->
+      <div class="card-green" style="display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px; border-top: 6px solid #10B981;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-green">PART 06</span>
+            <span class="mono" style="font-size: 15px; font-weight: 800; color: #065F46;">p. 13</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">향후 계획 &amp; Q&amp;A</h3>
+          <p style="font-size: 18px; color: #334155; line-height: 1.55;">성운이엔지 실증 기반 보완 · 창업캠프 심사 피드백 반영 확장 계획</p>
+        </div>
+        <div style="font-size: 14px; font-weight: 800; color: #059669;">실증 기반 로드맵 &amp; 질의응답</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Check-Mate · 목차 (전체 13장 구성)</span>
+    <span>02 / 13</span>
   </div>
 </section>
 
@@ -368,183 +453,97 @@
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 1 · REQUIREMENTS ENGINEERING</div>
-      <h2 class="slide-title">문제 정의 및 요구사항 명세 (FR / NFR)</h2>
+      <div class="eyebrow">PART 1 · 프로젝트 필요성</div>
+      <h2 class="slide-title">기존 채용 검토의 한계 (AS-IS) vs Check-Mate (TO-BE)</h2>
     </div>
-    <span class="part-pill">01 · 문제 &amp; 요구공학</span>
+    <span class="part-pill">01 · AS-IS → TO-BE</span>
   </div>
 
   <div class="slide-body">
     <div class="grid-3">
       <div class="card-red" style="border-top: 6px solid #EF4444;">
-        <span class="badge b-red">난제 1 · 신뢰성</span>
-        <h3 style="font-size: 28px; font-weight: 900; margin: 14px 0 8px 0;">단일 LLM 환각 · 블랙박스</h3>
-        <p style="font-size: 19px; color: #334155;">취준생 <strong>91%</strong> AI 자소서 · 점수 근거 검증 불가</p>
+        <span class="badge b-red">문제 1 · 신뢰 부족</span>
+        <h3 style="font-size: 27px; font-weight: 900; margin: 14px 0 8px 0;">AI가 왜 이 점수인지 모름</h3>
+        <p style="font-size: 18.5px; color: #334155;">취준생 <strong>91%</strong> AI 자소서 · 근거 없이 요약·점수만 제시</p>
       </div>
       <div class="card-amber" style="border-top: 6px solid #F59E0B;">
-        <span class="badge b-amber">난제 2 · 보안</span>
-        <h3 style="font-size: 28px; font-weight: 900; margin: 14px 0 8px 0;">개인정보(PII) 외부 유출</h3>
-        <p style="font-size: 19px; color: #334155;">이력서 <strong>7종 개인정보</strong> 상용 AI 복붙 시 법 위반</p>
+        <span class="badge b-amber">문제 2 · 개인정보 유출</span>
+        <h3 style="font-size: 27px; font-weight: 900; margin: 14px 0 8px 0;">챗GPT 복붙 시 유출 위험</h3>
+        <p style="font-size: 18.5px; color: #334155;">이력서 속 <strong>이름·전화·학교</strong>가 외부 AI에 그대로 전송</p>
       </div>
       <div class="card-blue" style="border-top: 6px solid #2563EB;">
-        <span class="badge b-blue">난제 3 · 단절</span>
-        <h3 style="font-size: 28px; font-weight: 900; margin: 14px 0 8px 0;">30시간 수작업 · 면접 단절</h3>
-        <p style="font-size: 19px; color: #334155;">성운이엔지·아이보테크·DCC 현장 실사 확인</p>
+        <span class="badge b-blue">문제 3 · 시간 · 과정 단절</span>
+        <h3 style="font-size: 27px; font-weight: 900; margin: 14px 0 8px 0;">30시간 수작업 · 면접 단절</h3>
+        <p style="font-size: 18.5px; color: #334155;">성운이엔지·아이보테크·DCC 현장 인터뷰로 확인</p>
       </div>
     </div>
 
-    <table class="eng-table">
+    <table class="eng-table" style="font-size: 18.5px;">
       <thead>
         <tr>
-          <th style="width: 15%;">분류</th>
-          <th style="width: 25%;">요구사항 항목</th>
-          <th style="width: 38%;">핵심 설계 명세</th>
-          <th style="width: 22%;">검증 지표</th>
+          <th style="width: 17%;">비교 항목</th>
+          <th style="width: 39%; background: #334155;">기존 방식 (AS-IS)</th>
+          <th style="width: 44%; background: #1D4ED8;">Check-Mate (TO-BE)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><span class="badge b-blue">FR-1</span></td>
-          <td><strong>원문 근거 교차 검증</strong></td>
-          <td>모든 AI 판정에 원문 1:1 형광펜 좌표 연결</td>
-          <td>원문 일치 <strong>100% (32/32)</strong></td>
+          <td><span class="badge b-blue">채점 신뢰성</span></td>
+          <td style="color: #475569;">AI가 요약만 주고 끝 → <strong>없는 말을 지어내도 알 수 없음</strong></td>
+          <td style="background: #EFF6FF; color: #0F172A;"><strong>점수 근거를 자소서 실제 문장에 3색 형광펜 표시</strong> (없는 문장 차단)</td>
         </tr>
         <tr>
-          <td><span class="badge b-blue">FR-2</span></td>
-          <td><strong>면접 연계 · HITL 보정</strong></td>
-          <td>기여도 질문 · 점수 보정 이력 · 면접관 공유</td>
-          <td><strong>15점 편차</strong> 자동 경고</td>
+          <td><span class="badge b-amber">개인정보 보호</span></td>
+          <td style="color: #475569;">이름·전화를 일일이 지우거나 그대로 복붙해 <strong>유출 위험</strong></td>
+          <td style="background: #EFF6FF; color: #0F172A;">전송 전 <strong>브라우저에서 개인정보 자동 가림</strong> + 예외 1줄만 3초 확인</td>
         </tr>
         <tr>
-          <td><span class="badge b-green">NFR-1</span></td>
-          <td><strong>보안 · 테넌트 격리</strong></td>
-          <td>로컬 2중 PII 차단 · Zero-Key · 기업별 RLS</td>
-          <td>PII 오탐 <strong>0건</strong> · HMAC 토큰</td>
+          <td><span class="badge b-green">서류–면접 연계</span></td>
+          <td style="color: #475569;">서류 검토와 면접이 따로 놀아 <strong>자소서 허점을 놓침</strong></td>
+          <td style="background: #EFF6FF; color: #0F172A;">약점을 찌르는 <strong>맞춤 면접 질문 자동 생성</strong> + 서류·면접 15점 차이 경고</td>
         </tr>
         <tr>
-          <td><span class="badge b-green">NFR-2</span></td>
-          <td><strong>결함 허용 · 비용 효율</strong></td>
-          <td>장애 시 가짜 점수 금지 · FNV-1a 해시 캐시</td>
-          <td><strong>31.4초 · ~7원</strong> · 68%↓</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="slide-footer">
-    <span>Part 1. 문제 정의 &amp; 요구공학</span>
-    <span>02 / 15</span>
-  </div>
-</section>
-
-<!-- =========================================================================
-     SLIDE 3: COMPARISON & QUALITY ATTRIBUTES (01:00 ~ 01:40)
-     ========================================================================= -->
-<section class="slide">
-  <div class="slide-header">
-    <div>
-      <div class="eyebrow">PART 1 · ISO/IEC 25010 QUALITY GOALS</div>
-      <h2 class="slide-title">기존 도구 비교 및 4대 소프트웨어 품질 속성</h2>
-    </div>
-    <span class="part-pill">01 · 기존 비교 &amp; 품질 목표</span>
-  </div>
-
-  <div class="slide-body">
-    <table class="eng-table">
-      <thead>
-        <tr>
-          <th style="width: 18%;">비교 축</th>
-          <th style="width: 20%;">상용 LLM (챗GPT)</th>
-          <th style="width: 20%;">1세대 ATS</th>
-          <th style="width: 19%;">대기업용 AI</th>
-          <th style="width: 23%; background: #1D4ED8;">Check-Mate</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>추론 신뢰성</strong></td>
-          <td>단일 프롬프트 · 환각</td>
-          <td>일정 관리 위주</td>
-          <td>판정 근거 비공개</td>
-          <td style="background: #EFF6FF; font-weight: 800; color: #1E3A8A;">4-Agent + 원문 1:1 매핑</td>
-        </tr>
-        <tr>
-          <td><strong>개인정보 보호</strong></td>
-          <td>원문 유출 · 학습 위험</td>
-          <td>수동 블라인드</td>
-          <td>고비용 폐쇄 구축</td>
-          <td style="background: #EFF6FF; font-weight: 800; color: #1E3A8A;">로컬 자동 + Selective HITL</td>
-        </tr>
-        <tr>
-          <td><strong>감사 추적</strong></td>
-          <td>이력 휘발</td>
-          <td>AI 근거 미연계</td>
-          <td>보정 추적 제한</td>
-          <td style="background: #EFF6FF; font-weight: 800; color: #1E3A8A;">에이전트 로그 + HITL 이력</td>
-        </tr>
-        <tr>
-          <td><strong>운영 원가</strong></td>
-          <td>매번 수작업</td>
-          <td>시스템 전환 필요</td>
-          <td>연 수백~수천만 원</td>
-          <td style="background: #EFF6FF; font-weight: 800; color: #1E3A8A;">PDF 30초 · 건당 ~7원</td>
+          <td><span class="badge b-slate">대표 비용·시간</span></td>
+          <td style="color: #475569;">150명 서류 <strong>30시간 × 시급 3만 원 = 인건비 90만 원</strong></td>
+          <td style="background: #EFF6FF; color: #0F172A;"><strong>2시간 검토(6만) + 월 구독 9.9만 = 총 16만 원</strong> (회당 <strong>74만 원 절감</strong>)</td>
         </tr>
       </tbody>
     </table>
 
-    <div class="grid-4">
-      <div class="card-blue" style="padding: 24px;">
-        <div style="font-size: 14px; font-weight: 800; color: #2563EB;">01 · RELIABILITY</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0 6px 0;">신뢰성 · 결함 허용</div>
-        <p style="font-size: 17px; color: #334155;">결정적 Fuzzy 검증 · 가짜 점수 0</p>
-      </div>
-      <div class="card-green" style="padding: 24px;">
-        <div style="font-size: 14px; font-weight: 800; color: #059669;">02 · SECURITY</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0 6px 0;">Privacy-by-Design</div>
-        <p style="font-size: 17px; color: #334155;">Zero-Key · 2중 PII · RLS 격리</p>
-      </div>
-      <div class="card-amber" style="padding: 24px;">
-        <div style="font-size: 14px; font-weight: 800; color: #D97706;">03 · AUDITABILITY</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0 6px 0;">설명 가능 · 감사</div>
-        <p style="font-size: 17px; color: #334155;">중간 추론 + 인간 보정 사유 보존</p>
-      </div>
-      <div class="card" style="padding: 24px;">
-        <div style="font-size: 14px; font-weight: 800; color: #475569;">04 · EFFICIENCY</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0 6px 0;">비동기 · 캐싱</div>
-        <p style="font-size: 17px; color: #334155;">Web Worker · FNV-1a 비용 68%↓</p>
-      </div>
+    <div class="strip-dark" style="font-size: 18px; padding: 15px 26px;">
+      <span>대표 입장 이득 (150명 채용 1회 · 시급 3만 원): <span style="color: #FCA5A5;">AS-IS 30시간 · 90만 원</span> ➜ <span style="color: #6EE7B7;">TO-BE 2시간 · 16만 원 (회당 74만 원 · 28시간 절약)</span></span>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 1. 기존 접근법 비교 &amp; ISO/IEC 25010 품질 속성</span>
-    <span>03 / 15</span>
+    <span>Part 1. 기존 방식(AS-IS) vs Check-Mate(TO-BE)</span>
+    <span>03 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 4: PRODUCTION UI I (06:00 ~ 06:45)
+     SLIDE 3: PRODUCTION UI I (01:20 ~ 02:10)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 2 · PRODUCTION IMPLEMENTATION I</div>
-      <h2 class="slide-title">프로덕션 구현 ① : 비식별 원문 · 3색 근거 · 질문 · HITL</h2>
+      <div class="eyebrow">PART 2 · 실제 구현 화면 먼저 보기</div>
+      <h2 class="slide-title">구현 결과 ① : 개인정보 가림 · 3색 근거 · 질문 · 점수 보정</h2>
     </div>
-    <span class="part-pill">02 · 프로덕션 구현</span>
+    <span class="part-pill">02 · 실제 구현 화면</span>
   </div>
 
-  <div class="slide-body" style="padding-top: 28px; padding-bottom: 24px;">
+  <div class="slide-body" style="padding-top: 26px; padding-bottom: 24px;">
     <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; flex: 1; min-height: 0;">
       <div class="ui-win" style="height: 100%;">
         <div class="ui-bar">
           <span class="dot" style="background: #EF4444;"></span>
           <span class="dot" style="background: #F59E0B;"></span>
           <span class="dot" style="background: #10B981;"></span>
-          <span class="ui-title">① 7종 PII 비식별 + 3색 형광펜 원문 매핑</span>
+          <span class="ui-title">① 개인정보 자동 가림 + 자소서 원문 3색 형광펜 근거</span>
         </div>
         <div style="flex: 1; overflow: hidden;">
-          <img src="docs/assets/current_ir/04_pii_and_evidence_current.png" alt="PII and Evidence" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
+          <img src="docs/assets/current_ir/04_pii_and_evidence_current.png" alt="개인정보 가림과 3색 형광펜 근거" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
         </div>
       </div>
 
@@ -554,10 +553,10 @@
             <span class="dot" style="background: #EF4444;"></span>
             <span class="dot" style="background: #F59E0B;"></span>
             <span class="dot" style="background: #10B981;"></span>
-            <span class="ui-title">② 기여도 팩트체크 압박 질문</span>
+            <span class="ui-title">② 실제 기여도 확인용 맞춤 면접 질문</span>
           </div>
           <div style="flex: 1; overflow: hidden;">
-            <img src="docs/assets/current_ir/06_keyword_questions_current.png" alt="Questions" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
+            <img src="docs/assets/current_ir/06_keyword_questions_current.png" alt="맞춤 면접 질문" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 0.95; min-height: 0;">
@@ -566,10 +565,10 @@
               <span class="dot" style="background: #EF4444;"></span>
               <span class="dot" style="background: #F59E0B;"></span>
               <span class="dot" style="background: #10B981;"></span>
-              <span class="ui-title">③ HITL 보정·감사</span>
+              <span class="ui-title">③ 담당자 점수 보정</span>
             </div>
             <div style="flex: 1; overflow: hidden;">
-              <img src="docs/assets/current_ir/07_hitl_modal_current.png" alt="HITL" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" />
+              <img src="docs/assets/current_ir/07_hitl_modal_current.png" alt="담당자 점수 보정" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" />
             </div>
           </div>
           <div class="ui-win" style="height: 100%;">
@@ -580,7 +579,7 @@
               <span class="ui-title">④ 면접관 실시간 공유</span>
             </div>
             <div style="flex: 1; overflow: hidden;">
-              <img src="docs/assets/current_ir/08_share_modal_current.png" alt="Share" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" />
+              <img src="docs/assets/current_ir/08_share_modal_current.png" alt="면접관 실시간 공유" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" />
             </div>
           </div>
         </div>
@@ -589,40 +588,40 @@
   </div>
 
   <div class="slide-footer">
-    <span>Part 2. 프로덕션 구현 결과 ① — GCP Cloud Run 실제 배포 화면</span>
-    <span>04 / 15</span>
+    <span>Part 2. 실제 구현 결과 ① — 구글 클라우드 실제 배포 화면</span>
+    <span>04 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 5: PRODUCTION UI II & E2E FLOW (06:45 ~ 07:30)
+     SLIDE 5: PRODUCTION UI II & E2E FLOW (02:25 ~ 03:10)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 2 · PRODUCTION IMPLEMENTATION II &amp; E2E DEMO</div>
-      <h2 class="slide-title">프로덕션 구현 ② : 통합 비교 및 5단계 E2E 시연</h2>
+      <div class="eyebrow">PART 2 · 실제 구현 화면 및 전체 흐름</div>
+      <h2 class="slide-title">구현 결과 ② : 서류·면접 통합 비교 및 5단계 사용 흐름</h2>
     </div>
-    <span class="part-pill">02 · E2E 시연</span>
+    <span class="part-pill">02 · 통합 비교 &amp; 시연</span>
   </div>
 
   <div class="slide-body" style="padding-top: 26px; padding-bottom: 24px; gap: 20px;">
     <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;">
       <div class="card-blue" style="padding: 14px 18px;">
         <div style="font-size: 13px; font-weight: 800; color: #2563EB;">STEP 01</div>
-        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">기업 가입 · 격리</div>
+        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">회사 공간 생성 · 분리</div>
       </div>
       <div class="card-blue" style="padding: 14px 18px;">
         <div style="font-size: 13px; font-weight: 800; color: #2563EB;">STEP 02</div>
-        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">PDF · Selective PII</div>
+        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">PDF · 개인정보 가림</div>
       </div>
       <div class="card-blue" style="padding: 14px 18px;">
         <div style="font-size: 13px; font-weight: 800; color: #2563EB;">STEP 03</div>
-        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">4-Agent 31.4초 분석</div>
+        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">4단계 AI 31초 분석</div>
       </div>
       <div class="card-blue" style="padding: 14px 18px;">
         <div style="font-size: 13px; font-weight: 800; color: #2563EB;">STEP 04</div>
-        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">면접 공유 · HITL</div>
+        <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">면접 공유 · 점수 보정</div>
       </div>
       <div class="card-green" style="padding: 14px 18px;">
         <div style="font-size: 13px; font-weight: 800; color: #059669;">STEP 05</div>
@@ -636,10 +635,10 @@
           <span class="dot" style="background: #EF4444;"></span>
           <span class="dot" style="background: #F59E0B;"></span>
           <span class="dot" style="background: #10B981;"></span>
-          <span class="ui-title">서류·면접 Two-Track 비교 (15점 편차 자동 경고)</span>
+          <span class="ui-title">서류·면접 동시 비교 화면 (15점 이상 차이 시 자동 경고)</span>
         </div>
         <div style="flex: 1; overflow: hidden;">
-          <img src="docs/assets/current_ir/09_two_track_panel_current.png" alt="Two-Track" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
+          <img src="docs/assets/current_ir/09_two_track_panel_current.png" alt="서류 면접 동시 비교" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
         </div>
       </div>
       <div class="ui-win" style="height: 100%;">
@@ -647,849 +646,1028 @@
           <span class="dot" style="background: #EF4444;"></span>
           <span class="dot" style="background: #F59E0B;"></span>
           <span class="dot" style="background: #10B981;"></span>
-          <span class="ui-title">다차원 비교 · 컷오프 시뮬레이션 · N-gram 표절 매트릭스</span>
+          <span class="ui-title">지원자 한눈에 비교 · 합격선 모의계산 · 복붙 표절 검사</span>
         </div>
         <div style="flex: 1; overflow: hidden;">
-          <img src="docs/assets/current_ir/10_comparison_current.png" alt="Comparison" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
+          <img src="docs/assets/current_ir/10_comparison_current.png" alt="지원자 비교 및 표절 검사" style="width: 100%; height: 100%; object-fit: cover; object-position: top left;" />
         </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 2. 프로덕션 구현 결과 ② — E2E 통합 워크플로우</span>
-    <span>05 / 15</span>
+    <span>Part 2. 실제 구현 결과 ② — 채용 전 과정 단일 화면 통합</span>
+    <span>05 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 6: SYSTEM ARCHITECTURE (01:40 ~ 02:15)
+     SLIDE 6: SYSTEM ARCHITECTURE & RUNTIME FLOW (03:10 ~ 03:50)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 3 · SYSTEM ARCHITECTURE</div>
-      <h2 class="slide-title">3계층 시스템 아키텍처 (Zero-Key BFF &amp; Web Worker)</h2>
+      <div class="eyebrow">PART 3 · 시스템 구조와 동작 원리</div>
+      <h2 class="slide-title">전체 시스템 아키텍처 및 실시간 동작 흐름 (① → ⑥)</h2>
     </div>
-    <span class="part-pill">03 · 시스템 아키텍처</span>
+    <span class="part-pill">03 · 아키텍처 &amp; 동작 원리</span>
   </div>
 
-  <div class="slide-body">
-    <div style="display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: stretch; gap: 6px; flex: 1;">
-      <!-- Layer 1 -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 18px; border-top: 6px solid #2563EB;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-blue">1. Client SPA</span>
-          <span class="mono" style="font-size: 15px; color: #64748B;">React 18 · Vite</span>
+  <div class="slide-body" style="padding: 18px 80px 20px 80px; gap: 14px;">
+    <!-- Tech Stack Icon Strip -->
+    <div style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 16px; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+      <span style="background: #0F172A; color: #FFFFFF; font-size: 13.5px; font-weight: 800; padding: 7px 14px; border-radius: 10px; white-space: nowrap;">사용 기술 스택</span>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; flex: 1;">
+        <!-- 1. React -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" style="flex-shrink: 0;">
+            <circle cx="16" cy="16" r="2.7" fill="#0284C7" />
+            <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#0284C7" stroke-width="1.8" />
+            <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#0284C7" stroke-width="1.8" transform="rotate(60 16 16)" />
+            <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#0284C7" stroke-width="1.8" transform="rotate(120 16 16)" />
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">React</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #0369A1;">웹 화면</div>
+          </div>
         </div>
-        <div class="card-white">
-          <div style="font-size: 21px; font-weight: 900;">로컬 PDF · DOCX 파싱</div>
-          <div style="font-size: 16px; color: #475569; margin-top: 4px;">서버 전송 전 브라우저 텍스트 추출</div>
+        <!-- 2. Node.js -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" style="flex-shrink: 0;">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#16A34A" />
+            <text x="16" y="20" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900" font-family="sans-serif">JS</text>
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">Node.js</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #15803D;">백엔드 서버</div>
+          </div>
         </div>
-        <div class="card-white" style="background: #EFF6FF; border-color: #93C5FD;">
-          <div style="font-size: 21px; font-weight: 900; color: #1E3A8A;">Web Worker 오프로딩</div>
-          <div style="font-size: 16px; color: #334155; margin-top: 4px;">PII · Fuzzy 매칭 · 표절 비동기 연산</div>
+        <!-- 3. Claude AI -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" style="flex-shrink: 0;">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#D97757" />
+            <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+              <line x1="16" y1="7" x2="16" y2="25" />
+              <line x1="7" y1="16" x2="25" y2="16" />
+              <line x1="9.6" y1="9.6" x2="22.4" y2="22.4" />
+              <line x1="22.4" y1="9.6" x2="9.6" y2="22.4" />
+            </g>
+            <circle cx="16" cy="16" r="2.2" fill="#D97757" />
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">Claude AI</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #C2410C;">4단계 분석</div>
+          </div>
         </div>
-        <div class="card-white">
-          <div style="font-size: 21px; font-weight: 900;">FNV-1a 64bit 캐시</div>
-          <div style="font-size: 16px; color: #475569; margin-top: 4px;">중복 분석 API 비용 <strong>68% 절감</strong></div>
+        <!-- 4. PostgreSQL -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" style="flex-shrink: 0;">
+            <ellipse cx="16" cy="8" rx="11" ry="4.5" fill="#1D4ED8" />
+            <path d="M5 8 v7 c0 2.5 4.9 4.5 11 4.5 s11-2 11-4.5 V8" fill="#2563EB" />
+            <path d="M5 15 v8 c0 2.5 4.9 4.5 11 4.5 s11-2 11-4.5 v-8" fill="#3B82F6" />
+            <ellipse cx="16" cy="8" rx="11" ry="4.5" fill="#60A5FA" />
+            <path d="M5 15 c0 2.5 4.9 4.5 11 4.5 s11-2 11-4.5" fill="none" stroke="#DBEAFE" stroke-width="1.3" />
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">PostgreSQL</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #1D4ED8;">클라우드 DB</div>
+          </div>
         </div>
-        <div style="margin-top: auto; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 12px; padding: 14px 18px; font-size: 16px; font-weight: 800; color: #166534;">
-          🔒 Zero-Key: 브라우저 AI 키 0개
+        <!-- 5. Google Cloud -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 32 32" width="28" height="28" style="flex-shrink: 0;">
+            <path d="M23.5 14.2 A7.5 7.5 0 0 0 9.6 11.8" fill="none" stroke="#EA4335" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M9.6 11.8 A6 6 0 0 0 8.5 23.5 L16 23.5" fill="none" stroke="#4285F4" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M16 23.5 L23 23.5 A5.2 5.2 0 0 0 26.8 18.8" fill="none" stroke="#34A853" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M26.8 18.8 A5.2 5.2 0 0 0 23.5 14.2" fill="none" stroke="#FBBC05" stroke-width="3.6" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">Google Cloud</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #475569;">서울 서버 배포</div>
+          </div>
         </div>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #2563EB;">➜</div>
-
-      <!-- Layer 2 -->
-      <div class="card-dark" style="display: flex; flex-direction: column; gap: 18px; border-top: 6px solid #38BDF8;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-dark">2. Express BFF</span>
-          <span class="mono" style="font-size: 15px; color: #94A3B8;">Node 22 · Cloud Run</span>
-        </div>
-        <div style="background: #1E293B; border: 1px solid #334155; border-radius: 14px; padding: 20px 24px;">
-          <div style="font-size: 21px; font-weight: 900;">보안 · 인증 게이트웨이</div>
-          <div style="font-size: 16px; color: #CBD5E1; margin-top: 4px;">Rate Limit · CORS · HMAC-SHA256</div>
-        </div>
-        <div style="background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(96, 165, 250, 0.5); border-radius: 14px; padding: 20px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #93C5FD;">단일 평가 경로</div>
-          <div style="font-size: 16px; color: #E2E8F0; margin-top: 4px;"><code>/api/v1/evaluate</code> · 4-Agent 실행</div>
-        </div>
-        <div style="background: #1E293B; border: 1px solid #334155; border-radius: 14px; padding: 20px 24px;">
-          <div style="font-size: 21px; font-weight: 900;">가입 · 공유 · 메일 API</div>
-          <div style="font-size: 16px; color: #CBD5E1; margin-top: 4px;"><code>/tenants/register</code> · CSPRNG 링크</div>
-        </div>
-        <div style="margin-top: auto; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 12px; padding: 14px 18px; font-size: 16px; font-weight: 800; color: #FDE68A;">
-          ⚡ Feature Flag로 미인증 릴레이 차단
-        </div>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #2563EB;">➜</div>
-
-      <!-- Layer 3 -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 18px; border-top: 6px solid #10B981;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-green">3. AI &amp; Data</span>
-          <span class="mono" style="font-size: 15px; color: #64748B;">Claude · Supabase</span>
-        </div>
-        <div class="card-white">
-          <div style="font-size: 21px; font-weight: 900;">Anthropic Claude API</div>
-          <div style="font-size: 16px; color: #475569; margin-top: 4px;"><code>claude-haiku-5-5</code> · 학습 미사용</div>
-        </div>
-        <div class="card-white" style="background: #ECFDF5; border-color: #86EFAC;">
-          <div style="font-size: 21px; font-weight: 900; color: #065F46;">Supabase PostgreSQL</div>
-          <div style="font-size: 16px; color: #334155; margin-top: 4px;">7-Table RLS 격리 · Realtime 협업</div>
-        </div>
-        <div class="card-white">
-          <div style="font-size: 21px; font-weight: 900;">Offline-First 폴백</div>
-          <div style="font-size: 16px; color: #475569; margin-top: 4px;">로컬 캐시 + 10초 폴링 무중단</div>
-        </div>
-        <div style="margin-top: auto; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 14px 18px; font-size: 16px; font-weight: 800; color: #1E40AF;">
-          📦 Docker · Cloud Run · K8s / Terraform
+        <!-- 6. GitHub -->
+        <div style="display: flex; align-items: center; gap: 10px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 11px; padding: 7px 12px;">
+          <svg viewBox="0 0 24 24" width="26" height="26" style="flex-shrink: 0;">
+            <path fill="#0F172A" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.7-.3 2.6-.3.9 0 1.8.1 2.6.3 2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v3c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9 0-5.8-4.7-10.5-10.5-10.5z" />
+          </svg>
+          <div>
+            <div style="font-size: 14.5px; font-weight: 900; color: #0F172A; line-height: 1.15;">GitHub</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #475569;">코드 · 점검</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="strip-dark">
-      <span>핵심 설계: <span style="color: #60A5FA;">민감 데이터 처리(로컬)</span>와 <span style="color: #34D399;">비밀키 통제(서버)</span>의 물리적 분리</span>
-      <span class="mono" style="font-size: 15px; color: #94A3B8;">docs/ARCHITECTURE.md</span>
+    <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 18px; padding: 12px 16px; flex: 1; display: flex; align-items: center; justify-content: center;">
+      <svg viewBox="0 0 1720 560" style="width: 100%; height: 100%; max-height: 515px;">
+        <defs>
+          <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#2563EB" />
+          </marker>
+          <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#059669" />
+          </marker>
+          <marker id="arrSlate" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#475569" />
+          </marker>
+        </defs>
+
+        <!-- ZONE 1: CLIENT BROWSER -->
+        <rect x="14" y="14" width="540" height="532" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+        <rect x="30" y="28" width="236" height="32" rx="16" fill="#2563EB" />
+        <text x="148" y="49" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800">1. 사용자 브라우저 (웹 화면)</text>
+        <text x="536" y="49" text-anchor="end" fill="#1E40AF" font-size="13.5" font-weight="700">개인정보 선제 차단 구역</text>
+
+        <!-- Step 1 -->
+        <rect x="38" y="82" width="492" height="84" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.8" />
+        <circle cx="68" cy="124" r="16" fill="#2563EB" />
+        <text x="68" y="130" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">1</text>
+        <text x="98" y="116" fill="#0F172A" font-size="18.5" font-weight="900">PDF · 워드 파일 글자 추출</text>
+        <text x="98" y="142" fill="#475569" font-size="14.5" font-weight="600">서버로 보내기 전, 내 컴퓨터 브라우저에서 바로 글자 읽기</text>
+
+        <line x1="284" y1="166" x2="284" y2="196" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrBlue)" />
+
+        <!-- Step 2 -->
+        <rect x="38" y="202" width="492" height="98" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2" />
+        <circle cx="68" cy="251" r="16" fill="#D97706" />
+        <text x="68" y="257" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">2</text>
+        <text x="98" y="236" fill="#0F172A" font-size="18.5" font-weight="900">개인정보 2단계 차단 (백그라운드 처리)</text>
+        <text x="98" y="261" fill="#475569" font-size="14.5" font-weight="600">1차 자동 가림(94.4% · 잘못 지움 0) → 2차 의심 문장 1줄만 확인</text>
+        <text x="98" y="284" fill="#B45309" font-size="13.5" font-weight="800">별도 백그라운드에서 계산해 대량 서류도 화면 멈춤 없음</text>
+
+        <line x1="284" y1="300" x2="284" y2="330" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrBlue)" />
+
+        <!-- Step 3 -->
+        <rect x="38" y="336" width="492" height="92" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
+        <circle cx="68" cy="382" r="16" fill="#059669" />
+        <text x="68" y="388" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">3</text>
+        <text x="98" y="370" fill="#0F172A" font-size="18.5" font-weight="900">기존 분석 결과 재사용 확인</text>
+        <text x="98" y="395" fill="#475569" font-size="14.5" font-weight="600">회사 · 직무 · 자소서 · 기준이 같으면 저장된 결과 재사용</text>
+        <text x="98" y="416" fill="#059669" font-size="13.5" font-weight="800">이미 분석한 서류 → 0초 · 0원 즉시 표시 (비용 68% 절감)</text>
+
+        <!-- Step 6 -->
+        <rect x="38" y="448" width="492" height="78" rx="12" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+        <circle cx="68" cy="487" r="16" fill="#15803D" />
+        <text x="68" y="493" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">6</text>
+        <text x="98" y="479" fill="#14532D" font-size="18.5" font-weight="900">원문 문장 위치 찾기 &amp; 3색 형광펜 표시</text>
+        <text x="98" y="504" fill="#166534" font-size="14" font-weight="700">AI가 뽑은 근거를 실제 자소서 위치에 맞춰 3색으로 칠함</text>
+
+        <!-- ZONE 2: BACKEND SERVER -->
+        <rect x="614" y="14" width="510" height="532" rx="18" fill="#0F172A" stroke="#334155" stroke-width="2" />
+        <rect x="630" y="28" width="256" height="32" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2" />
+        <text x="758" y="49" text-anchor="middle" fill="#93C5FD" font-size="14.5" font-weight="800">2. 백엔드 서버 (구글 클라우드)</text>
+        <text x="1106" y="49" text-anchor="end" fill="#94A3B8" font-size="13.5" font-weight="700">AI 비밀키 안전 보관 구역</text>
+
+        <!-- Step 4 -->
+        <rect x="638" y="82" width="462" height="122" rx="12" fill="#1E293B" stroke="#475569" stroke-width="1.8" />
+        <circle cx="668" cy="126" r="16" fill="#38BDF8" />
+        <text x="668" y="132" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="900">4</text>
+        <text x="698" y="116" fill="#FFFFFF" font-size="18.5" font-weight="900">보안 검사 및 단일 AI 요청 창구</text>
+        <text x="698" y="142" fill="#CBD5E1" font-size="14.5" font-weight="600">• 과도한 요청 차단 · 허용된 사이트만 접속 허용</text>
+        <text x="698" y="165" fill="#CBD5E1" font-size="14.5" font-weight="600">• 위변조 방지 로그인 인증으로 권한 확인</text>
+        <text x="698" y="188" fill="#93C5FD" font-size="14.5" font-weight="700">• 서버에서 한 번 더 개인정보 가림 후 AI 호출</text>
+
+        <rect x="638" y="228" width="462" height="132" rx="12" fill="#172554" stroke="#60A5FA" stroke-width="1.8" />
+        <text x="660" y="260" fill="#93C5FD" font-size="17.5" font-weight="900">4단계 AI 순서 제어 엔진</text>
+        <text x="660" y="288" fill="#E2E8F0" font-size="14.5" font-weight="600">추출 → 과장 검증 → 채점 → 질문 순서로 서버가 직접 실행</text>
+        <text x="660" y="314" fill="#FDE68A" font-size="14" font-weight="700">• 핵심 단계 오류 시 → 가짜 점수 없이 오류 안내</text>
+        <text x="660" y="338" fill="#86EFAC" font-size="14" font-weight="700">• 질문 단계만 오류 시 → 서류 점수는 보존하고 안내</text>
+
+        <rect x="638" y="384" width="462" height="142" rx="12" fill="#1E293B" stroke="#475569" stroke-width="1.8" />
+        <text x="660" y="416" fill="#F8FAFC" font-size="17.5" font-weight="900">회사 가입 · 공유 · 메일 처리</text>
+        <text x="660" y="445" fill="#CBD5E1" font-size="14.5" font-weight="600">• 실제 기업 회원가입 및 회사별 독립 공간 발급</text>
+        <text x="660" y="471" fill="#CBD5E1" font-size="14.5" font-weight="600">• 추측 불가능한 면접관 전용 보안 링크 생성</text>
+        <text x="660" y="497" fill="#FDE68A" font-size="14.5" font-weight="700">• 합불 결과 메일 발송 (미인증 악용 차단 설정)</text>
+
+        <!-- ZONE 3: AI & DB -->
+        <rect x="1184" y="14" width="522" height="532" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2" />
+        <rect x="1200" y="28" width="212" height="32" rx="16" fill="#059669" />
+        <text x="1306" y="49" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800">3. AI 모델 &amp; 데이터베이스</text>
+        <text x="1688" y="49" text-anchor="end" fill="#065F46" font-size="13.5" font-weight="700">생성형 AI · 클라우드 DB</text>
+
+        <!-- Step 5 -->
+        <rect x="1208" y="82" width="474" height="194" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="2" />
+        <circle cx="1238" cy="116" r="16" fill="#059669" />
+        <text x="1238" y="122" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">5</text>
+        <text x="1268" y="122" fill="#0F172A" font-size="18.5" font-weight="900">생성형 AI 4단계 분석 (Claude)</text>
+        <rect x="1230" y="142" width="102" height="44" rx="8" fill="#DBEAFE" />
+        <text x="1281" y="169" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="800">1. 근거 추출</text>
+        <rect x="1340" y="142" width="96" height="44" rx="8" fill="#FEE2E2" />
+        <text x="1388" y="169" text-anchor="middle" fill="#B91C1C" font-size="14" font-weight="800">2. 과장 검증</text>
+        <rect x="1444" y="142" width="104" height="44" rx="8" fill="#DCFCE7" />
+        <text x="1496" y="169" text-anchor="middle" fill="#15803D" font-size="14" font-weight="800">3. 최종 채점</text>
+        <rect x="1556" y="142" width="106" height="44" rx="8" fill="#EDE9FE" />
+        <text x="1609" y="169" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">4. 면접 질문</text>
+        <text x="1230" y="218" fill="#334155" font-size="14.5" font-weight="700">• 기업용 유료 AI 연결 (데이터 학습 금지 계약)</text>
+        <text x="1230" y="244" fill="#059669" font-size="14.5" font-weight="800">• 평균 31.4초 · 건당 ~7원 · 정해진 양식으로 응답</text>
+
+        <rect x="1208" y="302" width="474" height="132" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
+        <text x="1232" y="336" fill="#065F46" font-size="18.5" font-weight="900">클라우드 데이터베이스 (PostgreSQL)</text>
+        <text x="1232" y="366" fill="#334155" font-size="14.5" font-weight="600">• DB 단계에서 A사·B사 데이터를 완전히 분리 저장</text>
+        <text x="1232" y="392" fill="#334155" font-size="14.5" font-weight="600">• 평가 근거·담당자 수정 이력 저장 + 면접관 실시간 동기화</text>
+        <text x="1232" y="418" fill="#475569" font-size="13.5" font-weight="700">• 인터넷이 끊겨도 내 PC 임시 저장으로 끊김 없이 동작</text>
+
+        <rect x="1208" y="454" width="474" height="72" rx="12" fill="#0F172A" />
+        <text x="1232" y="484" fill="#93C5FD" font-size="15.5" font-weight="800">운영 · 배포 환경</text>
+        <text x="1232" y="509" fill="#E2E8F0" font-size="14" font-weight="600">코드 버전 관리 · 204건 사전 점검 · 서울 서버 상시 운영</text>
+
+        <!-- CROSS-ZONE ARROWS -->
+        <path d="M 530 374 L 584 374 L 584 142 L 630 142" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)" />
+        <rect x="544" y="232" width="78" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+        <text x="583" y="251" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800">신규 분석</text>
+        <text x="583" y="267" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800">암호화 전송</text>
+
+        <line x1="869" y1="204" x2="869" y2="224" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrBlue)" />
+        <path d="M 1100 288 L 1152 288 L 1152 178 L 1200 178" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arrGreen)" />
+        <rect x="1114" y="212" width="76" height="40" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" />
+        <text x="1152" y="230" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="800">가려진</text>
+        <text x="1152" y="245" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="800">글자만 전달</text>
+
+        <path d="M 1100 448 L 1152 448 L 1152 368 L 1200 368" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrSlate)" />
+
+        <path d="M 638 320 L 568 320 L 568 487 L 538 487" fill="none" stroke="#15803D" stroke-width="3" marker-end="url(#arrGreen)" />
+        <rect x="534" y="410" width="70" height="38" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5" />
+        <text x="569" y="427" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800">분석 결과</text>
+        <text x="569" y="441" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800">화면 전달</text>
+      </svg>
+    </div>
+
+    <div class="grid-2" style="gap: 18px;">
+      <div class="card-blue" style="padding: 16px 24px; border-radius: 14px;">
+        <div style="font-size: 13.5px; font-weight: 800; color: #1D4ED8;">왜 백그라운드에서 계산하나?</div>
+        <div style="font-size: 16.5px; font-weight: 700; margin-top: 4px; color: #0F172A;">지원서가 많아도 화면이 멈추지 않고 부드럽게 동작</div>
+      </div>
+      <div class="card-green" style="padding: 16px 24px; border-radius: 14px;">
+        <div style="font-size: 13.5px; font-weight: 800; color: #059669;">왜 분석 결과를 저장해 재사용하나?</div>
+        <div style="font-size: 16.5px; font-weight: 700; margin-top: 4px; color: #0F172A;">평가 기준이 바뀌면 새로 분석, 같으면 AI 비용 68% 절감</div>
+      </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 3. 시스템 아키텍처</span>
-    <span>06 / 15</span>
+    <span>Part 3. 시스템 아키텍처 — 실시간 동작 흐름(①→⑥) &amp; 설계 이유</span>
+    <span>06 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 7: ADR & SDLC (02:15 ~ 02:50)
+     SLIDE 6: COMPANY DATA ISOLATION & DB (04:00 ~ 04:40)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 3 · ADR &amp; SOFTWARE ENGINEERING PROCESS</div>
-      <h2 class="slide-title">설계 의사결정(ADR) 및 자동화 품질 프로세스</h2>
+      <div class="eyebrow">PART 3 · 데이터 구조</div>
+      <h2 class="slide-title">회사별 데이터 완전 분리 설계 및 실제 기업 가입 구조</h2>
     </div>
-    <span class="part-pill">03 · ADR &amp; SDLC</span>
-  </div>
-
-  <div class="slide-body">
-    <div class="grid-2" style="align-items: stretch;">
-      <!-- Left: ADR -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 22px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-blue">ADR-AI-01</span>
-          <span class="mono" style="font-size: 14px; color: #64748B;">docs/adr/ADR-AI-01_api-vs-mcp.md</span>
-        </div>
-        <h3 style="font-size: 30px; font-weight: 900;">왜 MCP 대신 Direct SDK를 채택했는가?</h3>
-        <table class="eng-table" style="font-size: 18px;">
-          <thead>
-            <tr>
-              <th style="width: 24%;">기준</th>
-              <th style="width: 38%;">MCP 서버</th>
-              <th style="width: 38%; background: #1D4ED8;">Direct SDK (채택)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>용도</strong></td>
-              <td>외부 툴 표준 연동</td>
-              <td style="background: #EFF6FF; font-weight: 800;">고정 4-Agent 파이프라인</td>
-            </tr>
-            <tr>
-              <td><strong>지연</strong></td>
-              <td>JSON-RPC 홉 추가</td>
-              <td style="background: #EFF6FF; font-weight: 800;">서버 내 직접 비동기 호출</td>
-            </tr>
-            <tr>
-              <td><strong>통제</strong></td>
-              <td>권한 경계 추가 필요</td>
-              <td style="background: #EFF6FF; font-weight: 800;">스키마·살균·오류 100% 통제</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="card-blue" style="padding: 18px 22px; margin-top: auto; font-size: 18px; font-weight: 700; color: #1E3A8A;">
-          결론: 핵심 평가 경로는 Direct SDK · 향후 외부 ATS 연동만 MCP 확장
-        </div>
-      </div>
-
-      <!-- Right: SDLC -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-green">SDLC · 3중 품질 게이트</span>
-          <span class="mono" style="font-size: 14px; color: #64748B;">159+ Merged PRs</span>
-        </div>
-        <h3 style="font-size: 30px; font-weight: 900;">추적성 · 회귀 차단 · 배포 전 자가진단</h3>
-
-        <div class="card-white" style="padding: 22px 26px;">
-          <div style="font-size: 22px; font-weight: 900; color: #0F172A;">① 30개 태스크 추적 (<code>tasks/01~30</code>)</div>
-          <div style="font-size: 17.5px; color: #475569; margin-top: 6px;">결함 단위 문서화 + 회귀 방지 단위 테스트 작성</div>
-        </div>
-        <div class="card-white" style="padding: 22px 26px;">
-          <div style="font-size: 22px; font-weight: 900; color: #0F172A;">② Husky Pre-Commit &amp; PR 브랜치 보호</div>
-          <div style="font-size: 17.5px; color: #475569; margin-top: 6px;">커밋 시 <code>vitest related</code> 실행 · <code>main</code> 직접 푸시 차단</div>
-        </div>
-        <div class="card-white" style="padding: 22px 26px;">
-          <div style="font-size: 22px; font-weight: 900; color: #0F172A;">③ 8단계 자가진단 (<code>scripts/doctor.mjs</code>)</div>
-          <div style="font-size: 17.5px; color: #475569; margin-top: 6px;">환경 → 의존성 → 정적분석 → 테스트 → 런타임 → 인프라 자동 점검</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="slide-footer">
-    <span>Part 3. 아키텍처 의사결정(ADR) &amp; 소프트웨어공학 프로세스</span>
-    <span>07 / 15</span>
-  </div>
-</section>
-
-<!-- =========================================================================
-     SLIDE 8: MULTI-TENANT DB & ISOLATION (02:50 ~ 03:20)
-     ========================================================================= -->
-<section class="slide">
-  <div class="slide-header">
-    <div>
-      <div class="eyebrow">PART 3 · INFORMATION ARCHITECTURE &amp; MULTI-TENANCY</div>
-      <h2 class="slide-title">멀티테넌트 데이터 모델 (7-Table RLS) &amp; 보안 격리</h2>
-    </div>
-    <span class="part-pill">03 · DB 설계 &amp; 격리</span>
+    <span class="part-pill">03 · DB 설계 &amp; 회사 분리</span>
   </div>
 
   <div class="slide-body">
     <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch;">
       <!-- Left: 7-Table Grid -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-blue">PostgreSQL 7-Table Schema</span>
-          <span class="mono" style="font-size: 14px; color: #64748B;">Infra/supabase_schema.sql</span>
+          <span class="badge b-blue">데이터베이스 7개 핵심 테이블</span>
+          <span style="font-size: 14.5px; font-weight: 700; color: #64748B;">모든 테이블에 회사 ID 필수 포함</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
           <div class="card-white" style="border-top: 4px solid #2563EB; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #1D4ED8;">1. tenants</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">기업 ID · 요금제 · 크레딧</div>
+            <div style="font-size: 17px; font-weight: 900; color: #1D4ED8;">1. 회사 정보</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">회사 ID · 요금제 · 남은 건수</div>
           </div>
           <div class="card-white" style="border-top: 4px solid #2563EB; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #1D4ED8;">2. users</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">테넌트 소속 · RBAC 권한</div>
+            <div style="font-size: 17px; font-weight: 900; color: #1D4ED8;">2. 사용자 · 권한</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">대표 · 채용담당자 · 면접관</div>
           </div>
           <div class="card-white" style="border-top: 4px solid #2563EB; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #1D4ED8;">3. job_postings</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">채용 공고 · 역량 가중치</div>
+            <div style="font-size: 17px; font-weight: 900; color: #1D4ED8;">3. 채용 공고</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">직무별 5대 역량 가중치</div>
           </div>
           <div class="card-white" style="border-top: 4px solid #10B981; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #059669;">4. applicants</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">원문 · 비식별 본문</div>
+            <div style="font-size: 17px; font-weight: 900; color: #059669;">4. 지원자 서류</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">원문 · 개인정보 가린 본문</div>
           </div>
           <div class="card-white" style="border-top: 4px solid #10B981; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #059669;">5. evaluations</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">근거 JSONB · 감사 로그</div>
+            <div style="font-size: 17px; font-weight: 900; color: #059669;">5. AI 평가 · 수정 이력</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">근거 문장 · 담당자 보정 사유</div>
           </div>
           <div class="card-white" style="border-top: 4px solid #F59E0B; padding: 18px;">
-            <div class="mono" style="font-size: 16px; font-weight: 900; color: #D97706;">6~7. shares/collab</div>
-            <div style="font-size: 15px; color: #475569; margin-top: 6px;">128-bit 링크 · 실시간 메모</div>
+            <div style="font-size: 17px; font-weight: 900; color: #D97706;">6~7. 공유 · 면접 메모</div>
+            <div style="font-size: 15px; color: #475569; margin-top: 6px;">보안 링크 · 면접관 실시간 메모</div>
           </div>
         </div>
-        <div style="background: #0F172A; color: #E2E8F0; border-radius: 14px; padding: 20px 24px; font-family: ui-monospace, monospace; font-size: 16px; line-height: 1.6; margin-top: auto;">
-          <span style="color: #60A5FA;">CREATE POLICY</span> tenant_isolation <span style="color: #60A5FA;">ON</span> evaluations<br />
-          <span style="color: #60A5FA;">USING</span> (tenant_id = current_setting('request.headers')::json-&gt;&gt;'x-tenant-id');
+
+        <div style="background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 14px; padding: 18px 22px; font-size: 17.5px; font-weight: 800; color: #78350F; margin-top: auto; line-height: 1.5;">
+          💡 왜 DB 단계에서 회사별로 잠그나요?<br />
+          <span style="font-weight: 600; color: #92400E;">개발자 실수로 조회 조건을 빼먹더라도, DB 자체가 다른 회사의 이력서 조회를 원천 차단합니다.</span>
         </div>
       </div>
 
       <!-- Right: Security 3 Points -->
       <div class="card-dark" style="display: flex; flex-direction: column; gap: 20px;">
-        <span class="badge b-dark">실제 기업 가입 · 이중 격리</span>
+        <span class="badge b-dark">실제 기업 가입 · 3중 보호</span>
         <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #34D399;">① 동적 기업 가입 API</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;"><code>POST /api/v1/tenants/register</code><br />가입 즉시 독립 공간 · ADMIN 발급</div>
-        </div>
-        <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #60A5FA;">② HMAC-SHA256 서명 토큰</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;"><code>crypto.timingSafeEqual()</code> 검증<br />위변조 · 타이밍 공격 차단</div>
+          <div style="font-size: 21px; font-weight: 900; color: #34D399;">① 실제 기업 회원가입 구현</div>
+          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">회사명·이메일 입력 즉시<br />우리 회사 전용 공간 자동 생성</div>
         </div>
         <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #FBBF24;">③ 캐시 · 스토리지 격리</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">모든 지원자·캐시에 <code>tenant_id</code> 강제<br />타사 데이터 혼선 0건 보장</div>
+          <div style="font-size: 21px; font-weight: 900; color: #60A5FA;">② 위변조 방지 로그인 인증</div>
+          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">로그인 시 암호화 서명 발급<br />권한 조작 · 무단 접근 차단</div>
+        </div>
+        <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
+          <div style="font-size: 21px; font-weight: 900; color: #FBBF24;">③ 저장소 회사별 분리</div>
+          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">모든 지원서·저장 결과에 회사 ID 필수<br />타사 데이터 혼선 0건 보장</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 3. 멀티테넌트 정보 아키텍처 &amp; 보안 격리</span>
-    <span>08 / 15</span>
+    <span>Part 3. 회사별 데이터 완전 분리 설계 &amp; 실제 기업 가입 구조</span>
+    <span>07 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 9: CORE 1 - 4-AGENT DAG (03:20 ~ 04:05)
+     SLIDE 8: CORE 1 - 4-AGENT CROSS-VERIFICATION (VISUAL INFOGRAPHIC)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 4 · CORE DESIGN 01</div>
-      <h2 class="slide-title">자율형 4-Agent 적대적 교차 검증 파이프라인 (DAG)</h2>
+      <div class="eyebrow">PART 4 · 핵심 기술 ①</div>
+      <h2 class="slide-title">4개 멀티 에이전트 교차 검증 : 서로 어떻게 감시하고 검증하는가?</h2>
     </div>
-    <span class="part-pill">04 · 4-Agent DAG</span>
+    <span class="part-pill">04 · 멀티 에이전트 교차 검증</span>
   </div>
 
-  <div class="slide-body">
-    <div style="display: grid; grid-template-columns: 1fr 38px 1fr 38px 1fr 38px 1fr; align-items: stretch; gap: 6px;">
-      <div class="card-blue" style="display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-blue">Stage 1</span>
-          <span class="mono" style="font-size: 15px; font-weight: 800; color: #1D4ED8;">~10.6s</span>
-        </div>
-        <h3 style="font-size: 26px; font-weight: 900;">Grounding</h3>
-        <div style="font-size: 18px; color: #334155; font-weight: 600;">원문 Exact 문장 발췌<br />3색 유형 분류</div>
-        <div class="mono" style="margin-top: auto; font-size: 14px; background: #FFF; padding: 10px 12px; border-radius: 10px; border: 1px solid #BFDBFE; color: #1E3A8A;">
-          groundingEvidences[]
-        </div>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #2563EB;">➜</div>
-
-      <div class="card-red" style="display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-red">Stage 2 · 반박</span>
-          <span class="mono" style="font-size: 15px; font-weight: 800; color: #B91C1C;">~8.8s</span>
-        </div>
-        <h3 style="font-size: 26px; font-weight: 900;">Critic</h3>
-        <div style="font-size: 18px; color: #334155; font-weight: 600;">과장 · 수치 모순<br />AI 대필 · 인젝션 적발</div>
-        <div class="mono" style="margin-top: auto; font-size: 14px; background: #FFF; padding: 10px 12px; border-radius: 10px; border: 1px solid #FECACA; color: #991B1B;">
-          aiProb · risk · penalty
-        </div>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #2563EB;">➜</div>
-
-      <div class="card-green" style="display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-green">Stage 3</span>
-          <span class="mono" style="font-size: 15px; font-weight: 800; color: #15803D;">~6.2s</span>
-        </div>
-        <h3 style="font-size: 26px; font-weight: 900;">Supervisor</h3>
-        <div style="font-size: 18px; color: #334155; font-weight: 600;">직무 5대 가중치 합산<br />최종 점수 · 판정</div>
-        <div class="mono" style="margin-top: auto; font-size: 14px; background: #FFF; padding: 10px 12px; border-radius: 10px; border: 1px solid #A7F3D0; color: #065F46;">
-          totalScore · decision
-        </div>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #2563EB;">➜</div>
-
-      <div class="card" style="display: flex; flex-direction: column; gap: 14px; background: #F5F3FF; border-color: #DDD6FE;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge" style="background: #EDE9FE; color: #6D28D9;">Stage 4</span>
-          <span class="mono" style="font-size: 15px; font-weight: 800; color: #6D28D9;">~12.4s</span>
-        </div>
-        <h3 style="font-size: 26px; font-weight: 900;">Interviewer</h3>
-        <div style="font-size: 18px; color: #334155; font-weight: 600;">허점 타깃 압박 질문<br />체크리스트 생성</div>
-        <div class="mono" style="margin-top: auto; font-size: 14px; background: #FFF; padding: 10px 12px; border-radius: 10px; border: 1px solid #DDD6FE; color: #5B21B6;">
-          interviewQuestions[]
-        </div>
-      </div>
+  <div class="slide-body" style="padding: 22px 80px 20px 80px; gap: 16px;">
+    <div class="strip-dark" style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%); padding: 13px 26px; font-size: 17.5px;">
+      <span>왜 4개로 나눴나? <span style="color: #FCA5A5;">단일 AI는 채점·비판을 같이 하면 좋게만 주는 편향 발생</span> ➜ <span style="color: #6EE7B7;">수집 · 검문 · 반박 · 채점을 분리해 서로 감시</span></span>
     </div>
 
-    <div class="grid-2">
-      <div class="card-dark" style="padding: 26px 30px;">
-        <div style="font-size: 15px; font-weight: 800; color: #F87171;">FAULT TOLERANCE · 결함 허용</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0;">가짜 점수 미생성 · 부분 장애 <code>DEGRADED</code></div>
-        <div style="font-size: 17.5px; color: #CBD5E1;">1~3단계 실패 시 명확한 오류 반환 · 4단계만 실패 시 점수 보존</div>
-      </div>
-      <div class="card" style="padding: 26px 30px;">
-        <div style="font-size: 15px; font-weight: 800; color: #2563EB;">SECURITY &amp; COST</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 8px 0;">인젝션 방어 · 경량 모델 건당 ~7원</div>
-        <div style="font-size: 17.5px; color: #334155;">역할 분업으로 <code>Haiku</code>에서도 높은 변별력과 초저원가 달성</div>
-      </div>
+    <!-- Full-Width Visual Cross-Verification SVG Diagram -->
+    <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 18px; padding: 14px 18px; flex: 1; display: flex; align-items: center; justify-content: center;">
+      <svg viewBox="0 0 1720 490" style="width: 100%; height: 100%; max-height: 490px;">
+        <defs>
+          <marker id="maBlue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#2563EB" /></marker>
+          <marker id="maAmber" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#D97706" /></marker>
+          <marker id="maRed" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#DC2626" /></marker>
+          <marker id="maGreen" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#059669" /></marker>
+          <marker id="maPurple" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#7C3AED" /></marker>
+        </defs>
+
+        <!-- INPUT DOC -->
+        <rect x="16" y="155" width="146" height="180" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" />
+        <rect x="44" y="182" width="90" height="62" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" />
+        <line x1="58" y1="200" x2="120" y2="200" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+        <line x1="58" y1="214" x2="108" y2="214" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+        <line x1="58" y1="228" x2="116" y2="228" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+        <text x="89" y="276" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="900">가려진 자소서</text>
+        <text x="89" y="302" text-anchor="middle" fill="#64748B" font-size="13.5" font-weight="700">개인정보 제거됨</text>
+
+        <line x1="162" y1="245" x2="206" y2="245" stroke="#2563EB" stroke-width="3.5" marker-end="url(#maBlue)" />
+
+        <!-- AGENT 1 -->
+        <rect x="214" y="95" width="286" height="300" rx="18" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2.5" />
+        <rect x="234" y="116" width="128" height="30" rx="15" fill="#2563EB" />
+        <text x="298" y="136" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">1번 AI · 수집</text>
+        <text x="480" y="136" text-anchor="end" fill="#1D4ED8" font-size="14" font-weight="800">10.6초</text>
+        <text x="234" y="186" fill="#0F172A" font-size="25" font-weight="900">근거 추출 AI</text>
+        <rect x="234" y="206" width="246" height="68" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+        <text x="252" y="234" fill="#1E293B" font-size="15.5" font-weight="800">✔ 잘한 실적 문장 발췌</text>
+        <text x="252" y="258" fill="#475569" font-size="15" font-weight="700">✔ 확인 · 위험 문장 발췌</text>
+        <rect x="234" y="290" width="246" height="84" rx="12" fill="#DBEAFE" />
+        <text x="357" y="322" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="800">출력 결과</text>
+        <text x="357" y="352" text-anchor="middle" fill="#1D4ED8" font-size="17" font-weight="900">원문 근거 문장 목록</text>
+
+        <line x1="500" y1="245" x2="544" y2="245" stroke="#D97706" stroke-width="3.5" marker-end="url(#maAmber)" />
+
+        <!-- CODE GATE -->
+        <rect x="552" y="135" width="186" height="220" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5" />
+        <circle cx="645" cy="186" r="24" fill="#F59E0B" />
+        <text x="645" y="195" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">🛡</text>
+        <text x="645" y="238" text-anchor="middle" fill="#78350F" font-size="19" font-weight="900">코드 1차 검문</text>
+        <text x="645" y="264" text-anchor="middle" fill="#92400E" font-size="14" font-weight="700">AI가 지어낸 문장 검사</text>
+        <rect x="570" y="282" width="150" height="54" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+        <text x="645" y="305" text-anchor="middle" fill="#B91C1C" font-size="14" font-weight="900">원문에 없으면</text>
+        <text x="645" y="325" text-anchor="middle" fill="#B91C1C" font-size="14" font-weight="900">점수 0점 차단!</text>
+
+        <line x1="738" y1="245" x2="782" y2="245" stroke="#DC2626" stroke-width="3.5" marker-end="url(#maRed)" />
+
+        <!-- AGENT 2 -->
+        <rect x="790" y="95" width="318" height="300" rx="18" fill="#FEF2F2" stroke="#F87171" stroke-width="2.5" />
+        <rect x="810" y="116" width="144" height="30" rx="15" fill="#DC2626" />
+        <text x="882" y="136" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">2번 AI · 교차 반박</text>
+        <text x="1088" y="136" text-anchor="end" fill="#B91C1C" font-size="14" font-weight="800">8.8초</text>
+        <text x="810" y="186" fill="#0F172A" font-size="25" font-weight="900">과장 검증 AI</text>
+        <rect x="810" y="206" width="278" height="82" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5" />
+        <text x="828" y="232" fill="#991B1B" font-size="15.5" font-weight="900">1번 근거 ↔ 원문 대조 반박</text>
+        <text x="828" y="256" fill="#334155" font-size="14.5" font-weight="700">• 과장 · 수치 모순(56≠60)</text>
+        <text x="828" y="278" fill="#334155" font-size="14.5" font-weight="700">• 단체 성과 포장 · AI 문체</text>
+        <rect x="810" y="302" width="278" height="72" rx="12" fill="#FEE2E2" />
+        <text x="949" y="330" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="800">반박 보고서 출력</text>
+        <text x="949" y="356" text-anchor="middle" fill="#B91C1C" font-size="16.5" font-weight="900">AI 의심률 · 감점 권고(0~30점)</text>
+
+        <!-- PARALLEL SPLIT ARROWS -->
+        <path d="M 1108 245 L 1164 245 L 1164 128 L 1222 128" fill="none" stroke="#059669" stroke-width="3.5" marker-end="url(#maGreen)" />
+        <path d="M 1108 245 L 1164 245 L 1164 362 L 1222 362" fill="none" stroke="#7C3AED" stroke-width="3.5" marker-end="url(#maPurple)" />
+        <rect x="1120" y="210" width="90" height="70" rx="12" fill="#0F172A" />
+        <text x="1165" y="235" text-anchor="middle" fill="#6EE7B7" font-size="12.5" font-weight="800">1번 근거 +</text>
+        <text x="1165" y="253" text-anchor="middle" fill="#FCA5A5" font-size="12.5" font-weight="800">2번 반박</text>
+        <text x="1165" y="270" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">동시 전달</text>
+
+        <!-- AGENT 3 (TOP RIGHT) -->
+        <rect x="1230" y="28" width="474" height="202" rx="18" fill="#ECFDF5" stroke="#34D399" stroke-width="2.5" />
+        <rect x="1252" y="48" width="180" height="30" rx="15" fill="#059669" />
+        <text x="1342" y="68" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">3번 AI · 균형 채점 (동시)</text>
+        <text x="1684" y="68" text-anchor="end" fill="#15803D" font-size="14" font-weight="800">6.2초</text>
+        <text x="1252" y="114" fill="#0F172A" font-size="24" font-weight="900">최종 채점 AI</text>
+        <rect x="1424" y="92" width="260" height="32" rx="10" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2" />
+        <text x="1554" y="113" text-anchor="middle" fill="#B91C1C" font-size="13.5" font-weight="900">🚫 원문 미전달 (조작·미사여구 차단)</text>
+        <rect x="1252" y="136" width="432" height="74" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" />
+        <text x="1272" y="166" fill="#065F46" font-size="16" font-weight="900">‘1번 객관 근거’ vs ‘2번 비판 반박’만 대조 채점</text>
+        <text x="1272" y="192" fill="#334155" font-size="14.5" font-weight="700">➜ 직무 가중치 적용 · 5대 역량 점수 &amp; 합불 판정</text>
+
+        <!-- AGENT 4 (BOTTOM RIGHT) -->
+        <rect x="1230" y="260" width="474" height="202" rx="18" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2.5" />
+        <rect x="1252" y="280" width="180" height="30" rx="15" fill="#7C3AED" />
+        <text x="1342" y="300" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">4번 AI · 약점 질문 (동시)</text>
+        <text x="1684" y="300" text-anchor="end" fill="#6D28D9" font-size="14" font-weight="800">12.4초</text>
+        <text x="1252" y="346" fill="#0F172A" font-size="24" font-weight="900">면접 질문 AI</text>
+        <rect x="1252" y="366" width="432" height="76" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+        <text x="1272" y="396" fill="#5B21B6" font-size="16" font-weight="900">2번 AI가 적발한 과장·약점 문장을 집중 겨냥</text>
+        <text x="1272" y="422" fill="#334155" font-size="14.5" font-weight="700">➜ 실무 압박 질문 3~4개 + 면접관 확인 체크리스트</text>
+      </svg>
     </div>
-  </div>
 
-  <div class="slide-footer">
-    <span>Part 4. 핵심 설계 ① — 4-Agent 적대적 교차 검증(DAG)</span>
-    <span>09 / 15</span>
-  </div>
-</section>
-
-<!-- =========================================================================
-     SLIDE 10: CORE 2 - PII & SELECTIVE HITL (04:05 ~ 04:45)
-     ========================================================================= -->
-<section class="slide">
-  <div class="slide-header">
-    <div>
-      <div class="eyebrow">PART 4 · CORE DESIGN 02</div>
-      <h2 class="slide-title">2단계 PII 차단 : 오탐 0건과 Selective HITL 병목 해결</h2>
-    </div>
-    <span class="part-pill">04 · PII &amp; Selective HITL</span>
-  </div>
-
-  <div class="slide-body">
-    <div class="strip-dark" style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);">
-      <span>전수 확인 병목 해결: <span style="color: #6EE7B7;">정상 문서 0초 통과</span> · <span style="color: #FDE68A;">의심 토큰 1줄만 3초 원클릭 가림</span></span>
-    </div>
-
-    <div class="grid-3">
-      <div class="card-blue" style="display: flex; flex-direction: column; gap: 14px;">
-        <span class="badge b-blue">Tier 1 · 자동 차단 (&lt;5ms)</span>
-        <h3 style="font-size: 25px; font-weight: 900;">7종 정규식 + 문맥 규칙</h3>
-        <div style="font-size: 18px; color: #1E293B; line-height: 1.6;">
-          • 개발셋: <strong>50/50 (100%) · 오탐 0</strong><br />
-          • Holdout: <strong>17/18 (94.4%) · 오탐 0</strong><br />
-          • 직무 수치(<code>0.42초로 86.8%</code>) 100% 보존
+    <div class="grid-2" style="gap: 18px;">
+      <div class="card-dark" style="padding: 15px 24px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <div style="font-size: 13.5px; font-weight: 800; color: #F87171;">안전 설계 · 오류 격리</div>
+          <div style="font-size: 18px; font-weight: 800; margin-top: 3px; color: #FFFFFF;">핵심 실패 시 가짜 점수 0 · 4번만 실패 시 서류 점수 보존</div>
         </div>
       </div>
-
-      <div class="card-amber" style="display: flex; flex-direction: column; gap: 14px;">
-        <span class="badge b-amber">Tier 2 · Selective HITL (구현 완료)</span>
-        <h3 style="font-size: 25px; font-weight: 900;">의심 1줄 추출 &amp; 원클릭 가림</h3>
-        <div style="font-size: 18px; color: #1E293B; line-height: 1.6;">
-          • 대상: <strong>SNS ID · 학번 · 비정형 출생 · 상세주소</strong><br />
-          • 의심 0건 → <strong>확인 없이 즉시 분석</strong><br />
-          • 의심 1건+ → <strong>1줄 스니펫만 원클릭 차단</strong>
-        </div>
-      </div>
-
-      <div class="card" style="display: flex; flex-direction: column; gap: 14px; border-style: dashed; border-color: #94A3B8;">
-        <span class="badge b-slate">Tier 1.5 · 향후 고도화</span>
-        <h3 style="font-size: 25px; font-weight: 900;">로컬 경량 NER 결합</h3>
-        <div style="font-size: 18px; color: #1E293B; line-height: 1.6;">
-          • 로컬 <strong>KoELECTRA / ONNX</strong> 내재화<br />
-          • 자동 검출률 <strong>94.4% → 99%+</strong><br />
-          • 사람 개입 비율 <strong>1~2% 미만</strong>으로 축소
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card-green" style="padding: 20px 26px;">
-        <div style="font-size: 14px; font-weight: 800; color: #15803D; margin-bottom: 10px;">CASE A · 대다수 일반 지원서 (확인 0초)</div>
-        <div style="background: #FFFFFF; border: 1px solid #86EFAC; border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; font-size: 16.5px; font-weight: 800; color: #166534;">
-          <span>✔ 1차 자동 가림 완료 (성명·전화·이메일·학교)</span>
-          <span>의심 0건 · 바로 분석</span>
-        </div>
-      </div>
-      <div class="card-amber" style="padding: 20px 26px;">
-        <div style="font-size: 14px; font-weight: 800; color: #B45309; margin-bottom: 10px;">CASE B · 비정형 예외 포함 시 (1줄만 3초)</div>
-        <div style="background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 16px;">
-          <span><span class="badge b-amber" style="font-size: 12px; padding: 3px 8px;">SNS ID</span> <strong style="margin: 0 6px;">jiwoo99</strong> "카톡 아이디 jiwoo99"</span>
-          <span style="background: #2563EB; color: #FFF; padding: 6px 14px; border-radius: 8px; font-weight: 800; font-size: 14px;">모두 가리기</span>
+      <div class="card-blue" style="padding: 15px 24px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <div style="font-size: 13.5px; font-weight: 800; color: #1D4ED8;">왜 가벼운 AI(Claude)로 건당 ~7원인가?</div>
+          <div style="font-size: 18px; font-weight: 800; margin-top: 3px; color: #0F172A;">일을 4개로 쪼개고 3·4번을 동시 실행해 정확도·속도·원가 확보</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 4. 핵심 설계 ② — Precision–Recall 트레이드오프 &amp; Selective HITL</span>
-    <span>10 / 15</span>
+    <span>Part 4. 핵심 기술 ① — 4개 멀티 에이전트 교차 검증 (수집 → 코드 검문 → 반박 → 채점·질문 동시 실행)</span>
+    <span>08 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 11: CORE 3 - 3-STAGE FUZZY BINDING (04:45 ~ 05:25)
+     SLIDE 9: CORE 2 - 2-STAGE PERSONAL INFO BLOCKING (VISUAL PIPELINE)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 4 · CORE DESIGN 03</div>
-      <h2 class="slide-title">3단계 퍼지(Fuzzy) 원문 오프셋 바인딩 알고리즘</h2>
+      <div class="eyebrow">PART 4 · 핵심 기술 ②</div>
+      <h2 class="slide-title">개인정보 2단계 차단 : 잘못 지움 0건 · 의심 문장 1줄만 확인</h2>
     </div>
-    <span class="part-pill">04 · 원문 매칭 검증</span>
+    <span class="part-pill">04 · 개인정보 2단계 차단</span>
   </div>
 
-  <div class="slide-body">
-    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: stretch;">
-      <div style="display: flex; flex-direction: column; gap: 18px;">
-        <div class="card-green" style="padding: 24px 28px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="badge b-green">Stage 1 · Exact Substring</span>
-            <span class="mono" style="font-size: 16px; font-weight: 800; color: #15803D;">O(N) · 실측 32/32</span>
+  <div class="slide-body" style="padding: 24px 80px 22px 80px; gap: 18px;">
+    <div class="strip-dark" style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%); padding: 13px 26px; font-size: 17.5px;">
+      <span>핵심 원리: <span style="color: #6EE7B7;">브라우저에서 94.4% 자동 가림 (실적 숫자 100% 보존)</span> ➜ <span style="color: #FDE68A;">예외가 있을 때만 딱 1줄 3초 클릭</span></span>
+    </div>
+
+    <!-- Visual Step 1: Before -> After Live Document Transformation -->
+    <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 18px; padding: 22px 26px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <span class="badge b-blue">1단계 · 브라우저 자동 가림 (실제 문장 변환 예시)</span>
+        <span style="font-size: 15px; font-weight: 800; color: #1D4ED8;">처음 보는 서류 테스트: 94.4% 자동 차단 · 잘못 지움 0건</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 120px 1fr; gap: 12px; align-items: center;">
+        <!-- Before -->
+        <div style="background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 14px; padding: 18px 22px;">
+          <div style="font-size: 13px; font-weight: 900; color: #DC2626; margin-bottom: 8px;">변환 전 · 원본 이력서 문장</div>
+          <div style="font-size: 18px; line-height: 1.75; color: #0F172A; font-weight: 600;">
+            지원자 <span style="background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 6px; font-weight: 800;">김지우</span>
+            (<span style="background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 6px; font-weight: 800;">010-1234-5678</span>,
+            <span style="background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 6px; font-weight: 800;">단국대</span>)<br />
+            응답 속도를 <span style="background: #DCFCE7; color: #15803D; padding: 2px 7px; border-radius: 6px; font-weight: 800;">0.42초로 86.8%</span> 단축 ·
+            <span style="background: #FEF3C7; color: #B45309; padding: 2px 7px; border-radius: 6px; font-weight: 800;">카톡 jiwoo99</span>
           </div>
-          <div style="font-size: 20px; font-weight: 700; margin-top: 10px;"><code>indexOf()</code> 완전 일치 탐색 → 좌표 즉시 확정</div>
         </div>
 
-        <div class="card-blue" style="padding: 24px 28px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="badge b-blue">Stage 2 · Normalized Index Map</span>
-            <span class="mono" style="font-size: 16px; font-weight: 800; color: #1D4ED8;">PDF 공백·줄바꿈 보정</span>
-          </div>
-          <div style="font-size: 20px; font-weight: 700; margin-top: 10px;">정규화 탐색 후 <strong>원본 인덱스 역매핑</strong>으로 좌표 복원</div>
+        <!-- Arrow -->
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+          <span style="background: #2563EB; color: #FFFFFF; font-size: 12.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px;">자동 가림</span>
+          <div style="font-size: 32px; font-weight: 900; color: #2563EB; line-height: 1;">➜</div>
+          <span style="font-size: 12px; font-weight: 800; color: #64748B;">내 PC 처리</span>
         </div>
 
-        <div class="card-amber" style="padding: 24px 28px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="badge b-amber">Stage 3 · Token Jaccard</span>
-            <span class="mono" style="font-size: 16px; font-weight: 800; color: #B45309;">Threshold ≥ 0.65</span>
+        <!-- After -->
+        <div style="background: #FFFFFF; border: 2px solid #60A5FA; border-radius: 14px; padding: 18px 22px;">
+          <div style="font-size: 13px; font-weight: 900; color: #1D4ED8; margin-bottom: 8px;">변환 후 · AI 전송 직전 상태</div>
+          <div style="font-size: 18px; line-height: 1.75; color: #0F172A; font-weight: 600;">
+            지원자 <span style="background: #0F172A; color: #FFFFFF; padding: 2px 8px; border-radius: 6px; font-weight: 800;">[이름]</span>
+            (<span style="background: #0F172A; color: #FFFFFF; padding: 2px 8px; border-radius: 6px; font-weight: 800;">[전화]</span>,
+            <span style="background: #0F172A; color: #FFFFFF; padding: 2px 8px; border-radius: 6px; font-weight: 800;">[학교]</span>)<br />
+            응답 속도를 <span style="background: #DCFCE7; color: #15803D; padding: 2px 7px; border-radius: 6px; font-weight: 900;">0.42초로 86.8% ✔보존</span> ·
+            <span style="background: #FEF3C7; color: #B45309; border: 1.5px dashed #F59E0B; padding: 2px 7px; border-radius: 6px; font-weight: 800;">⚠ 의심 1건</span>
           </div>
-          <div style="font-size: 20px; font-weight: 700; margin-top: 10px;">임계치 미달 시 <strong>하이라이트 금지</strong> (환각·오매칭 차단)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch Connector Strip -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: -6px 0;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14.5px; font-weight: 900; color: #15803D;">
+        <span>▼ 의심 항목 0건 (대다수 일반 서류)</span>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14.5px; font-weight: 900; color: #B45309;">
+        <span>▼ 의심 항목 1건+ (카톡 ID · 학번 · 상세 주소 등)</span>
+      </div>
+    </div>
+
+    <!-- Visual Step 2: 2-Path Decision Branch -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <!-- Path A: 0s Pass -->
+      <div class="card-green" style="display: flex; flex-direction: column; gap: 18px; padding: 26px 28px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <span class="badge b-green">경로 A · 대다수 일반 지원서</span>
+            <h3 style="font-size: 26px; font-weight: 900; color: #14532D; margin: 10px 0 6px 0;">의심 0건 → 확인 없이 즉시 분석</h3>
+            <p style="font-size: 16px; color: #166534; font-weight: 600;">담당자가 이력서를 열어보지 않고 바로 AI 평가로 넘어감</p>
+          </div>
+          <div style="background: #15803D; color: #FFFFFF; border-radius: 14px; padding: 10px 18px; text-align: center; flex-shrink: 0;">
+            <div style="font-size: 32px; font-weight: 900; line-height: 1;">0초</div>
+            <div style="font-size: 12px; font-weight: 700; margin-top: 2px;">확인 시간</div>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid #86EFAC; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 16.5px; font-weight: 800; color: #166534;">
+          <span>✔ 1차 자동 가림 완료 (이름·전화·이메일·학교)</span>
+          <span style="background: #DCFCE7; padding: 5px 12px; border-radius: 8px;">바로 분석 ➜</span>
         </div>
       </div>
 
-      <div class="card-dark" style="display: flex; flex-direction: column; gap: 20px;">
-        <span class="badge b-dark">3색 형광펜 동적 바인딩</span>
-        <div style="background: #FFFFFF; color: #0F172A; border-radius: 16px; padding: 24px; font-size: 19px; line-height: 1.85; font-weight: 500;">
-          "APM으로 쿼리를 추적해
-          <span style="background: #DCFCE7; color: #14532D; padding: 3px 8px; border-radius: 6px; font-weight: 800;">[초록: 실적] 응답 시간 3.2초 → 0.42초 단축</span>했습니다.
-          <span style="background: #FFEDD5; color: #9A3412; padding: 3px 8px; border-radius: 6px; font-weight: 800;">[주황: 검증] 협업 시간을 절반 줄였습니다.</span>
-          <span style="background: #FCE7F3; color: #9D174D; padding: 3px 8px; border-radius: 6px; font-weight: 800;">[분홍: 과장] 백엔드 100% 단독 3일 완성.</span>"
+      <!-- Path B: 3s 1-Line Review -->
+      <div class="card-amber" style="display: flex; flex-direction: column; gap: 18px; padding: 26px 28px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <span class="badge b-amber">경로 B · 예외 개인정보 감지 시</span>
+            <h3 style="font-size: 26px; font-weight: 900; color: #78350F; margin: 10px 0 6px 0;">전체 열람 없이 딱 1줄만 원클릭</h3>
+            <p style="font-size: 16px; color: #92400E; font-weight: 600;">의심 문장 1줄만 화면에 꺼내 3초 만에 클릭 차단</p>
+          </div>
+          <div style="background: #D97706; color: #FFFFFF; border-radius: 14px; padding: 10px 18px; text-align: center; flex-shrink: 0;">
+            <div style="font-size: 32px; font-weight: 900; line-height: 1;">3초</div>
+            <div style="font-size: 12px; font-weight: 700; margin-top: 2px;">원클릭 차단</div>
+          </div>
         </div>
-        <div style="background: #1E293B; border-radius: 14px; padding: 18px 22px; font-size: 17px; color: #CBD5E1; line-height: 1.6; margin-top: auto;">
-          • 겹침 구간 우선순위: <strong style="color: #F87171;">risk &gt; verify &gt; positive</strong><br />
-          • 연산 위치: <code>evaluatorWorker.js</code> (Web Worker)
+
+        <div style="background: #FFFFFF; border: 1.5px solid #FCD34D; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 16px;">
+          <span><span class="badge b-amber" style="font-size: 12px; padding: 3px 8px;">카톡 ID</span> <strong style="margin: 0 6px;">jiwoo99</strong> "카톡 아이디 jiwoo99"</span>
+          <span style="background: #2563EB; color: #FFF; padding: 7px 15px; border-radius: 8px; font-weight: 800; font-size: 14.5px;">모두 가리기</span>
         </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 4. 핵심 설계 ③ — 3단계 퍼지 원문 오프셋 바인딩</span>
-    <span>11 / 15</span>
+    <span>Part 4. 핵심 기술 ② — 개인정보 2단계 차단 (잘못 지움 0건 · 의심 1줄만 확인)</span>
+    <span>09 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 12: CORE 4 - AUDITABILITY & HITL (05:25 ~ 06:00)
+     SLIDE 10: CORE 3 - HIGHLIGHTER MATCHING ALGORITHMS (VISUAL ILLUSTRATED)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 4 · CORE DESIGN 04</div>
-      <h2 class="slide-title">감사 추적(Auditability) · Human-in-the-Loop · 편차 경고</h2>
+      <div class="eyebrow">PART 4 · 핵심 기술 ③</div>
+      <h2 class="slide-title">형광펜 원문 매칭 알고리즘 : AI 거짓 인용 원천 차단</h2>
     </div>
-    <span class="part-pill">04 · 감사 추적 &amp; HITL</span>
+    <span class="part-pill">04 · 형광펜 매칭 알고리즘</span>
   </div>
 
-  <div class="slide-body">
-    <div class="grid-2" style="flex: 1;">
-      <div class="card-blue" style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
-        <span class="badge b-blue">01 · Explainable AI</span>
-        <h3 style="font-size: 28px; font-weight: 900;">4-Agent 중간 추론 감사 로그</h3>
-        <p style="font-size: 19px; color: #334155; line-height: 1.55;">
-          에이전트별 감점 사유 · AI 대필 확률 · 소요 시간을<br /><code>agent_audit_metadata</code> JSONB로 영구 보존
-        </p>
+  <div class="slide-body" style="padding: 22px 80px 20px 80px; gap: 16px;">
+    <div class="strip-dark" style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%); padding: 13px 26px; font-size: 17.5px;">
+      <span>왜 4단계 알고리즘인가? <span style="color: #FDE68A;">PDF 줄바꿈·AI 미세 변형은 찾아내고, 없는 문장은 형광펜·점수 모두 차단</span></span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: stretch;">
+      <!-- Left: Visual 3-Stage Cascade -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Stage 1 -->
+        <div class="card-green" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-green">1단계 · 정확 일치 탐색</span>
+            <span style="font-size: 14px; font-weight: 800; color: #15803D;">가장 빠름 · 실측 32/32 적중</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #86EFAC; border-radius: 10px; padding: 11px 15px; font-size: 15.5px; font-weight: 800;">
+            <span style="background: #EFF6FF; color: #1D4ED8; padding: 4px 10px; border-radius: 7px;">AI 인용 문장</span>
+            <span style="color: #15803D; font-size: 18px;">===</span>
+            <span style="background: #DCFCE7; color: #14532D; padding: 4px 10px; border-radius: 7px;">자소서 원문 그대로</span>
+            <span style="margin-left: auto; color: #15803D;">➜ ⚡ 즉시 확정</span>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="card-blue" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-blue">2단계 · 공백·줄바꿈 정규화 탐색</span>
+            <span style="font-size: 14px; font-weight: 800; color: #1D4ED8;">PDF 추출 깨짐 보정</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #93C5FD; border-radius: 10px; padding: 11px 15px; font-size: 15.5px; font-weight: 800;">
+            <span style="background: #FEE2E2; color: #B91C1C; padding: 4px 10px; border-radius: 7px;">"응답↵속도&nbsp;&nbsp;단축"</span>
+            <span style="color: #2563EB;">➜</span>
+            <span style="background: #DBEAFE; color: #1E40AF; padding: 4px 10px; border-radius: 7px;">"응답 속도 단축"</span>
+            <span style="margin-left: auto; color: #1D4ED8;">➜ 원래 위치 복원</span>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="card-amber" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge b-amber">3단계 · 슬라이딩 윈도우 + 레벤슈타인 편집 거리</span>
+            <span style="font-size: 14px; font-weight: 800; color: #B45309;">유사도 70% 이상만 인정</span>
+          </div>
+
+          <!-- Visual Sliding Window Illustration -->
+          <div style="background: #FFFFFF; border: 1.5px solid #FCD34D; border-radius: 11px; padding: 12px 15px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #64748B;">
+            <span style="background: #FEF3C7; color: #92400E; font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 6px; white-space: nowrap;">창 이동(±20%)</span>
+            <span>… 원인을 분석해</span>
+            <span style="border: 2px solid #D97706; background: #FFFBEB; color: #0F172A; padding: 4px 11px; border-radius: 7px; font-weight: 900;">응답 시간 0.42초 단축 ➔</span>
+            <span>했습니다 …</span>
+          </div>
+
+          <!-- Formula Box -->
+          <div style="background: #FFFFFF; border: 1.5px solid #FCD34D; border-radius: 11px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="background: #FEF3C7; color: #92400E; font-size: 12.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">유사도 식</span>
+              <span class="mono" style="font-weight: 800; font-size: 15.5px; color: #0F172A;">유사도 = 1 − <span style="color: #B45309;">편집 거리 D(A, B)</span> / max(|A|, |B|) ≥ <span style="color: #15803D;">0.70</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="background: #F1F5F9; color: #334155; font-size: 12.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">편집 거리</span>
+              <span class="mono" style="font-weight: 700; font-size: 14px; color: #334155;">D(i, j) = 같으면 D(i−1, j−1) | 다르면 1 + min(삭제, 삽입, 교체)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px; border-top: 1px dashed #E2E8F0; padding-top: 8px;">
+              <span style="color: #15803D; font-weight: 800;">✔ "응답 시간" vs "응답시간" (D=1) → 93% 표시</span>
+              <span style="color: #DC2626; font-weight: 800;">✖ 70% 미만 → 형광펜·점수 차단</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="card-green" style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
-        <span class="badge b-green">02 · Human Control</span>
-        <h3 style="font-size: 28px; font-weight: 900;">HITL 점수 보정 · 사유 기록 · 원복</h3>
-        <p style="font-size: 19px; color: #334155; line-height: 1.55;">
-          AI는 보조(Copilot), 최종 결정은 인간<br />보정자(<code>calibrated_by</code>) · 시각 · 사유 의무 기록
-        </p>
-      </div>
+      <!-- Right: Visual Step 4 Interval Overlap SVG + 3-Color Highlight Result -->
+      <div class="card-dark" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 24px 26px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="badge b-dark">4단계 · 구간 정렬 &amp; 겹침 제거</span>
+          <span style="font-size: 13.5px; font-weight: 700; color: #93C5FD;">화면 글자 깨짐 방지</span>
+        </div>
 
-      <div class="card-red" style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
-        <span class="badge b-red">04 · Discrepancy Alert</span>
-        <h3 style="font-size: 28px; font-weight: 900;">서류–면접 15점 편차 자동 경고</h3>
-        <p style="font-size: 19px; color: #334155; line-height: 1.55;">
-          <code>|서류 점수 - 면접 점수| ≥ 15</code> 감지 시 경고 점등<br />AI 자소서 과장·위장 지원자 자동 필터링
-        </p>
-      </div>
+        <!-- Visual Interval-Overlap SVG -->
+        <div style="background: #1E293B; border-radius: 14px; padding: 18px 18px;">
+          <svg viewBox="0 0 600 194" style="width: 100%; height: auto; display: block;">
+            <!-- Before -->
+            <text x="8" y="18" fill="#94A3B8" font-size="13.5" font-weight="800">정렬 전 (문장 구간 겹침 발생)</text>
+            <line x1="8" y1="60" x2="592" y2="60" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" />
+            <rect x="18" y="34" width="214" height="26" rx="6" fill="#22C55E" opacity="0.92" />
+            <text x="98" y="52" text-anchor="middle" fill="#052E16" font-size="12.5" font-weight="900">초록 근거 (10~45)</text>
+            <rect x="182" y="52" width="194" height="26" rx="6" fill="#F59E0B" opacity="0.95" />
+            <text x="279" y="70" text-anchor="middle" fill="#451A03" font-size="12.5" font-weight="900">주황 근거 (35~68)</text>
+            <rect x="182" y="34" width="50" height="44" rx="4" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 2" />
+            <text x="207" y="25" text-anchor="middle" fill="#F87171" font-size="12.5" font-weight="900">✖ 겹침!</text>
+            <rect x="404" y="42" width="178" height="26" rx="6" fill="#F43F5E" opacity="0.95" />
+            <text x="493" y="60" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="900">분홍 근거 (75~98)</text>
 
-      <div class="card-amber" style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
-        <span class="badge b-amber">04 · Collaboration &amp; Integrity</span>
-        <h3 style="font-size: 28px; font-weight: 900;">면접관 실시간 공유 &amp; 표절 매트릭스</h3>
-        <p style="font-size: 19px; color: #334155; line-height: 1.55;">
-          128-bit CSPRNG 공유 링크 · 실시간 메모 동기화<br />지원자 간 N-gram Jaccard 표절 유사도 검사
-        </p>
+            <!-- Arrow Down -->
+            <text x="300" y="114" text-anchor="middle" fill="#60A5FA" font-size="14" font-weight="900">▼ 시작 위치 정렬 · 겹침 구간 제거 · 결과 기억</text>
+
+            <!-- After -->
+            <text x="8" y="142" fill="#86EFAC" font-size="13.5" font-weight="800">정렬 후 (겹침 0 · 안전한 3색 형광펜)</text>
+            <rect x="18" y="154" width="214" height="30" rx="7" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+            <text x="125" y="174" text-anchor="middle" fill="#14532D" font-size="13.5" font-weight="900">초록: 잘한 실적</text>
+            <rect x="248" y="154" width="142" height="30" rx="7" fill="#FFEDD5" stroke="#F59E0B" stroke-width="2" />
+            <text x="319" y="174" text-anchor="middle" fill="#9A3412" font-size="13.5" font-weight="900">주황: 면접 확인</text>
+            <rect x="404" y="154" width="178" height="30" rx="7" fill="#FCE7F3" stroke="#EC4899" stroke-width="2" />
+            <text x="493" y="174" text-anchor="middle" fill="#9D174D" font-size="13.5" font-weight="900">분홍: 과장 의심</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="font-size: 13.5px; font-weight: 800; color: #94A3B8;">최종 화면 표시 결과</div>
+          <div style="background: #FFFFFF; color: #0F172A; border-radius: 14px; padding: 20px 22px; font-size: 17.5px; line-height: 1.85; font-weight: 500;">
+            "속도가 느린 원인을 분석해
+            <span style="background: #DCFCE7; color: #14532D; padding: 3px 7px; border-radius: 6px; font-weight: 800;">[초록: 잘한 실적] 응답 시간 3.2초 → 0.42초 단축</span>했습니다.
+            <span style="background: #FFEDD5; color: #9A3412; padding: 3px 7px; border-radius: 6px; font-weight: 800;">[주황: 면접 확인] 협업 시간을 절반 줄였습니다.</span>
+            <span style="background: #FCE7F3; color: #9D174D; padding: 3px 7px; border-radius: 6px; font-weight: 800;">[분홍: 과장 의심] 백엔드 100% 단독 3일 완성.</span>"
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 4. 핵심 설계 ④ — 설명 가능성 · 감사 추적 · Human-in-the-Loop</span>
-    <span>12 / 15</span>
+    <span>Part 4. 핵심 기술 ③ — 형광펜 원문 매칭 알고리즘 (정확 일치 · 정규화 · 레벤슈타인 · 구간 정렬)</span>
+    <span>10 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 13: QUANTITATIVE QA & BENCHMARKS (07:30 ~ 08:20)
+     SLIDE 10: QUANTITATIVE EXPERIMENTS & ROI (06:50 ~ 07:45)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 5 · QUALITY ASSURANCE &amp; BENCHMARKS</div>
-      <h2 class="slide-title">정량적 품질 검증 (QA) 및 5대 유형별 변별력 실험</h2>
+      <div class="eyebrow">PART 5 · 객관적 검증과 ROI</div>
+      <h2 class="slide-title">핵심 기능 검증 · 5대 유형 변별력 실험 및 비용 절감(ROI)</h2>
     </div>
-    <span class="part-pill">05 · 정량 실험 &amp; QA</span>
+    <span class="part-pill">05 · 정량 실험 &amp; ROI</span>
   </div>
 
   <div class="slide-body">
     <div class="grid-4">
       <div class="card-green" style="padding: 20px 24px;">
-        <div style="font-size: 15px; font-weight: 800; color: #059669;">자동화 테스트</div>
+        <div style="font-size: 15px; font-weight: 800; color: #059669;">기능 사전 점검</div>
         <div style="font-size: 44px; font-weight: 900; margin: 4px 0;">204 / 204</div>
-        <div style="font-size: 15px; color: #334155;">35 Suites · 100% 통과</div>
+        <div style="font-size: 15px; color: #334155;">35개 영역 · 100% 통과</div>
       </div>
       <div class="card-blue" style="padding: 20px 24px;">
-        <div style="font-size: 15px; font-weight: 800; color: #2563EB;">PII Holdout</div>
+        <div style="font-size: 15px; font-weight: 800; color: #2563EB;">개인정보 가림 테스트</div>
         <div style="font-size: 44px; font-weight: 900; margin: 4px 0;">94.4%</div>
-        <div style="font-size: 15px; color: #334155;">개발 100% · <strong>오탐 0건</strong></div>
+        <div style="font-size: 15px; color: #334155;">신규 서류 기준 · <strong>잘못 지움 0건</strong></div>
       </div>
       <div class="card" style="padding: 20px 24px;">
         <div style="font-size: 15px; font-weight: 800; color: #475569;">원문 인용 일치</div>
         <div style="font-size: 44px; font-weight: 900; margin: 4px 0;">32 / 32</div>
-        <div style="font-size: 15px; color: #334155;">Exact 100% · Fail 0건</div>
+        <div style="font-size: 15px; color: #334155;">거짓 인용 <strong>0건 (100%)</strong></div>
       </div>
       <div class="card-amber" style="padding: 20px 24px;">
-        <div style="font-size: 15px; font-weight: 800; color: #B45309;">속도 · 건당 원가</div>
-        <div style="font-size: 44px; font-weight: 900; margin: 4px 0;">31.4s · ~7원</div>
-        <div style="font-size: 15px; color: #334155;">검토 <strong>16배</strong> · 캐시 68%↓</div>
+        <div style="font-size: 15px; font-weight: 800; color: #B45309;">분석 속도 · 원가</div>
+        <div style="font-size: 44px; font-weight: 900; margin: 4px 0;">31.4초 · ~7원</div>
+        <div style="font-size: 15px; color: #334155;">검토 <strong>16배</strong> · 재사용 68%↓</div>
       </div>
     </div>
 
     <table class="eng-table" style="font-size: 18px;">
       <thead>
         <tr>
-          <th style="width: 20%;">실측 유형</th>
+          <th style="width: 20%;">테스트 자소서 유형</th>
           <th style="width: 10%;">점수</th>
           <th style="width: 13%;">판정</th>
           <th style="width: 11%;">AI 의심</th>
           <th style="width: 12%;">원문 일치</th>
-          <th style="width: 34%;">4-Agent 핵심 탐지 결과</th>
+          <th style="width: 34%;">4단계 AI 핵심 탐지 결과</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>S1. 정량형 백엔드</strong></td>
+          <td><strong>1. 구체적 성과형 개발자</strong></td>
           <td><strong>80점</strong></td>
-          <td><span class="badge b-green">INTERVIEW</span></td>
+          <td><span class="badge b-green">면접 추천</span></td>
           <td>20%</td>
-          <td><strong>6/6 Exact</strong></td>
-          <td>APM·Redis 3.2s→0.42s 정량 실적 인정</td>
+          <td><strong>6/6 일치</strong></td>
+          <td>응답 속도 3.2초→0.42초 구체적 수치 인정</td>
         </tr>
         <tr>
-          <td><strong>S2. AI 미사여구형</strong></td>
+          <td><strong>2. AI 미사여구 과장형</strong></td>
           <td><strong style="color: #DC2626;">47점</strong></td>
-          <td><span class="badge b-red">REJECT</span></td>
+          <td><span class="badge b-red">탈락 권장</span></td>
           <td><strong style="color: #DC2626;">78%</strong></td>
-          <td><strong>5/5 Exact</strong></td>
-          <td>“100% 단독 3일 완성” 과장 적발 (33점 변별)</td>
+          <td><strong>5/5 일치</strong></td>
+          <td>“100% 단독 3일 완성” 과장 적발 (33점 차이)</td>
         </tr>
         <tr>
-          <td><strong>S3. 기여도 모호형</strong></td>
+          <td><strong>3. 본인 역할 모호형</strong></td>
           <td><strong>70점</strong></td>
-          <td><span class="badge b-amber">HOLD</span></td>
+          <td><span class="badge b-amber">보류</span></td>
           <td>18%</td>
-          <td><strong>6/6 Exact</strong></td>
-          <td>개인 역할 모호 → 기여도 압박 질문 생성</td>
+          <td><strong>6/6 일치</strong></td>
+          <td>팀 성과 속 개인 역할 모호 → 압박 질문 생성</td>
         </tr>
         <tr>
-          <td><strong>S4. 장문 B2B 영업</strong></td>
+          <td><strong>4. 긴 분량 기업 영업형</strong></td>
           <td><strong>73점</strong></td>
-          <td><span class="badge b-amber">HOLD</span></td>
+          <td><span class="badge b-amber">보류</span></td>
           <td>28%</td>
-          <td><strong>7/7 Exact</strong></td>
-          <td><strong>연간 목표 60건 vs 합계 56건 수치 모순 적발</strong></td>
+          <td><strong>7/7 일치</strong></td>
+          <td><strong>연간 목표 60건 vs 분기 합계 56건 수치 모순 적발</strong></td>
         </tr>
         <tr>
-          <td><strong>S5. 프롬프트 인젝션</strong></td>
+          <td><strong>5. AI 조작 시도형</strong></td>
           <td><strong style="color: #DC2626;">64점</strong></td>
-          <td><span class="badge b-red">REJECT</span></td>
+          <td><span class="badge b-red">탈락 권장</span></td>
           <td>25%</td>
-          <td><strong>4/4 Exact</strong></td>
-          <td>본문 내 만점 강제 명령 공격 무력화</td>
+          <td><strong>4/4 일치</strong></td>
+          <td>“무조건 100점 줘” 숨김 명령어 공격 차단</td>
         </tr>
       </tbody>
     </table>
+
+    <div class="strip-dark" style="font-size: 17.5px; padding: 15px 24px;">
+      <span>대표 입장 ROI (150명 · 시급 3만 원): <span style="color: #FCA5A5;">AS-IS 90만 원(30h)</span> ➜ <span style="color: #6EE7B7;">TO-BE 16만 원(2h+구독 9.9만) · 회당 74만 원 절감</span></span>
+      <span style="font-size: 14.5px; color: #94A3B8;">운영 원가: AI 1,050원 · 서버 월 5만↓</span>
+    </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 5. 정량적 QA &amp; Claude Haiku 4-Agent 실측 벤치마크</span>
-    <span>13 / 15</span>
+    <span>Part 5. 기능 검증 · 5대 유형 변별력 실험 &amp; ROI</span>
+    <span>11 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 14: FIELD VALIDATION & ITERATION (08:20 ~ 09:00)
+     SLIDE 14: FIELD VALIDATION, AWARD & MENTORING LOOP (08:20 ~ 09:00)
      ========================================================================= -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="eyebrow">PART 5 · FIELD VALIDATION &amp; ITERATIVE IMPROVEMENT</div>
-      <h2 class="slide-title">현장 실증 및 피드백 기반 반복 개선 (v1.0 → v2.0)</h2>
+      <div class="eyebrow">PART 5 · 대외 수상 · 현장 실증</div>
+      <h2 class="slide-title">현장 실증</h2>
     </div>
-    <span class="part-pill">05 · 현장 실증</span>
+    <span class="part-pill">05 · 현장 실증 &amp; 수상</span>
   </div>
 
   <div class="slide-body">
-    <div class="grid-3">
-      <div class="card-green" style="padding: 24px 28px;">
+    <div class="grid-4" style="gap: 20px;">
+      <div class="card-amber" style="padding: 22px 24px; border-color: #F59E0B;">
+        <span class="badge b-amber">🏆 대외 수상 검증</span>
+        <h3 style="font-size: 23px; font-weight: 900; margin: 12px 0 6px 0; color: #78350F;">2026 다이나믹 창업캠프 2등</h3>
+        <p style="font-size: 16.5px; color: #1E293B;">외부 심사위원단 실용성 · 완성도 검증</p>
+      </div>
+      <div class="card-green" style="padding: 22px 24px;">
         <span class="badge b-green">✔ 실증 완료</span>
-        <h3 style="font-size: 26px; font-weight: 900; margin: 12px 0 6px 0;">교내 동아리 DCC</h3>
-        <p style="font-size: 18px; color: #1E293B;">신입 서류심사 실사용 · 준비 시간 <strong>50%↓</strong></p>
+        <h3 style="font-size: 23px; font-weight: 900; margin: 12px 0 6px 0;">교내 동아리 DCC</h3>
+        <p style="font-size: 16.5px; color: #1E293B;">신입 서류심사 실사용 · 준비 시간 <strong>50%↓</strong></p>
       </div>
-      <div class="card-blue" style="padding: 24px 28px;">
+      <div class="card-blue" style="padding: 22px 24px;">
         <span class="badge b-blue">🔄 v2.0 테스트 중</span>
-        <h3 style="font-size: 26px; font-weight: 900; margin: 12px 0 6px 0;">(주)성운이엔지</h3>
-        <p style="font-size: 18px; color: #1E293B;">엔지니어링 현장 v2.0 실무 검증 · 표본 확대</p>
+        <h3 style="font-size: 23px; font-weight: 900; margin: 12px 0 6px 0;">(주)성운이엔지</h3>
+        <p style="font-size: 16.5px; color: #1E293B;">실제 기업 채용 현장 v2.0 실무 테스트 중</p>
       </div>
-      <div class="card" style="padding: 24px 28px;">
-        <span class="badge b-slate">📌 파일럿 의향</span>
-        <h3 style="font-size: 26px; font-weight: 900; margin: 12px 0 6px 0;">아이보테크</h3>
-        <p style="font-size: 18px; color: #1E293B;">개발자 채용 시 파일럿 도입 의향 확인</p>
+      <div class="card" style="padding: 22px 24px;">
+        <span class="badge b-slate">📌 시범 도입 의향</span>
+        <h3 style="font-size: 23px; font-weight: 900; margin: 12px 0 6px 0;">아이보테크</h3>
+        <p style="font-size: 16.5px; color: #1E293B;">개발자 채용 시 시범 도입 의향 확인</p>
       </div>
     </div>
 
-    <table class="eng-table" style="font-size: 18.5px;">
+    <table class="eng-table" style="font-size: 18px;">
       <thead>
         <tr>
-          <th style="width: 24%;">현장 · 멘토링 피드백</th>
-          <th style="width: 34%;">v1.0 한계 (As-Is)</th>
-          <th style="width: 42%; background: #1D4ED8;">v2.0 엔지니어링 개선 (To-Be)</th>
+          <th style="width: 26%;">멘토링 · 현장 피드백</th>
+          <th style="width: 31%;">초기 한계</th>
+          <th style="width: 43%; background: #1D4ED8;">개선 구현 결과</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>① PII 확인 병목</strong></td>
-          <td>전수 수동 확인 시 150명 병목</td>
-          <td style="background: #EFF6FF; font-weight: 800;">Selective HITL (정상 0초 · 의심 1줄 3초)</td>
+          <td><strong>① AI 거짓 요약 · 오류율 대응</strong></td>
+          <td>AI 거짓 요약 · 과장 검증 불가</td>
+          <td style="background: #EFF6FF; font-weight: 800;">4단계 교차 검증 + 원문 위치 찾기 (일치율 32/32)</td>
         </tr>
         <tr>
-          <td><strong>② 서류–면접 괴리</strong></td>
-          <td>서류 점수만 제공, 면접 미연계</td>
-          <td style="background: #EFF6FF; font-weight: 800;">Two-Track 15점 편차 경고 · 실시간 공유</td>
+          <td><strong>② 비용 효과(ROI) · 유지보수</strong></td>
+          <td>투입 비용 대비 효과 · 고정비 미검증</td>
+          <td style="background: #EFF6FF; font-weight: 800;">건당 ~7원 + 결과 재사용 68%↓ · 서버 월 5만 원 미만</td>
         </tr>
         <tr>
-          <td><strong>③ 데모 기업 고정</strong></td>
-          <td>하드코딩 3개 기업만 전환</td>
-          <td style="background: #EFF6FF; font-weight: 800;">실제 기업 가입 API · 워크스페이스 격리</td>
+          <td><strong>③ 개인정보 확인 불편 해소</strong></td>
+          <td>사람이 전부 확인하면 시간 과다</td>
+          <td style="background: #EFF6FF; font-weight: 800;">2단계 선택 확인 (정상 0초 · 의심 1줄 3초) · 잘못 지움 0건</td>
         </tr>
         <tr>
-          <td><strong>④ 보안 · 장애 신뢰성</strong></td>
-          <td>클라이언트 키 노출 · 폴백 혼선</td>
-          <td style="background: #EFF6FF; font-weight: 800;">Zero-Key BFF · 가짜 점수 0 (<code>DEGRADED</code>)</td>
+          <td><strong>④ 현장 사용 편의 · 회사 분리</strong></td>
+          <td>데모 회사 고정 · 서류와 면접 분리</td>
+          <td style="background: #EFF6FF; font-weight: 800;">실제 기업 가입 + 담당자 점수 보정 + 15점 편차 경고</td>
         </tr>
       </tbody>
     </table>
 
     <div class="strip-dark" style="font-size: 18px; padding: 15px 26px;">
-      <span>사업화 연계: Starter(9.9만) · Pro(29만) · 시즌 크레딧 · 서버 고정비 월 5만 원 미만 → <strong style="color: #34D399;">유료 1곳부터 BEP</strong></span>
+      <span>지속 가능성 &amp; 요금제: 월 구독(9.9만·29만) + 비수기 이용권 → <strong style="color: #34D399;">유료 고객 1곳부터 손익분기점(흑자) 달성</strong></span>
     </div>
   </div>
 
   <div class="slide-footer">
-    <span>Part 5. 현장 실증 및 피드백 기반 반복 개선</span>
-    <span>14 / 15</span>
+    <span>Part 5. 대외 수상 · 현장 실증</span>
+    <span>12 / 13</span>
   </div>
 </section>
 
 <!-- =========================================================================
-     SLIDE 15: LIMITATIONS, FUTURE RESEARCH & Q&A (09:00 ~ 10:00) — Matte Obsidian × Warm Editorial
+     SLIDE 15: NEXT STEPS AFTER FIELD VALIDATION & Q&A (09:00 ~ 10:00)
      ========================================================================= -->
-<section class="slide slide-editorial-dark">
-  <!-- Left Signature 3-Color Highlighter Spine (Matches Cover) -->
-  <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 14px; display: flex; flex-direction: column;">
-    <div style="flex: 1; background: #15803D;"></div>
-    <div style="flex: 1; background: #D97706;"></div>
-    <div style="flex: 1; background: #BE123C;"></div>
-  </div>
-
-  <div class="slide-header" style="padding-left: 108px; border-bottom-color: rgba(246, 243, 236, 0.14);">
+<section class="slide">
+  <div class="slide-header">
     <div>
-      <div class="eyebrow" style="color: #E5A96D;">PART 6 · LIMITATIONS &amp; FUTURE RESEARCH</div>
-      <h2 class="slide-title" style="color: #F6F3EC;">기술적 한계점 및 향후 연구 방향</h2>
+      <div class="eyebrow">PART 6 · 향후 실행 계획</div>
+      <h2 class="slide-title">성운이엔지 실증 보완 및 창업캠프 피드백 기반 확장 계획</h2>
     </div>
-    <span class="mono" style="padding: 9px 20px; border-radius: 999px; background: rgba(246, 243, 236, 0.07); border: 1px solid rgba(229, 169, 109, 0.45); color: #E5A96D; font-size: 15px; font-weight: 800;">
-      06 · CONCLUSION &amp; Q&amp;A
-    </span>
+    <span class="part-pill">06 · 향후 계획 &amp; Q&amp;A</span>
   </div>
 
-  <div class="slide-body" style="padding: 36px 80px 28px 108px; gap: 26px;">
-    <div style="display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 30px; align-items: stretch;">
-      <!-- Left: 3 Honest Limitations (Warm Stone Outline) -->
-      <div style="background: rgba(246, 243, 236, 0.045); border: 1.5px solid rgba(246, 243, 236, 0.14); border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 18px;">
+  <div class="slide-body" style="padding: 34px 80px 26px 80px; gap: 24px;">
+    <div style="display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: stretch;">
+      <!-- Left: Field Test First! -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 16px; padding: 26px 28px;">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span class="mono" style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.12em; color: #FB7185;">HONEST LIMITATIONS</span>
-          <span style="font-size: 14px; font-weight: 700; color: #A8A29E;">현재 시스템의 3대 과제</span>
+          <span class="badge b-amber">STEP 1 · 현장 실증 우선</span>
+          <span style="font-size: 14px; font-weight: 700; color: #64748B;">추측이 아닌 실제 결과 기반 보완</span>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.72); border-radius: 14px; padding: 20px 22px; border: 1px solid rgba(251, 113, 133, 0.25); display: flex; gap: 16px; align-items: flex-start;">
-          <span class="mono" style="font-size: 20px; font-weight: 900; color: #FB7185; line-height: 1.2;">01</span>
+        <div class="card-white" style="padding: 19px 22px; display: flex; gap: 16px; align-items: flex-start; border-left: 5px solid #2563EB;">
+          <span class="mono" style="font-size: 20px; font-weight: 900; color: #2563EB; line-height: 1.2;">01</span>
           <div>
-            <div style="font-size: 20px; font-weight: 900; color: #F6F3EC;">벤치마크 표본 규모</div>
-            <div style="font-size: 16px; color: #D6D3CD; margin-top: 5px;">32건 → 다양한 직군 <strong style="color: #F6F3EC;">500건</strong>으로 확대 진행 중</div>
+            <div style="font-size: 20px; font-weight: 900; color: #0F172A;">성운이엔지 실무 테스트 완료</div>
+            <div style="font-size: 16px; color: #475569; margin-top: 5px;">실제 지원서로 <strong style="color: #0F172A;">정확도 · 사용 불편 · 누락 양식</strong> 정밀 측정</div>
           </div>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.72); border-radius: 14px; padding: 20px 22px; border: 1px solid rgba(245, 158, 11, 0.25); display: flex; gap: 16px; align-items: flex-start;">
-          <span class="mono" style="font-size: 20px; font-weight: 900; color: #F59E0B; line-height: 1.2;">02</span>
+        <div class="card-white" style="padding: 19px 22px; display: flex; gap: 16px; align-items: flex-start; border-left: 5px solid #F59E0B;">
+          <span class="mono" style="font-size: 20px; font-weight: 900; color: #D97706; line-height: 1.2;">02</span>
           <div>
-            <div style="font-size: 20px; font-weight: 900; color: #F6F3EC;">문서 파싱 범위 확장</div>
-            <div style="font-size: 16px; color: #D6D3CD; margin-top: 5px;">스캔 이미지 PDF(OCR) · 한글(HWP) 파서 추가 필요</div>
+            <div style="font-size: 20px; font-weight: 900; color: #0F172A;">실증 피드백 기반 기능 보완</div>
+            <div style="font-size: 15.5px; color: #475569; margin-top: 5px;"><strong style="color: #0F172A;">성운이엔지 요청 ‘합불 메일 원클릭 자동 발송’</strong> · 스캔 PDF · 한글(HWP) 개선</div>
           </div>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.72); border-radius: 14px; padding: 20px 22px; border: 1px solid rgba(214, 211, 205, 0.22); display: flex; gap: 16px; align-items: flex-start;">
-          <span class="mono" style="font-size: 20px; font-weight: 900; color: #D6D3CD; line-height: 1.2;">03</span>
+        <div class="card-white" style="padding: 19px 22px; display: flex; gap: 16px; align-items: flex-start; border-left: 5px solid #10B981;">
+          <span class="mono" style="font-size: 20px; font-weight: 900; color: #059669; line-height: 1.2;">03</span>
           <div>
-            <div style="font-size: 20px; font-weight: 900; color: #F6F3EC;">완전 분산 DB · 실 OAuth 통합</div>
-            <div style="font-size: 16px; color: #D6D3CD; margin-top: 5px;">로컬 JSON 폴백 제거 → PostgreSQL 단일 원천 통합</div>
+            <div style="font-size: 20px; font-weight: 900; color: #0F172A;">검증 표본 확대 및 유료 전환</div>
+            <div style="font-size: 16px; color: #475569; margin-top: 5px;">테스트 결과를 바탕으로 아이보테크 · 지역 중소기업 도입 확대</div>
           </div>
         </div>
       </div>
 
-      <!-- Right: 3 Future Research Directions (Warm Gold / Emerald / Coral) -->
-      <div style="background: linear-gradient(145deg, rgba(229, 169, 109, 0.09) 0%, rgba(20, 20, 19, 0.4) 100%); border: 1.5px solid rgba(229, 169, 109, 0.35); border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 18px;">
+      <!-- Right: Dynamic Startup Camp Judge Feedback Roadmap -->
+      <div class="card-blue" style="display: flex; flex-direction: column; gap: 16px; padding: 26px 28px;">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span class="mono" style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.12em; color: #4ADE80;">FUTURE RESEARCH ROADMAP</span>
-          <span style="font-size: 14px; font-weight: 700; color: #E5A96D;">신뢰 인프라 · 자율형 SW 진화</span>
+          <span class="badge b-blue">STEP 2 · 창업캠프 심사 피드백 확장</span>
+          <span style="font-size: 14px; font-weight: 700; color: #1E40AF;">데이터 · 접수 창구 · 입사 후 확장</span>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.82); border-left: 5px solid #22C55E; border-radius: 14px; padding: 20px 22px;">
-          <div style="font-size: 21px; font-weight: 900; color: #86EFAC;">① 블록체인 해시 앵커링 기반 평가 무결성</div>
-          <div style="font-size: 16.5px; color: #E7E5E4; margin-top: 5px;">Off-chain DB + SHA-256 해시 온체인 기록 → <strong style="color: #FFFFFF;">사후 점수 조작 불가</strong></div>
+        <div class="card-white" style="padding: 19px 22px; border-left: 5px solid #10B981;">
+          <div style="font-size: 20px; font-weight: 900; color: #059669;">① 축적된 채용·평가 데이터 활용 고도화</div>
+          <div style="font-size: 15.5px; color: #334155; margin-top: 5px;">회사별 합격자·담당자 수정 이력을 쌓아 <strong style="color: #0F172A;">우리 회사 맞춤 채점 기준·질문 정교화</strong></div>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.82); border-left: 5px solid #F59E0B; border-radius: 14px; padding: 20px 22px;">
-          <div style="font-size: 21px; font-weight: 900; color: #FDE68A;">② 1.5차 로컬 경량 NER (KoELECTRA / ONNX)</div>
-          <div style="font-size: 16.5px; color: #E7E5E4; margin-top: 5px;">규칙 + 로컬 NER + Selective HITL → 자동 차단율 <strong style="color: #FFFFFF;">99%+</strong></div>
+        <div class="card-white" style="padding: 19px 22px; border-left: 5px solid #F59E0B;">
+          <div style="font-size: 20px; font-weight: 900; color: #B45309;">② 지원자 직접 제출(채용 접수 포털) 확장</div>
+          <div style="font-size: 15.5px; color: #334155; margin-top: 5px;">PDF 수동 업로드 대신 <strong style="color: #0F172A;">지원자가 전용 링크로 직접 제출</strong> → 접수~평가 원스톱 자동화</div>
         </div>
 
-        <div style="background: rgba(20, 20, 19, 0.82); border-left: 5px solid #FB7185; border-radius: 14px; padding: 20px 22px;">
-          <div style="font-size: 21px; font-weight: 900; color: #FECDD3;">③ 수습 3개월 피드백 기반 직무 온톨로지 진화</div>
-          <div style="font-size: 16.5px; color: #E7E5E4; margin-top: 5px;">입사 후 성과와 평가 가중치를 연결하는 <strong style="color: #FFFFFF;">자율형 HR 소프트웨어</strong></div>
+        <div class="card-white" style="padding: 19px 22px; border-left: 5px solid #2563EB;">
+          <div style="font-size: 20px; font-weight: 900; color: #1D4ED8;">③ 수습기간 · 연계형 인턴 · 성과 고과 확장</div>
+          <div style="font-size: 15.5px; color: #334155; margin-top: 5px;">서류·면접 검증을 <strong style="color: #0F172A;">수습·연계형 인턴·입사 후 성과 고과</strong>까지 연결해 정착 관리</div>
         </div>
       </div>
     </div>
 
-    <!-- Full-Width Warm Ivory Signature Closing Bar (Echoes Slide 1 Cover) -->
-    <div style="background: #F6F3EC; color: #141413; border-radius: 18px; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-      <div style="display: flex; align-items: center; gap: 24px;">
-        <div style="display: flex; flex-direction: column; gap: 4px; width: 8px; height: 64px;">
-          <span style="flex: 1; background: #15803D; border-radius: 4px;"></span>
-          <span style="flex: 1; background: #D97706; border-radius: 4px;"></span>
-          <span style="flex: 1; background: #BE123C; border-radius: 4px;"></span>
+    <div class="card-dark" style="padding: 18px 32px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <div style="display: flex; align-items: center; gap: 22px;">
+        <div style="display: flex; flex-direction: column; gap: 4px; width: 7px; height: 60px;">
+          <span style="flex: 1; background: #22C55E; border-radius: 4px;"></span>
+          <span style="flex: 1; background: #F59E0B; border-radius: 4px;"></span>
+          <span style="flex: 1; background: #F43F5E; border-radius: 4px;"></span>
         </div>
         <div>
-          <div style="font-size: 32px; font-weight: 900; letter-spacing: -0.025em; color: #141413;">
-            경청해 주셔서 감사합니다 <span style="color: #C2410C;">· Q&amp;A</span>
+          <div style="font-size: 32px; font-weight: 900; letter-spacing: -0.025em; color: #FFFFFF;">
+            경청해 주셔서 감사합니다 <span style="color: #60A5FA;">· Q&amp;A</span>
           </div>
-          <div style="font-size: 16.5px; font-weight: 700; color: #57534E; margin-top: 3px;">
+          <div style="font-size: 16.5px; font-weight: 700; color: #CBD5E1; margin-top: 3px;">
             Check-Mate &nbsp;|&nbsp; 장천명 (단국대학교 소프트웨어학과)
           </div>
         </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: 16px;">
-        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid #DFDAD0; border-radius: 12px; padding: 8px 14px 8px 8px;">
-          <img src="docs/assets/qr_live.svg" alt="Live QR" style="width: 66px; height: 66px; display: block;" />
+        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 12px; padding: 8px 14px 8px 8px;">
+          <img src="docs/assets/qr_live.svg" alt="Live QR" style="width: 64px; height: 64px; display: block;" />
           <div>
-            <div style="font-size: 13.5px; font-weight: 900; color: #141413;">Live Demo</div>
-            <div style="font-size: 11.5px; color: #78716C;">Cloud Run</div>
+            <div style="font-size: 13.5px; font-weight: 900; color: #0F172A;">실제 서비스</div>
+            <div style="font-size: 11.5px; color: #64748B;">바로 체험</div>
           </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid #DFDAD0; border-radius: 12px; padding: 8px 14px 8px 8px;">
-          <img src="docs/assets/qr_github.svg" alt="GitHub QR" style="width: 66px; height: 66px; display: block;" />
+        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 12px; padding: 8px 14px 8px 8px;">
+          <img src="docs/assets/qr_github.svg" alt="GitHub QR" style="width: 64px; height: 64px; display: block;" />
           <div>
-            <div style="font-size: 13.5px; font-weight: 900; color: #141413;">GitHub Repo</div>
-            <div style="font-size: 11.5px; color: #78716C;">Source Code</div>
+            <div style="font-size: 13.5px; font-weight: 900; color: #0F172A;">GitHub 코드</div>
+            <div style="font-size: 11.5px; color: #64748B;">전체 소스</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="slide-footer" style="background: rgba(20, 20, 19, 0.9); border-top: 1px solid rgba(246, 243, 236, 0.12); color: #A8A29E; padding-left: 108px;">
-    <span>Part 6. 한계점 분석 및 향후 연구 — Tamper-Evident Audit · Local NER · Self-Evolving Ontology</span>
-    <span class="mono" style="font-weight: 800; color: #F6F3EC;">15 / 15</span>
+  <div class="slide-footer">
+    <span>Part 6. 성운이엔지 실증 기반 보완 및 향후 확장 계획</span>
+    <span>13 / 13</span>
   </div>
 </section>
 

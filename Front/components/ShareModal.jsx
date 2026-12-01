@@ -186,7 +186,7 @@ function ShareModalContent({ onClose, applicant, onShareCreated }) {
             <ul className="text-[11px] text-fg-muted space-y-1 list-disc list-inside">
               <li>사전 AI 서류 분석 결과(종합 점수, 역량별 1:1 증거 원문) 즉시 렌더링</li>
               <li>위조/AI 대필 의심 문장 형광펜 강조 및 심층 검증 질문 열람</li>
-              <li>면접장 내 여러 면접관이 실시간 평가 코멘트 및 점수 보정(HITL) 작성 가능</li>
+              <li>면접장 내 여러 면접관이 실시간 평가 코멘트 및 담당자 점수 보정 작성 가능</li>
             </ul>
           </div>
 
@@ -194,7 +194,7 @@ function ShareModalContent({ onClose, applicant, onShareCreated }) {
           <div className="p-3 rounded-xl bg-brand-soft border border-brand-line flex items-start gap-2.5 text-xs text-brand-fg">
             <ShieldCheck className="w-4 h-4 text-brand-fg shrink-0 mt-0.5" />
             <p className="text-[11px]">
-              본 링크는 <strong>{currentTenant?.name}</strong> 전용 테넌트 토큰으로 암호화되어 있으며, 타사 접근이 통제됩니다. 만료 시간 경과 시 자동으로 링크가 폐기됩니다.
+              본 링크는 <strong>{currentTenant?.name}</strong> 전용 보안 링크로 암호화되어 있으며, 타사 접근이 차단됩니다. 만료 시간 경과 시 자동으로 링크가 폐기됩니다.
             </p>
           </div>
         </div>

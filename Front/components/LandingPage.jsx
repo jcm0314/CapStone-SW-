@@ -28,7 +28,7 @@ const SAMPLE_PREVIEWS = [
     risk: '12% (낮음)',
     evidences: [
       { label: '수치 기반 검증', text: '응답 속도 3.2s → 0.42s (86.8% 단축) 정량 지표 명확' },
-      { label: 'PII 비식별화', text: '성명·학교·연락처 7종 로컬 마스킹 완료' }
+      { label: '개인정보 가림', text: '이름·학교·연락처 자동 가림 완료' }
     ],
     question: 'Redis 장애 시 캐시 스탬피드(Cache Stampede)를 어떤 전략으로 방어하셨나요?'
   },
@@ -80,15 +80,15 @@ const SHOWCASE_CARDS = [
     accent: 'from-rose-500 to-orange-500'
   },
   {
-    tag: '7종 PII 로컬 마스킹',
+    tag: '개인정보 2단계 차단',
     title: '학벌·신상 블라인드',
-    subtitle: '프론트엔드 · 비식별화 완료',
-    metric: '이메일·연락처·학교명 로컬 자동 치환',
+    subtitle: '프론트엔드 · 자동 가림 완료',
+    metric: '이메일·연락처·학교명 브라우저 자동 가림',
     quote: '"[학교명 익명화] 컴퓨터공학과 졸업"',
     accent: 'from-emerald-500 to-teal-600'
   },
   {
-    tag: 'HITL & 실시간 공유',
+    tag: '점수 보정 & 실시간 공유',
     title: '면접관 1-Click 링크 협업',
     subtitle: '프로덕트 매니저 · 합의 완료',
     metric: '점수 보정 + 실시간 코멘트 동기화',
@@ -222,18 +222,18 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
           </div>
 
           <p className="mt-4 text-sm font-medium text-slate-600">
-            접수 · 7종 PII 마스킹 · 4-Agent 교차검증 · 실시간 면접 채점까지 한 번에.
+            접수 · 개인정보 자동 가림 · 4개 AI 교차검증 · 실시간 면접 채점까지 한 번에.
           </p>
 
           {/* 6개 핵심 기능 Pill 배지 */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
             {[
-              { label: '7종 PII 마스킹', dot: 'bg-rose-500' },
-              { label: '4-Agent 교차검증', dot: 'bg-emerald-500' },
-              { label: 'Fuzzy 원문매칭', dot: 'bg-slate-900' },
-              { label: 'HITL 점수보정', dot: 'bg-blue-600' },
+              { label: '개인정보 2단계 차단', dot: 'bg-rose-500' },
+              { label: '4개 AI 교차검증', dot: 'bg-emerald-500' },
+              { label: '형광펜 원문매칭', dot: 'bg-slate-900' },
+              { label: '담당자 점수보정', dot: 'bg-blue-600' },
               { label: '실시간 면접협업', dot: 'bg-red-500' },
-              { label: 'PostgreSQL RLS', dot: 'bg-indigo-600' }
+              { label: '회사별 DB 분리', dot: 'bg-indigo-600' }
             ].map((pill) => (
               <span
                 key={pill.label}
@@ -280,15 +280,15 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
                     <Users className="w-3.5 h-3.5" /> 지원자 대시보드 (4)
                   </div>
                   <div className="px-3 py-2 rounded-lg text-slate-600 text-xs font-semibold flex items-center gap-2">
-                    <ShieldCheck className="w-3.5 h-3.5" /> 7종 PII 블라인드
+                    <ShieldCheck className="w-3.5 h-3.5" /> 개인정보 자동 가림
                   </div>
                   <div className="px-3 py-2 rounded-lg text-slate-600 text-xs font-semibold flex items-center gap-2">
                     <Layers className="w-3.5 h-3.5" /> 역량 비교 분석
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-500">
-                  <div className="font-bold text-slate-700">PostgreSQL RLS 격리</div>
-                  <div>테넌트 보안 활성화됨</div>
+                  <div className="font-bold text-slate-700">회사별 DB 완전 분리</div>
+                  <div>기업 전용 공간 활성화됨</div>
                 </div>
               </div>
 
@@ -298,7 +298,7 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-800">자기소개서 원문 (블라인드 적용)</span>
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                      7종 PII 보호됨
+                      개인정보 보호됨
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -409,7 +409,7 @@ export default function LandingPage({ onEnterWorkspace, onSelectApplicant }) {
                 <span className="text-[#4F6EF7]">당장 한 건만 검증해보세요.</span>
               </h2>
               <p className="mt-3 text-slate-600 text-base leading-relaxed">
-                자소서 문장을 선택하거나 입력하면 Check-Mate가 즉시 PII 비식별화, 과장 위험도 분석, 압박 면접 질문을 도출합니다.
+                자소서 문장을 선택하거나 입력하면 Check-Mate가 즉시 개인정보 가림, 과장 위험도 분석, 압박 면접 질문을 도출합니다.
               </p>
             </div>
 

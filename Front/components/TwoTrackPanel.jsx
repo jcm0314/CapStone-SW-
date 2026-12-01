@@ -115,7 +115,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
         <div className="flex items-center gap-2">
           <Columns2 className="w-4 h-4 text-fg-muted" />
           <h2 id="two-track-heading" className="text-[14px] font-semibold text-fg">
-            서류·면접 2-Track 비교
+            서류·면접 비교
           </h2>
           {hasLargeGap && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-warn-soft text-warn border border-warn-line">
@@ -144,7 +144,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
       {/* 상단 2-Track 점수 비교 요약 바 */}
       <div className="px-4 py-3 bg-subtle/60 border-b border-line grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-md bg-surface border border-line px-3 py-2">
-          <div className="text-[11px] text-fg-subtle">Track 1 · 서류 평가</div>
+          <div className="text-[11px] text-fg-subtle">서류 평가</div>
           <div className="mt-0.5 flex items-baseline gap-2">
             <span className="text-lg font-bold text-fg tabular-nums">{docScore}점</span>
             <span className="text-[12px] text-fg-muted">
@@ -153,7 +153,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
           </div>
         </div>
         <div className="rounded-md bg-surface border border-line px-3 py-2">
-          <div className="text-[11px] text-fg-subtle">Track 2 · 면접 평가</div>
+          <div className="text-[11px] text-fg-subtle">면접 평가</div>
           <div className="mt-0.5 flex items-baseline gap-2">
             <span className="text-lg font-bold text-fg tabular-nums">
               {hasInterviewScore ? `${parsedInterviewScore}점` : '미입력'}
@@ -170,7 +170,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
           </div>
         </div>
         <div className="rounded-md bg-surface border border-line px-3 py-2">
-          <div className="text-[11px] text-fg-subtle">2-Track 통합 점수</div>
+          <div className="text-[11px] text-fg-subtle">서류·면접 통합 점수</div>
           <div className="mt-0.5 flex items-baseline gap-2">
             <span className="text-lg font-bold text-brand-fg tabular-nums">
               {combinedScore !== null ? `${combinedScore}점` : '면접 점수 대기'}
@@ -186,7 +186,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
         <div className="p-4 space-y-3">
           <div className="flex items-center gap-1.5 text-[13px] font-semibold text-fg">
             <FileText className="w-4 h-4 text-fg-muted" />
-            Track 1 · 서류 AI 평가
+            서류 AI 평가
           </div>
           {docReason && (
             <p className="text-[12.5px] text-fg-muted leading-relaxed bg-subtle rounded p-2.5 border border-line">
@@ -218,7 +218,7 @@ export default function TwoTrackPanel({ applicant, currentJob, onSaveTwoTrack })
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-[13px] font-semibold text-fg">
               <Mic className="w-4 h-4 text-fg-muted" />
-              Track 2 · 면접 기록 및 점수
+              면접 기록 및 점수
             </div>
             {existing.updatedAt && (
               <span className="text-[11px] text-fg-subtle">
