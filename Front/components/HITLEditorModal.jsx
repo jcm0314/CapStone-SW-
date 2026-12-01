@@ -161,7 +161,7 @@ function HITLEditorModalContent({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-fg">
-                  사람 검토(HITL) 보정
+                  담당자 점수 보정
                 </h3>
               </div>
               <p className="text-[11px] text-fg-muted">

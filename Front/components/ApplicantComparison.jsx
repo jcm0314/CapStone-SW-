@@ -20,7 +20,7 @@ const COMPETENCY_LABELS = [
   { id: 'ethics', label: '직업 윤리/진실성' }
 ];
 
-export default function ApplicantComparison({ applicants, onSelectApplicant, onOpenExport, onSendMail }) {
+export default function ApplicantComparison({ applicants, onSelectApplicant, onOpenExport, onSendMail, onOpenBatchMail }) {
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
   const [topNCutoff, setTopNCutoff] = useState(() => Math.max(1, Math.min(3, applicants?.length || 1)));
   const [maxAiRiskFilter, setMaxAiRiskFilter] = useState(100);
@@ -158,12 +158,26 @@ export default function ApplicantComparison({ applicants, onSelectApplicant, onO
             </div>
           </div>
 
-          <button
-            onClick={() => onOpenExport(applicants[0])}
-            className="px-3.5 py-1.5 bg-brand hover:bg-brand-strong text-on-brand rounded-xl text-xs font-semibold shadow-sm flex items-center gap-1.5 transition-all"
-          >
-            <Download className="w-3.5 h-3.5" /> 비교 보고서 출력
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {onOpenBatchMail && (
+              <button
+                type="button"
+                onClick={() => {
+                  const topNIds = new Set(simulatedApplicants.slice(0, topNCutoff).map((a) => a.id));
+                  onOpenBatchMail({ applicants: simulatedApplicants, topNIds });
+                }}
+                className="px-3.5 py-1.5 bg-ok-soft hover:bg-ok-soft/80 text-ok border border-ok-line rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all"
+              >
+                <Mail className="w-3.5 h-3.5" /> 합불 메일 일괄 발송
+              </button>
+            )}
+            <button
+              onClick={() => onOpenExport(applicants[0])}
+              className="px-3.5 py-1.5 bg-brand hover:bg-brand-strong text-on-brand rounded-xl text-xs font-semibold shadow-sm flex items-center gap-1.5 transition-all"
+            >
+              <Download className="w-3.5 h-3.5" /> 비교 보고서 출력
+            </button>
+          </div>
         </div>
 
         {/* Comparison Data Table */}
@@ -200,8 +214,8 @@ export default function ApplicantComparison({ applicants, onSelectApplicant, onO
                       <span>{app.name}</span>
                       {isSampleResult(app) && <SampleBadge />}
                       {app.isHumanVerified && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-warn-soft text-warn border border-warn-line" title="인간 검토관 HITL 보정 완료">
-                          HITL
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-warn-soft text-warn border border-warn-line" title="담당자 점수 보정 완료">
+                          보정됨
                         </span>
                       )}
                     </td>

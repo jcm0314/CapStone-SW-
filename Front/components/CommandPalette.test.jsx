@@ -8,10 +8,10 @@ import { useTheme, THEME_STORAGE_KEY } from '../hooks/useTheme';
 const items = FEATURES.map((f) => ({ ...f, group: f.status === 'ready' ? '기능' : '준비 중' }));
 
 describe('기능 목록 (#29)', () => {
-  it('구현됨 11개, 준비 중 0개이며 구현된 기능은 모두 이동 동작을 가진다', () => {
+  it('구현됨 14개, 준비 중 0개이며 구현된 기능은 모두 이동 동작을 가진다', () => {
     const ready = FEATURES.filter((f) => f.status === 'ready');
     const planned = FEATURES.filter((f) => f.status === 'planned');
-    expect(ready).toHaveLength(11);
+    expect(ready).toHaveLength(14);
     expect(planned).toHaveLength(0);
     ready.forEach((f) => expect(f.action).toBeTruthy());
     planned.forEach((f) => expect(f.action).toBeUndefined());

@@ -77,7 +77,7 @@ export default function Header({
               type="button"
               onClick={() => setShowSSOModal(true)}
               className="hidden sm:inline-flex btn btn-ghost btn-sm text-fg"
-              title="회사(테넌트) · 계정 전환"
+              title="회사 · 계정 전환"
             >
               <Building2 className="w-4 h-4 text-fg-subtle" />
               <span className="max-w-[120px] truncate">{currentTenant.name}</span>

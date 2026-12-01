@@ -699,6 +699,156 @@ app.post('/api/v1/notifications/email', mailLimiter, async (req, res) => {
   }
 });
 
+export const BATCH_MAIL_MAX = 50;
+
+app.post('/api/v1/notifications/email/batch', mailLimiter, async (req, res) => {
+  if (!isMailApiEnabled()) {
+    return res.status(503).json({
+      error: 'MAIL_DISABLED',
+      message: '메일 발송 기능이 일시적으로 꺼져 있습니다.'
+    });
+  }
+
+  const items = Array.isArray(req.body?.items) ? req.body.items : [];
+  if (items.length === 0) {
+    return res.status(400).json({ error: 'EMPTY_BATCH', message: '발송할 대상자가 없습니다.' });
+  }
+  if (items.length > BATCH_MAIL_MAX) {
+    return res.status(400).json({
+      error: 'BATCH_TOO_LARGE',
+      message: `한 번에 최대 ${BATCH_MAIL_MAX}명까지 일괄 발송할 수 있습니다.`
+    });
+  }
+
+  const results = [];
+  let sentCount = 0;
+  let failedCount = 0;
+
+  for (const item of items) {
+    const applicantId = item?.applicantId || null;
+    const { value, error } = validateMailRequest(item);
+    if (error) {
+      failedCount += 1;
+      results.push({ applicantId, to: String(item?.to || ''), status: 'failed', error });
+      continue;
+    }
+    try {
+      const { id } = await sendMail(value);
+      sentCount += 1;
+      results.push({ applicantId, to: value.to, status: 'sent', id });
+    } catch (err) {
+      failedCount += 1;
+      results.push({ applicantId, to: value.to, status: 'failed', error: err.message });
+    }
+  }
+
+  return res.status(200).json({
+    success: failedCount === 0,
+    total: items.length,
+    sentCount,
+    failedCount,
+    results
+  });
+});
+
+// -------------------------------------------------------------
+// [5] Candidate Direct-Submission Portal Endpoints (창업캠프 피드백)
+// -------------------------------------------------------------
+const portalLinksStore = new Map();
+const portalSubmissionsStore = new Map(); // submissionId -> record
+const PORTAL_ID_RE = /^portal_[A-Za-z0-9_-]{8,48}$/;
+const PORTAL_EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+app.post('/api/v1/portal/links', apiLimiter, (req, res) => {
+  const { tenantId = 'default', companyName = '채용 기업', jobId = 'tech_backend', jobTitle = '채용 공고', description = '', deadline = '' } = req.body || {};
+  const cleanCompany = String(companyName || '').trim().slice(0, 80);
+  const cleanTitle = String(jobTitle || '').trim().slice(0, 100);
+  if (!cleanCompany || !cleanTitle) {
+    return res.status(400).json({ error: 'INVALID_PORTAL_LINK', message: '회사명과 채용 공고명을 입력해 주세요.' });
+  }
+  const portalId = `portal_${crypto.randomBytes(6).toString('hex')}`;
+  const link = {
+    portalId,
+    tenantId: String(tenantId || 'default').trim().slice(0, 80),
+    companyName: cleanCompany,
+    jobId: String(jobId || 'tech_backend').trim().slice(0, 80),
+    jobTitle: cleanTitle,
+    description: String(description || '').trim().slice(0, 500),
+    deadline: String(deadline || '').trim().slice(0, 40),
+    createdAt: new Date().toISOString()
+  };
+  portalLinksStore.set(portalId, link);
+  return res.status(201).json({ success: true, link });
+});
+
+app.get('/api/v1/portal/links/:portalId', (req, res) => {
+  const { portalId } = req.params;
+  if (!PORTAL_ID_RE.test(portalId)) {
+    return res.status(400).json({ error: 'INVALID_PORTAL_ID', message: '올바른 접수 링크가 아닙니다.' });
+  }
+  const link = portalLinksStore.get(portalId);
+  if (!link) {
+    return res.status(404).json({ error: 'PORTAL_NOT_FOUND', message: '해당 채용 접수 링크를 찾을 수 없습니다.' });
+  }
+  return res.json({ success: true, link });
+});
+
+app.post('/api/v1/portal/links/:portalId/submissions', apiLimiter, (req, res) => {
+  const { portalId } = req.params;
+  const link = portalLinksStore.get(portalId);
+  if (!link) {
+    return res.status(404).json({ error: 'PORTAL_NOT_FOUND', message: '유효하지 않거나 만료된 채용 접수 링크입니다.' });
+  }
+  const name = String(req.body?.name || '').trim().slice(0, 60);
+  const email = String(req.body?.email || '').trim().slice(0, 120);
+  const rawText = String(req.body?.rawText || '').trim();
+  const fileName = String(req.body?.fileName || '').trim().slice(0, 120);
+
+  if (!name) return res.status(400).json({ error: 'NAME_REQUIRED', message: '지원자 성함을 입력해 주세요.' });
+  if (!PORTAL_EMAIL_RE.test(email)) return res.status(400).json({ error: 'INVALID_EMAIL', message: '올바른 이메일 주소를 입력해 주세요.' });
+  if (rawText.length < 30 || rawText.length > 50000) {
+    return res.status(400).json({ error: 'INVALID_TEXT', message: '자기소개서는 30자 이상 50,000자 이하로 입력해 주세요.' });
+  }
+
+  const submissionId = `sub_${crypto.randomBytes(6).toString('hex')}`;
+  const submission = {
+    id: submissionId,
+    portalId,
+    tenantId: link.tenantId,
+    jobId: link.jobId,
+    jobTitle: link.jobTitle,
+    name,
+    email,
+    rawText,
+    fileName,
+    status: 'pending',
+    submittedAt: new Date().toISOString()
+  };
+  portalSubmissionsStore.set(submissionId, submission);
+  return res.status(201).json({ success: true, submissionId, submittedAt: submission.submittedAt });
+});
+
+app.get('/api/v1/portal/submissions', (req, res) => {
+  const tenantId = String(req.query.tenantId || '').trim();
+  if (!tenantId) {
+    return res.status(400).json({ error: 'TENANT_REQUIRED', message: '회사 ID가 필요합니다.' });
+  }
+  const list = Array.from(portalSubmissionsStore.values())
+    .filter((s) => s.tenantId === tenantId)
+    .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+  return res.json({ success: true, submissions: list });
+});
+
+app.patch('/api/v1/portal/submissions/:submissionId', (req, res) => {
+  const { submissionId } = req.params;
+  const sub = portalSubmissionsStore.get(submissionId);
+  if (!sub) return res.status(404).json({ error: 'NOT_FOUND', message: '접수 내역을 찾을 수 없습니다.' });
+  const nextStatus = req.body?.status === 'imported' ? 'imported' : 'pending';
+  sub.status = nextStatus;
+  portalSubmissionsStore.set(submissionId, sub);
+  return res.json({ success: true, submission: sub });
+});
+
 // JSON 본문 오류를 HTML 이 아니라 JSON 으로 응답 (클라이언트가 한국어 메시지를 그대로 표시함)
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

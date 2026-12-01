@@ -160,7 +160,7 @@ export default function DepartmentCreditDashboard() {
             <div className="flex items-center gap-2.5 mb-2">
               <span className="px-3 py-1 text-xs font-bold bg-brand-soft text-brand-fg border border-brand-line rounded-full flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-brand-fg" />
-                엔터프라이즈 멀티테넌트 거버넌스
+                회사별 데이터 분리 및 사용량 관리
               </span>
               <span className="px-2.5 py-0.5 text-xs font-semibold bg-ok-soft text-ok border border-ok-line rounded-full">
                 FNV-1a 하이브리드 캐시 작동 중 (시뮬레이션 예시)

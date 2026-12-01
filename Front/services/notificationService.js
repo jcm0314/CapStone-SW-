@@ -99,3 +99,50 @@ export async function sendApplicantEmail({ to, subject, text }) {
   if (!resp.ok) throw new Error(body.message || `메일 발송 실패 (HTTP ${resp.status})`);
   return body;
 }
+
+/**
+ * 여러 지원자 목록에서 합불/면접 판정에 맞춘 일괄 메일 초안을 생성합니다.
+ */
+export function buildBatchMailDrafts(applicants = [], { companyName = '저희 회사', topNIds = null } = {}) {
+  return (applicants || []).map((app) => {
+    const isTopN = topNIds instanceof Set ? topNIds.has(app.id) : undefined;
+    const templateId = suggestTemplateId(app, { isTopN });
+    const { subject, text } = fillTemplate(templateId, {
+      name: app.name,
+      company: companyName,
+      job: app.applyJobTitle
+    });
+    return {
+      applicantId: app.id,
+      name: app.name,
+      score: app.analysis?.summary?.totalScore ?? 0,
+      decision: app.analysis?.summary?.decision || 'HOLD',
+      isTopN: isTopN ?? false,
+      alreadySent: Boolean(app.lastMail?.sentAt),
+      to: app.contactEmail || '',
+      templateId,
+      subject,
+      text,
+      selected: !app.lastMail?.sentAt && Boolean(app.contactEmail)
+    };
+  });
+}
+
+/**
+ * 선택한 지원자들에게 합불 결과 메일을 한 번에 일괄 발송합니다.
+ */
+export async function sendBatchApplicantEmails(items = []) {
+  let resp;
+  try {
+    resp = await fetch(`${getApiBaseUrl()}/api/v1/notifications/email/batch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items })
+    });
+  } catch {
+    throw new Error('메일 서버에 연결할 수 없습니다. 네트워크를 확인하세요.');
+  }
+  const body = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(body.message || `일괄 메일 발송 실패 (HTTP ${resp.status})`);
+  return body;
+}

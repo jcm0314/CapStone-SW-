@@ -6,9 +6,9 @@ export const FEATURES = [
     id: 'hitl',
     status: 'ready',
     icon: 'UserCheck',
-    title: '사람 검토(HITL) 보정',
+    title: '담당자 점수 보정',
     desc: '점수와 근거를 담당자가 직접 수정',
-    keywords: 'hitl 보정 검토 수정 점수 사람',
+    keywords: 'hitl 보정 검토 수정 점수 사람 담당자',
     action: { type: 'modal', modal: 'hitl' }
   },
   {
@@ -52,17 +52,17 @@ export const FEATURES = [
     status: 'ready',
     icon: 'Building2',
     title: '회사 전환',
-    desc: '회사(테넌트)별 지원자 목록 전환',
-    keywords: '회사 테넌트 전환 계정 역할 sso',
+    desc: '회사별 지원자 목록 전환 및 기업 가입',
+    keywords: '회사 테넌트 전환 계정 역할 sso 가입',
     action: { type: 'modal', modal: 'profile' }
   },
   {
     id: 'two-track',
     status: 'ready',
     icon: 'Columns2',
-    title: '서류·면접 2-Track',
-    desc: '서류 평가와 면접 기록 나란히 보기',
-    keywords: '2트랙 서류 면접 투트랙',
+    title: '서류·면접 비교',
+    desc: '서류 평가와 면접 기록 나란히 보기 (15점 편차 경고)',
+    keywords: '2트랙 서류 면접 투트랙 비교 편차',
     action: { type: 'result', target: 'section-two-track' }
   },
   {
@@ -91,6 +91,33 @@ export const FEATURES = [
     desc: '키워드 태그로 질문 묶기',
     keywords: '키워드 태그 면접 질문',
     action: { type: 'result', target: 'section-questions' }
+  },
+  {
+    id: 'portal',
+    status: 'ready',
+    icon: 'Link2',
+    title: '채용 접수 포털',
+    desc: '지원자가 전용 링크로 이력서 직접 제출 · 1클릭 평가',
+    keywords: '접수 포털 직접 제출 링크 지원서함 portal',
+    action: { type: 'modal', modal: 'portal' }
+  },
+  {
+    id: 'batch-mail',
+    status: 'ready',
+    icon: 'MailCheck',
+    title: '합불 메일 일괄 발송',
+    desc: '합격·불합격 결과 메일 원클릭 일괄 자동 발송',
+    keywords: '일괄 메일 합불 발송 자동 원클릭 이메일',
+    action: { type: 'modal', modal: 'batch-mail' }
+  },
+  {
+    id: 'onboarding',
+    status: 'ready',
+    icon: 'Award',
+    title: '수습·인턴·데이터',
+    desc: '수습기간·연계형 인턴·성과 고과 연계 및 축적 데이터 인사이트',
+    keywords: '수습 인턴 고과 성과 축적 데이터 인사이트 대시보드',
+    action: { type: 'tab', tab: 'onboarding' }
   },
   {
     id: 'ats',

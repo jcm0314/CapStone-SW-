@@ -101,7 +101,7 @@ export default function DashboardSummary({ result, currentJob, onOpenHITLEditor,
           <div className="flex flex-wrap gap-1.5">
             {onOpenHITLEditor && (
               <button type="button" onClick={onOpenHITLEditor} className="btn btn-secondary btn-md">
-                <SlidersHorizontal className="w-3.5 h-3.5" /> 사람 검토(HITL) 보정
+                <SlidersHorizontal className="w-3.5 h-3.5" /> 담당자 점수 보정
               </button>
             )}
             {onOpenShareModal && (
