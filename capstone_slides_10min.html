@@ -369,7 +369,7 @@
             <span class="mono" style="font-size: 15px; font-weight: 800; color: #64748B;">p. 03 – 05</span>
           </div>
           <h3 style="font-size: 27px; font-weight: 900; color: #0F172A; margin: 18px 0 10px 0;">프로젝트 필요성</h3>
-          <p style="font-size: 18px; color: #475569; line-height: 1.55;">채용 현장의 고통 · 기존 도구 한계 · AS-IS vs TO-BE &amp; 대표 입장 비용 절감</p>
+          <p style="font-size: 18px; color: #475569; line-height: 1.55;">채용 현장의 고통 · 기존 도구 한계 · AS-IS vs TO-BE 워크플로우 통합</p>
         </div>
         <div style="font-size: 14px; font-weight: 800; color: #1D4ED8;">왜 지금 Check-Mate가 필요한가</div>
       </div>
@@ -488,7 +488,7 @@
     <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 18px; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px;">
       <div style="display: flex; align-items: center; justify-content: space-between;">
         <span class="badge b-slate">직접 찾아가 들은 실제 채용 현장 인터뷰</span>
-        <span style="font-size: 14px; font-weight: 700; color: #64748B;">책상 위 상상이 아닌 실제 현장의 공통된 고민</span>
+        <span style="font-size: 14px; font-weight: 700; color: #64748B;">실제 현장의 공통된 고민</span>
       </div>
 
       <div class="grid-3" style="gap: 18px;">
@@ -688,15 +688,15 @@
           <td style="background: #EFF6FF; color: #0F172A;"><strong>파편화된 채용 과정을 하나로 통합</strong> · 맞춤 질문 생성 + 15점 차이 경고</td>
         </tr>
         <tr>
-          <td><span class="badge b-slate">대표 비용·시간</span></td>
-          <td style="color: #475569;">150명 서류 <strong>30시간 × 시급 3만 원 = 인건비 90만 원</strong></td>
-          <td style="background: #EFF6FF; color: #0F172A;"><strong>2시간 검토(6만) + 월 구독 9.9만 = 총 16만 원</strong> (회당 <strong>74만 원 절감</strong>)</td>
+          <td><span class="badge b-slate">검토 시간 · 업무</span></td>
+          <td style="color: #475569;">150명 서류 <strong>30시간 야근 수작업</strong> · 합불 안내·면접 준비 따로 처리</td>
+          <td style="background: #EFF6FF; color: #0F172A;"><strong>2시간 핵심 검토로 93% 단축</strong> · ZIP 일괄 분석부터 합불 메일까지 원스톱</td>
         </tr>
       </tbody>
     </table>
 
     <div class="strip-dark" style="font-size: 18px; padding: 15px 26px;">
-      <span>대표 입장 이득 (150명 채용 1회 · 시급 3만 원): <span style="color: #FCA5A5;">AS-IS 30시간 · 90만 원</span> ➜ <span style="color: #6EE7B7;">TO-BE 2시간 · 16만 원 (회당 74만 원 · 28시간 절약)</span></span>
+      <span>핵심 변화: <span style="color: #FCA5A5;">서류 · 개인정보 · 면접 · 통보 파편화</span> ➜ <span style="color: #6EE7B7;">Check-Mate 단일 화면으로 통합 (검토 시간 30h → 2h · 93% 단축)</span></span>
     </div>
   </div>
 
@@ -1085,55 +1085,76 @@
   </div>
 
   <div class="slide-body">
-    <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch;">
-      <!-- Left: 7-Table Grid -->
-      <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: grid; grid-template-columns: 0.68fr 1.32fr; gap: 22px; align-items: stretch; flex: 1; min-height: 0;">
+      <!-- Left: Compact 7-Table List -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-blue">데이터베이스 7개 핵심 테이블</span>
-          <span style="font-size: 14.5px; font-weight: 700; color: #64748B;">모든 테이블에 회사 ID 필수 포함</span>
+          <span class="badge b-blue">핵심 7개 테이블</span>
+          <span style="font-size: 13px; font-weight: 700; color: #64748B;">전 테이블 RLS 적용</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 18px; flex: 1;">
-          <div class="card-white" style="border-top: 4px solid #2563EB; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #1D4ED8;">1. 회사 정보</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">회사 ID · 요금제 · 남은 건수</div>
+        <div style="display: grid; grid-template-rows: repeat(6, 1fr); gap: 9px; flex: 1;">
+          <div class="card-white" style="border-left: 4px solid #2563EB; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #1D4ED8;">1. 회사 정보</span>
+              <span class="mono" style="font-size: 12px; color: #64748B; font-weight: 700;">tenants</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">회사 ID · 요금제 · 잔여 건수</div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #2563EB; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #1D4ED8;">2. 사용자 · 권한</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">대표 · 채용담당자 · 면접관</div>
+          <div class="card-white" style="border-left: 4px solid #2563EB; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #1D4ED8;">2. 사용자 · 권한</span>
+              <span class="mono" style="font-size: 12px; color: #64748B; font-weight: 700;">users</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">대표 · 채용담당자 · 면접관 역할</div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #2563EB; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #1D4ED8;">3. 채용 공고</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">직무별 5대 역량 가중치</div>
+          <div class="card-white" style="border-left: 4px solid #2563EB; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #1D4ED8;">3. 채용 공고</span>
+              <span class="mono" style="font-size: 12px; color: #64748B; font-weight: 700;">job_postings</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">직무별 5대 역량 평가 가중치</div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #10B981; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #059669;">4. 지원자 서류</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">원문 · 개인정보 가린 본문</div>
+          <div class="card-white" style="border-left: 4px solid #10B981; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #059669;">4. 지원자 서류</span>
+              <span class="mono" style="font-size: 12px; color: #64748B; font-weight: 700;">applicants</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">지원서 원문 · 개인정보 가린 본문</div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #10B981; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #059669;">5. AI 평가 · 수정 이력</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">근거 문장 · 담당자 보정 사유</div>
+          <div class="card-white" style="border-left: 4px solid #10B981; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #059669;">5. AI 평가 · 수정</span>
+              <span class="mono" style="font-size: 12px; color: #64748B; font-weight: 700;">evaluations</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">근거 문장 · 담당자 보정 사유</div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #F59E0B; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 18px; font-weight: 900; color: #D97706;">6~7. 공유 · 면접 메모</div>
-            <div style="font-size: 15.5px; color: #475569; margin-top: 8px; line-height: 1.5;">보안 링크 · 면접관 실시간 메모</div>
+          <div class="card-white" style="border-left: 4px solid #F59E0B; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
+              <span style="font-size: 15.5px; font-weight: 900; color: #D97706;">6~7. 공유 · 메모</span>
+              <span class="mono" style="font-size: 11px; color: #64748B; font-weight: 700;">share_links 외 1</span>
+            </div>
+            <div style="font-size: 13.5px; color: #475569; margin-top: 3px;">보안 링크 · 면접관 실시간 협업 메모</div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Security 3 Points -->
-      <div class="card-dark" style="display: flex; flex-direction: column; gap: 20px;">
-        <span class="badge b-dark">실제 기업 가입 · 3중 보호</span>
-        <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #34D399;">① 기업별 전용 계정 생성</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">회사명·이메일 입력 즉시<br />우리 회사만 보는 전용 저장소 생성</div>
+      <!-- Right: Live Supabase Schema Visualizer Capture -->
+      <div class="ui-win" style="height: 100%; display: flex; flex-direction: column;">
+        <div class="ui-bar" style="justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <span class="dot" style="background: #EF4444;"></span>
+            <span class="dot" style="background: #F59E0B;"></span>
+            <span class="dot" style="background: #10B981;"></span>
+            <span class="ui-title">Supabase PostgreSQL 실제 테이블 스키마 (Schema Visualizer)</span>
+          </div>
+          <span style="background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">RLS 7/7 활성화</span>
         </div>
-        <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #60A5FA;">② 위변조 방지 로그인 인증</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">로그인 시 암호화 서명 발급<br />권한 조작 · 무단 접근 차단</div>
+        <div style="flex: 1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 6px 10px; overflow: hidden;">
+          <img src="docs/assets/poster_fresh/09_supabase_schema_clean.png" alt="Supabase 실제 테이블 생성 스키마 캡처" style="width: 100%; height: 100%; object-fit: contain;" />
         </div>
-        <div style="background: #1E293B; border-radius: 14px; padding: 22px 24px;">
-          <div style="font-size: 21px; font-weight: 900; color: #FBBF24;">③ 저장소 회사별 분리</div>
-          <div style="font-size: 16.5px; color: #CBD5E1; margin-top: 6px;">모든 지원서·저장 결과에 회사 ID 필수<br />타사 데이터 혼선 0건 보장</div>
+        <div style="background: #0F172A; color: #E2E8F0; padding: 12px 20px; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between;">
+          <span>모든 테이블이 <span class="mono" style="color: #6EE7B7;">tenants(id)</span> 외래키로 연결되어 A사·B사 데이터 혼선 차단</span>
+          <span style="color: #93C5FD;">PostgreSQL · RLS</span>
         </div>
       </div>
     </div>
@@ -1654,16 +1675,23 @@
 
   <div class="slide-body" style="padding: 32px 80px 28px 80px; justify-content: center; gap: 26px;">
     <div class="grid-2" style="gap: 24px;">
-      <div class="card-amber" style="padding: 32px 34px; border-color: #F59E0B; border-top: 6px solid #F59E0B; display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="badge b-amber">🏆 대외 수상 검증</span>
-          <span style="font-size: 14.5px; font-weight: 800; color: #B45309;">외부 심사위원단 인정</span>
+      <div class="card-amber" style="padding: 24px 28px; border-color: #F59E0B; border-top: 6px solid #F59E0B; display: flex; flex-direction: row; align-items: center; gap: 22px;">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="badge b-amber">🏆 대외 수상 검증</span>
+            <span style="font-size: 13.5px; font-weight: 800; color: #B45309;">KT × 고용노동부</span>
+          </div>
+          <h3 style="font-size: 27px; font-weight: 900; color: #78350F; margin-top: 2px; line-height: 1.25;">KT AivleSchool<br />프로젝트 우수상</h3>
+          <p style="font-size: 16.5px; color: #1E293B; line-height: 1.55;">
+            외부 심사위원단으로부터 실용성·완성도·기술력을 인정받았으며, 다이나믹 창업캠프 심사 피드백 3가지까지 확장 로드맵에 반영했습니다.
+          </p>
         </div>
-        <h3 style="font-size: 30px; font-weight: 900; color: #78350F; margin-top: 4px;">KT AivleSchool 프로젝트 우수상</h3>
-        <p style="font-size: 18px; color: #1E293B; line-height: 1.6;">
-          외부 심사위원단으로부터 실용성·완성도·기술력을 인정받았으며,<br />
-          다이나믹 창업캠프 심사 피드백 3가지까지 확장 로드맵에 반영했습니다.
-        </p>
+        <div style="flex: 0 0 144px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+          <div style="background: #FFFFFF; padding: 4px; border-radius: 8px; border: 1.5px solid #F59E0B;">
+            <img src="docs/assets/current_ir/kt_aivle_award_certificate.jpg" alt="KT AIVLE School Big Project 우수상 상장" style="width: 136px; height: auto; border-radius: 5px; display: block;" />
+          </div>
+          <span style="font-size: 11px; font-weight: 800; color: #92400E;">실제 수상 상장 원본</span>
+        </div>
       </div>
 
       <div class="card-green" style="padding: 32px 34px; border-top: 6px solid #10B981; display: flex; flex-direction: column; gap: 12px;">
