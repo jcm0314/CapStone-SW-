@@ -91,14 +91,19 @@ export async function fetchTenantApplicantsFromSupabase(tenantId) {
 
     return applicantsData.map((row) => {
       const ev = evalByApplicant.get(row.id);
+      const auditMeta = ev?.agent_audit_metadata || null;
       return {
         id: row.id,
         name: row.name,
         orgId: row.tenant_id || tenantId,
         applyJobId: row.job_id || 'tech_backend',
-        rawText: row.raw_text || '',
+        rawText: row.pii_masked_text || row.raw_text || '',
         piiMaskedText: row.pii_masked_text || '',
         appliedAt: row.applied_at,
+        isHumanVerified: Boolean(ev?.is_human_verified),
+        reviewerNote: ev?.reviewer_note || '',
+        interviewTrack: auditMeta?.interviewTrack || undefined,
+        agentMetadata: auditMeta,
         analysis: ev
           ? {
               summary: {
@@ -112,7 +117,7 @@ export async function fetchTenantApplicantsFromSupabase(tenantId) {
               interviewQuestions: ev.interview_questions || [],
               isHumanVerified: Boolean(ev.is_human_verified),
               reviewerNote: ev.reviewer_note || '',
-              agentAuditMetadata: ev.agent_audit_metadata || null
+              agentAuditMetadata: auditMeta
             }
           : undefined
       };
@@ -166,7 +171,9 @@ export async function syncTenantApplicantsToSupabase(tenantId, applicants = []) 
         interview_questions: app.analysis.interviewQuestions || [],
         is_human_verified: Boolean(app.isHumanVerified),
         reviewer_note: app.reviewerNote || null,
-        agent_audit_metadata: app.agentMetadata || null
+        agent_audit_metadata: app.interviewTrack
+          ? { ...(app.agentMetadata || {}), interviewTrack: app.interviewTrack }
+          : (app.agentMetadata || null)
       };
 
       const { data: existingEval } = await client
