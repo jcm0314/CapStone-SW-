@@ -17,4 +17,9 @@ mkdirSync(dest, { recursive: true });
 for (const dir of ['cmaps', 'standard_fonts']) {
   cpSync(join(src, dir), join(dest, dir), { recursive: true });
 }
-console.log('[copyPdfAssets] public/pdfjs/{cmaps,standard_fonts} 준비 완료');
+// pdf.worker.min.mjs 를 .js 확장자로도 복사해 nginx/정적 서버에서 항상 application/javascript MIME 으로 서빙되게 함
+const workerSrc = join(src, 'legacy', 'build', 'pdf.worker.min.mjs');
+if (existsSync(workerSrc)) {
+  cpSync(workerSrc, join(dest, 'pdf.worker.min.js'));
+}
+console.log('[copyPdfAssets] public/pdfjs/{cmaps,standard_fonts,pdf.worker.min.js} 준비 완료');

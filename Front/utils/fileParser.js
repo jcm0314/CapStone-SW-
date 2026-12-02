@@ -3,7 +3,6 @@
  */
 
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
-import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { extractDocxText } from './docxReader';
 import {
   extractHwpxText,
@@ -12,11 +11,11 @@ import {
 } from './archiveAndHwpReader';
 
 // 워커·한글 CMap·표준 폰트는 CDN 이 아니라 앱과 같이 배포합니다.
-// (cdnjs 에는 cmaps 가 없어 한글 PDF 가 깨졌음. public/pdfjs 는 scripts/copyPdfAssets.js 가 채움)
+// (.mjs 는 nginx:alpine 기본 mime.types 에 없어 application/octet-stream 으로 차단될 수 있으므로 .js 경로로 서빙)
 const PDF_ASSET_BASE = `${import.meta.env?.BASE_URL || '/'}pdfjs/`;
 
 if (typeof window !== 'undefined' && pdfjsLib.GlobalWorkerOptions) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDF_ASSET_BASE}pdf.worker.min.js`;
 }
 
 /**
