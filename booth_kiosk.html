@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Check-Mate — 부스 전시 자동 슬라이드 키오스크</title>
+  <title>Check-Mate — 부스 전시 자동 슬라이드 키오스크 (14장)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
 
@@ -292,7 +292,6 @@
     }
   
 
-    /* ===== Booth Kiosk Stage Overrides ===== */
     html, body {
       width: 100vw;
       height: 100vh;
@@ -302,14 +301,12 @@
       padding: 0;
       user-select: none;
     }
-
     #kiosk-stage {
       position: fixed;
       inset: 0;
       background: #0B0D12;
       overflow: hidden;
     }
-
     #slide-viewport {
       width: 1920px;
       height: 1080px;
@@ -323,7 +320,6 @@
       overflow: hidden;
       background: #19191B;
     }
-
     #slide-viewport > section.slide,
     #slide-viewport > section.kiosk-video-slide {
       position: absolute !important;
@@ -336,14 +332,12 @@
       pointer-events: none;
       transition: opacity 0.42s ease;
     }
-
     #slide-viewport > section.is-active {
       opacity: 1 !important;
       visibility: visible !important;
       pointer-events: auto !important;
       z-index: 2;
     }
-
     .kiosk-video-slide {
       background: #070B14 !important;
       display: flex !important;
@@ -385,12 +379,9 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
-
     #kiosk-progress-track {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 4px;
       background: rgba(255, 255, 255, 0.08);
       z-index: 100;
@@ -401,11 +392,9 @@
       background: linear-gradient(90deg, #0064FF 0%, #3B82F6 60%, #10B981 100%);
       transition: width 0.1s linear;
     }
-
     #kiosk-status-pill {
       position: fixed;
-      top: 16px;
-      right: 20px;
+      top: 16px; right: 20px;
       z-index: 120;
       padding: 7px 14px;
       border-radius: 999px;
@@ -432,7 +421,6 @@
       background: rgba(180, 83, 9, 0.92);
       border-color: rgba(252, 211, 77, 0.5);
     }
-
     #kiosk-dock {
       position: fixed;
       left: 50%;
@@ -460,7 +448,6 @@
       transform: translate(-50%, 0);
       pointer-events: auto;
     }
-
     .dock-row {
       display: flex;
       align-items: center;
@@ -538,48 +525,7 @@
   <div class="cover-meta">단국대학교 컴퓨터공학과 · 2026 캡스톤디자인(종합설계) 경진대회 · 장천명</div>
 </section>
 
-<section data-slide-idx="2" class="slide" style="background: #F7F8FA; padding: 92px 130px;">
-  <div style="font-size: 22px; font-weight: 800; color: var(--blue); letter-spacing: 0.06em;">CONTENTS</div>
-  <h2 style="font-size: 68px; font-weight: 800; color: var(--ink); margin-top: 10px; letter-spacing: -0.03em;">목차</h2>
-
-  <div style="margin-top: 72px; display: flex; flex-direction: column;">
-    <div style="display: flex; align-items: center; gap: 60px; padding: 30px 0; border-bottom: 1.5px solid var(--line);">
-      <span style="font-size: 30px; font-weight: 800; color: var(--blue); width: 54px;">01</span>
-      <span style="font-size: 36px; font-weight: 700; color: var(--ink);">프로젝트 배경</span>
-      <span style="margin-left: auto; font-size: 22px; color: var(--sub);">문제 정의 · 기존 대안 한계 · 서비스 제안</span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 60px; padding: 30px 0; border-bottom: 1.5px solid var(--line);">
-      <span style="font-size: 30px; font-weight: 800; color: var(--blue); width: 54px;">02</span>
-      <span style="font-size: 36px; font-weight: 700; color: var(--ink);">핵심 기능</span>
-      <span style="margin-left: auto; font-size: 22px; color: var(--sub);">개인정보 자동 가림 · 3색 원문 근거 · 실시간 협업</span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 60px; padding: 30px 0; border-bottom: 1.5px solid var(--line);">
-      <span style="font-size: 30px; font-weight: 800; color: var(--blue); width: 54px;">03</span>
-      <span style="font-size: 36px; font-weight: 700; color: var(--ink);">핵심 기술</span>
-      <span style="margin-left: auto; font-size: 22px; color: var(--sub);">4-Agent 교차 검증 · 형광펜 매칭 · DB 분리 &amp; 트러블슈팅</span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 60px; padding: 30px 0; border-bottom: 1.5px solid var(--line);">
-      <span style="font-size: 30px; font-weight: 800; color: var(--blue); width: 54px;">04</span>
-      <span style="font-size: 36px; font-weight: 700; color: var(--ink);">실험 검증 및 기대 효과</span>
-      <span style="margin-left: auto; font-size: 22px; color: var(--sub);">5대 유형 정량 검증 · ROI · 현장 실증 &amp; 수상</span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 60px; padding: 30px 0;">
-      <span style="font-size: 30px; font-weight: 800; color: var(--blue); width: 54px;">05</span>
-      <span style="font-size: 36px; font-weight: 700; color: var(--ink);">향후 계획</span>
-      <span style="margin-left: auto; font-size: 22px; color: var(--sub);">성운이엔지 실증 고도화 · 통합 인재 검증 확장</span>
-    </div>
-  </div>
-  <div class="page-no">2</div>
-</section>
-
-<section data-slide-idx="3" class="slide slide-dark">
-  <div class="divider-num">01</div>
-  <div class="divider-title">프로젝트 배경</div>
-  <div class="divider-sub">AI 자소서 시대, 중소기업 채용 현장의 병목과 해결 방향</div>
-  <div class="dark-page-no">3</div>
-</section>
-
-<section data-slide-idx="4" class="slide">
+<section data-slide-idx="2" class="slide">
   <div class="top-bar">
     <span class="kicker">문제 정의</span>
     <div class="nav-crumb"><span class="on">프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -652,10 +598,10 @@
     </div>
   </div>
   <div class="source-note">출처: 취준생 AI 자소서 활용 설문(91%) · 성운이엔지·아이보테크·DCC 현장 인터뷰 실측</div>
-  <div class="page-no">4</div>
+  <div class="page-no">2</div>
 </section>
 
-<section data-slide-idx="5" class="slide">
+<section data-slide-idx="3" class="slide">
   <div class="top-bar">
     <span class="kicker">문제 원인</span>
     <div class="nav-crumb"><span class="on">프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -704,10 +650,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">5</div>
+  <div class="page-no">3</div>
 </section>
 
-<section data-slide-idx="6" class="slide">
+<section data-slide-idx="4" class="slide">
   <div class="top-bar">
     <span class="kicker">서비스 정의</span>
     <div class="nav-crumb"><span class="on">프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -777,10 +723,10 @@
       한 번에 처리하는 <strong style="color: var(--blue);">B2B AI 채용 검증 SaaS 플랫폼</strong>입니다.
     </div>
   </div>
-  <div class="page-no">6</div>
+  <div class="page-no">4</div>
 </section>
 
-<section data-slide-idx="7" class="slide">
+<section data-slide-idx="5" class="slide">
   <div class="top-bar">
     <span class="kicker">서비스 제안</span>
     <div class="nav-crumb"><span class="on">프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -832,17 +778,10 @@
       <div class="white-card" style="padding: 22px 28px; border-radius: 16px; border-left: 7px solid var(--blue); font-size: 23px; font-weight: 800; color: var(--ink);">2시간 핵심 검토로 93% 단축 (합불 메일까지 원스톱)</div>
     </div>
   </div>
-  <div class="page-no">7</div>
+  <div class="page-no">5</div>
 </section>
 
-<section data-slide-idx="8" class="slide slide-dark">
-  <div class="divider-num">02</div>
-  <div class="divider-title">핵심 기능</div>
-  <div class="divider-sub">실제 Google Cloud 배포 화면으로 보는 3단계 검증 흐름</div>
-  <div class="dark-page-no">8</div>
-</section>
-
-<section data-slide-idx="9" class="slide">
+<section data-slide-idx="6" class="slide">
   <div class="top-bar">
     <span class="kicker">핵심 기능 01 — 개인정보 가림</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span class="on">핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -909,10 +848,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">9</div>
+  <div class="page-no">6</div>
 </section>
 
-<section data-slide-idx="10" class="slide">
+<section data-slide-idx="7" class="slide">
   <div class="top-bar">
     <span class="kicker">핵심 기능 02 — 근거 검증 · 질문</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span class="on">핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -976,10 +915,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">10</div>
+  <div class="page-no">7</div>
 </section>
 
-<section data-slide-idx="11" class="slide">
+<section data-slide-idx="8" class="slide">
   <div class="top-bar">
     <span class="kicker">핵심 기능 03 — 협업 · 비교 · 통보</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span class="on">핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -1043,17 +982,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">11</div>
+  <div class="page-no">8</div>
 </section>
 
-<section data-slide-idx="12" class="slide slide-dark">
-  <div class="divider-num">03</div>
-  <div class="divider-title">핵심 기술</div>
-  <div class="divider-sub">편향 차단 · 환각 봉쇄 · 개인정보 보호를 구현한 공학 설계</div>
-  <div class="dark-page-no">12</div>
-</section>
-
-<section data-slide-idx="13" class="slide slide-dark" style="padding: 90px 130px; justify-content: flex-start; background: radial-gradient(circle at 75% 25%, #1E293B 0%, #19191B 65%);">
+<section data-slide-idx="9" class="slide slide-dark" style="padding: 90px 130px; justify-content: flex-start; background: radial-gradient(circle at 75% 25%, #1E293B 0%, #19191B 65%);">
   <div style="font-size: 22px; font-weight: 800; color: var(--blue); letter-spacing: 0.08em;">CHECK-MATE</div>
   <h2 style="font-size: 72px; font-weight: 800; color: #FFFFFF; margin-top: 10px; letter-spacing: -0.03em;">3대 핵심 기술</h2>
 
@@ -1086,10 +1018,10 @@
       </div>
     </div>
   </div>
-  <div class="dark-page-no">13</div>
+  <div class="dark-page-no">9</div>
 </section>
 
-<section data-slide-idx="14" class="slide">
+<section data-slide-idx="10" class="slide">
   <div class="top-bar">
     <span class="kicker">핵심 기술 01 — 4-Agent 교차 검증</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span class="on">핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -1193,10 +1125,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">14</div>
+  <div class="page-no">10</div>
 </section>
 
-<section data-slide-idx="15" class="slide">
+<section data-slide-idx="11" class="slide">
   <div class="top-bar">
     <span class="kicker">핵심 기술 02 — 형광펜 원문 매칭</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span class="on">핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -1267,10 +1199,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">15</div>
+  <div class="page-no">11</div>
 </section>
 
-<section data-slide-idx="16" class="slide">
+<section data-slide-idx="12" class="slide">
   <div class="top-bar">
     <span class="kicker">시스템 · DB 아키텍처</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span class="on">핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -1322,10 +1254,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">16</div>
+  <div class="page-no">12</div>
 </section>
 
-<section data-slide-idx="17" class="slide">
+<section data-slide-idx="13" class="slide">
   <div class="top-bar">
     <span class="kicker">정량 검증 · 트러블슈팅</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span class="on">핵심 기술</span><span class="sep">|</span><span>기대 효과</span></div>
@@ -1406,17 +1338,10 @@
       </div>
     </div>
   </div>
-  <div class="page-no">17</div>
+  <div class="page-no">13</div>
 </section>
 
-<section data-slide-idx="18" class="slide slide-dark">
-  <div class="divider-num">04</div>
-  <div class="divider-title">기대 효과 · 현장 실증</div>
-  <div class="divider-sub">숫자(ROI)와 실제 기업·대회 검증으로 증명한 완성도</div>
-  <div class="dark-page-no">18</div>
-</section>
-
-<section data-slide-idx="19" class="slide">
+<section data-slide-idx="14" class="slide">
   <div class="top-bar">
     <span class="kicker">기대 효과 · 실증</span>
     <div class="nav-crumb"><span>프로젝트 배경</span><span class="sep">|</span><span>핵심 기능</span><span class="sep">|</span><span>핵심 기술</span><span class="sep">|</span><span class="on">기대 효과</span></div>
@@ -1483,17 +1408,7 @@
       </div>
     </div>
   </div>
-  <div class="page-no">19</div>
-</section>
-
-<section data-slide-idx="20" class="slide slide-dark">
-  <div class="cover-title" style="font-size: 112px;">감사합니다</div>
-  <div class="cover-sub" style="font-size: 32px; color: #9CA3AF; margin-top: 28px;">Check-Mate · 단국대학교 컴퓨터공학과 캡스톤디자인 · 장천명</div>
-  <div style="margin-top: 84px; display: flex; gap: 20px; font-size: 21px; color: #D1D6DB;">
-    <span style="padding: 12px 24px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);">실제 서비스: hr-evaluator-frontend-pt3ki5ggua-du.a.run.app</span>
-    <span style="padding: 12px 24px; border-radius: 12px; background: rgba(0,100,255,0.18); border: 1px solid rgba(59,130,246,0.45); color: #93C5FD;">GitHub: github.com/jcm0314/CapStone-SW-</span>
-  </div>
-  <div class="dark-page-no">20</div>
+  <div class="page-no">14</div>
 </section>
     </div>
   </div>
@@ -1502,7 +1417,7 @@
     <div class="dock-row">
       <button class="dock-btn primary" id="btn-play-pause" title="Space">⏸ 일시정지</button>
       <button class="dock-btn" id="btn-prev" title="←">◀ 이전</button>
-      <span class="dock-counter" id="slide-counter">1 / 20</span>
+      <span class="dock-counter" id="slide-counter">1 / 14</span>
       <button class="dock-btn" id="btn-next" title="→">다음 ▶</button>
 
       <span class="dock-sep"></span>
@@ -1524,17 +1439,17 @@
     <div class="dock-row" id="quick-jump-row">
       <button class="dock-btn" data-jump="0">🎬 시연영상</button>
       <button class="dock-btn" data-jump="1">표지</button>
-      <button class="dock-btn" data-jump="4">문제정의</button>
-      <button class="dock-btn" data-jump="6">서비스구조</button>
-      <button class="dock-btn" data-jump="7">AS-IS/TO-BE</button>
-      <button class="dock-btn" data-jump="9">기능①개인정보</button>
-      <button class="dock-btn" data-jump="10">기능②근거·질문</button>
-      <button class="dock-btn" data-jump="11">기능③협업·통보</button>
-      <button class="dock-btn" data-jump="14">기술①4-Agent</button>
-      <button class="dock-btn" data-jump="15">기술②형광펜</button>
-      <button class="dock-btn" data-jump="16">아키텍처·DB</button>
-      <button class="dock-btn" data-jump="17">검증·트러블슈팅</button>
-      <button class="dock-btn" data-jump="19">기대효과·상장</button>
+      <button class="dock-btn" data-jump="2">문제정의</button>
+      <button class="dock-btn" data-jump="4">서비스구조</button>
+      <button class="dock-btn" data-jump="5">AS-IS/TO-BE</button>
+      <button class="dock-btn" data-jump="6">기능①개인정보</button>
+      <button class="dock-btn" data-jump="7">기능②근거·질문</button>
+      <button class="dock-btn" data-jump="8">기능③협업·통보</button>
+      <button class="dock-btn" data-jump="10">기술①4-Agent</button>
+      <button class="dock-btn" data-jump="11">기술②형광펜</button>
+      <button class="dock-btn" data-jump="12">아키텍처·DB</button>
+      <button class="dock-btn" data-jump="13">검증·트러블슈팅</button>
+      <button class="dock-btn" data-jump="14">기대효과·상장</button>
     </div>
   </div>
 
@@ -1554,11 +1469,9 @@
         allSections.set(Number(el.dataset.slideIdx), el);
       });
 
-      const DIVIDER_SLIDES = new Set([3, 8, 12, 18]);
-
       const PLAYLISTS = {
-        slides: [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
-        hybrid: [0, 1, 4, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20],
+        slides: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+        hybrid: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
       };
 
       let mode = 'slides';
@@ -1597,7 +1510,7 @@
         } else {
           statusText.textContent = `▶ 자동 넘김 중 · ${intervalSec}초`;
         }
-        counterEl.textContent = currentIdx === 0 ? '🎬 영상' : `${currentIdx} / 20`;
+        counterEl.textContent = currentIdx === 0 ? '🎬 영상' : `${currentIdx} / 14`;
 
         document.querySelectorAll('#quick-jump-row .dock-btn').forEach((btn) => {
           btn.classList.toggle('active', Number(btn.dataset.jump) === currentIdx);
@@ -1668,9 +1581,8 @@
               progressBar.style.width = `${Math.min(100, (demoVideo.currentTime / demoVideo.duration) * 100)}%`;
             }
           } else {
-            const durSec = DIVIDER_SLIDES.has(currentIdx) ? 3.2 : intervalSec;
             elapsedMs += dt;
-            const totalMs = durSec * 1000;
+            const totalMs = intervalSec * 1000;
             progressBar.style.width = `${Math.min(100, (elapsedMs / totalMs) * 100)}%`;
             if (elapsedMs >= totalMs) step(1);
           }
