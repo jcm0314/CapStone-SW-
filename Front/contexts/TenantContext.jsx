@@ -281,10 +281,12 @@ export function TenantProvider({ children }) {
   useEffect(() => {
     if (!isSupabaseConfigured || typeof window === 'undefined') return;
     let active = true;
-    fetchTenantApplicantsFromSupabase(currentTenant.id).then((remoteList) => {
+    const tenantId = currentTenant.id;
+    fetchTenantApplicantsFromSupabase(tenantId).then((remoteList) => {
       if (active && Array.isArray(remoteList) && remoteList.length > 0) {
-        const storageKey = `checkmate_applicants_${currentTenant.id}`;
+        const storageKey = `checkmate_applicants_${tenantId}`;
         localStorage.setItem(storageKey, JSON.stringify(remoteList));
+        setApplicantsVersion((v) => v + 1);
       }
     });
     return () => {
