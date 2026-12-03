@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 단국대학교 캡스톤 페스티벌 &amp; 졸업작품 최종 결과보고서 - Check-Mate</title>
+  <title>2026 단국대학교 소프트웨어학과 캡스톤디자인 최종 결과보고서 - Check-Mate v2.0</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -20,48 +18,57 @@
     }
     body {
       font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;
-      background-color: #F8FAFC;
+      background-color: #F1F5F9;
       color: #0F172A;
       margin: 0;
       padding: 0;
     }
     .report-page {
       width: 210mm;
-      min-height: 297mm;
-      padding: 20mm 20mm;
-      margin: 20px auto;
+      height: 297mm;
+      padding: 15mm 16mm 14mm 16mm;
+      margin: 18px auto;
       background: #FFFFFF;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
     }
     @page {
       size: A4 portrait;
-      margin: 14mm 14mm 14mm 14mm;
+      margin: 0;
     }
     @media print {
       body {
-        background: transparent !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
       }
       .report-page {
         box-shadow: none !important;
         margin: 0 !important;
-        width: 100% !important;
-        min-height: auto !important;
-        padding: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
         page-break-after: always;
+        break-after: page;
+      }
+      .report-page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
       }
       .no-print {
         display: none !important;
       }
     }
     .badge-score {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 9999px;
-      background-color: #EEF2FF;
-      color: #4338CA;
-      border: 1px solid #C7D2FE;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
     }
     table {
       width: 100%;
@@ -69,748 +76,944 @@
     }
     th, td {
       border: 1px solid #CBD5E1;
-      padding: 7px 10px;
-      font-size: 11.5px;
+      padding: 5.5px 8px;
+      font-size: 10.5px;
+      line-height: 1.45;
     }
     th {
       background-color: #F1F5F9;
       font-weight: 700;
       color: #1E293B;
+      text-align: left;
+    }
+    .page-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: #64748B;
     }
   </style>
 </head>
-<body class="py-8">
+<body class="py-6">
 
-  <!-- Print Button Bar -->
-  <div class="no-print fixed top-6 right-8 z-50 flex items-center gap-3 bg-slate-900/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-slate-700 shadow-2xl">
+  <!-- Print Bar -->
+  <div class="no-print fixed top-5 right-6 z-50 flex items-center gap-3 bg-slate-900/95 backdrop-blur px-4 py-2.5 rounded-2xl border border-slate-700 shadow-2xl">
     <div class="text-xs text-slate-300 font-mono">
-      규격: <strong class="text-blue-400">A4 결과보고서</strong> (총 7페이지 구성)
+      규격: <strong class="text-blue-400">A4 최종보고서 v2.0</strong> (8쪽)
     </div>
     <button
       onclick="window.print()"
-      class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm flex items-center gap-2 shadow-lg shadow-blue-600/30 cursor-pointer"
+      class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs cursor-pointer"
     >
-      <i data-lucide="printer" class="w-4 h-4"></i>
-      <span>결과보고서 PDF 저장</span>
+      PDF로 저장 / 인쇄
     </button>
   </div>
 
   <!-- =========================================================================
-       PAGE 1: 표지 및 프로젝트 개요
+       PAGE 1: 표지 및 필수 제출 링크 (박용범 교수님 제출용)
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
-    <div>
-      <div class="space-y-4 pt-2 pb-6 border-b-2 border-slate-900">
+  <div class="report-page">
+    <div class="space-y-5">
+      <!-- Top Header -->
+      <div class="space-y-3 pt-1 pb-5 border-b-2 border-slate-900">
         <div class="flex items-center justify-between">
-          <span class="inline-block px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-lg font-mono">
-            CAPSTONE DESIGN FINAL REPORT
+          <span class="inline-block px-3 py-1 bg-slate-900 text-white text-[11px] font-bold rounded-lg font-mono">
+            2026 CAPSTONE DESIGN FINAL REPORT · v2.0
           </span>
-          <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-[11px] font-bold rounded">최종 결과보고서</span>
+          <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-[11px] font-extrabold rounded">
+            단국대학교 소프트웨어학과 캡스톤디자인 최종보고서
+          </span>
         </div>
-        <h1 class="text-3xl font-black text-slate-900 leading-tight">
-          Check-Mate : IT 스타트업과 청년 구직자를 위한<br />
-          <span class="text-blue-600">1:1 팩트체크 AI 채용 코파일럿</span>
+        <h1 class="text-[28px] font-black text-slate-900 leading-tight tracking-tight">
+          Check-Mate : 파편화된 채용 과정을 하나로 통합하는<br />
+          <span class="text-blue-600">4-Agent 근거 기반 AI 채용 검증 플랫폼</span>
         </h1>
-        <p class="text-sm text-slate-600 leading-relaxed font-medium">
-          원문 1:1 형광펜 바인딩과 4대 멀티에이전트 적대적 교차 감사를 통한<br />
-          공정 채용 실현 및 서류 검토 90% 단축 B2B HR AX 솔루션
+        <p class="text-[12.5px] text-slate-600 leading-relaxed font-medium">
+          브라우저·서버 이중 개인정보 차단, 3번 채점 AI 원문 격리 4-Agent 교차 검증, 4단계 원문 3색 형광펜 매칭,<br />
+          서류·면접 편차 자동 경고 및 Supabase RLS 멀티테넌트 격리를 구현한 상용 수준 B2B HR SaaS
         </p>
       </div>
 
       <!-- 기본 정보 표 -->
-      <div class="my-5">
-        <table class="border border-slate-300 rounded-lg overflow-hidden">
+      <div>
+        <table>
           <tbody>
             <tr>
-              <th class="w-1/4">행사명</th>
-              <td class="w-3/4">2026 단국대학교 캡스톤 페스티벌 및 졸업작품전시회</td>
+              <th class="w-[23%]">교과목 / 제출 구분</th>
+              <td class="w-[77%]"><strong>2026 단국대학교 소프트웨어학과 캡스톤디자인(종합설계)</strong> · 최종 결과보고서</td>
             </tr>
             <tr>
-              <th>팀명</th>
-              <td><strong>Check_Mate</strong></td>
+              <th>지도교수</th>
+              <td><strong>박용범 교수님</strong> (단국대학교 AI융합대학 소프트웨어학과)</td>
             </tr>
             <tr>
-              <th>작품명</th>
-              <td>Check-Mate (B2B HR AX Copilot)</td>
-            </tr>
-            <tr>
-              <th>소속</th>
-              <td>단국대학교</td>
+              <th>작품명 / 팀명</th>
+              <td><strong>Check-Mate (v2.0)</strong> &nbsp;|&nbsp; 팀명: Check_Mate</td>
             </tr>
             <tr>
               <th>수행자 정보</th>
-              <td>
-                <strong>장천명</strong> (학번: 32203919) &nbsp;|&nbsp; 010-7399-4118 &nbsp;|&nbsp; jcm03141@gmail.com
-              </td>
+              <td><strong>장천명</strong> (학번: 32203919 · 컴퓨터공학과) &nbsp;|&nbsp; 010-7399-4118 &nbsp;|&nbsp; jcm03141@gmail.com</td>
             </tr>
             <tr>
-              <th>GitHub 저장소</th>
-              <td><a href="https://github.com/jcm0314/CapStone-SW-" class="text-blue-600 font-mono font-bold underline">https://github.com/jcm0314/CapStone-SW-</a></td>
-            </tr>
-            <tr>
-              <th>라이브 서비스</th>
+              <th>대외 수상 및 실증</th>
               <td>
-                <a href="https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/" class="text-blue-600 font-mono font-bold underline">https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/</a>
-              </td>
-            </tr>
-            <tr>
-              <th>대외 수상 실적</th>
-              <td>
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded text-[11px]">
+                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded text-[10.5px]">
                   ★ KT × 고용노동부 AIVLE School Big Project 우수상
                 </span>
-                <span class="text-slate-600 ml-1">(제 2026-09-AI-BS021 호 · 2026.09.03 수여)</span>
+                <span class="text-slate-600 ml-1">· (주)성운이엔지 v2.0 실무 테스트 · 교내 동아리 DCC 실증</span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- 보고서 전체 구성 요약 -->
-      <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 mt-4 space-y-3">
-        <div class="text-xs font-bold text-slate-700 flex items-center justify-between">
-          <span>■ 최종 결과보고서 목차 및 심사기준 대응 구성</span>
-          <span class="text-blue-600 font-mono">Total 6 Chapters</span>
+      <!-- 필수 검증 링크 3종 강조 박스 -->
+      <div class="p-4 rounded-xl bg-blue-50/70 border-2 border-blue-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-blue-950">■ 필수 제출 링크 (소스코드 · 시연 영상 · 실시간 상용 배포)</span>
+          <span class="text-[10px] font-bold text-blue-700 font-mono">Production Live · PR #175 Merged</span>
         </div>
-        <div class="grid grid-cols-3 gap-2.5 text-[11px]">
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-indigo-900 block">제1장. 창의성 및 문제해결력</strong>
-            <span class="text-slate-600">웹툰 기반 배경/차별성/1:1 매핑</span>
-          </div>
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-indigo-900 block">제2장. 아키텍처 및 기술성</strong>
-            <span class="text-slate-600">기술 스택 사유/Fuzzy 매칭/PII</span>
-          </div>
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-indigo-900 block">제3장. 구현 결과 및 실현성</strong>
-            <span class="text-slate-600">Cloud Run 라이브 6단계 UX</span>
-          </div>
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-indigo-900 block">제4장. 시장성 및 수행 내역</strong>
-            <span class="text-slate-600">B2B SaaS 모델/마진율 98.7%</span>
-          </div>
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-indigo-900 block">제5장. 현장 검증 및 인터뷰</strong>
-            <span class="text-slate-600">DCC·KT AIVLE·아이보테크 후기</span>
-          </div>
-          <div class="p-2.5 bg-white rounded border border-slate-200">
-            <strong class="text-amber-800 block">제6장. 대외 수상 실적 증빙</strong>
-            <span class="text-slate-600">KT AIVLE School 우수상 상장</span>
-          </div>
+        <table class="bg-white">
+          <tbody>
+            <tr>
+              <th class="w-[23%] bg-blue-100/60 text-blue-950">GitHub 저장소</th>
+              <td>
+                <a href="https://github.com/jcm0314/CapStone-SW-" class="text-blue-700 font-mono font-bold underline">
+                  https://github.com/jcm0314/CapStone-SW-
+                </a>
+                <span class="text-[10px] text-slate-500 ml-1.5">(44개 스위트 · 236/236 테스트 통과)</span>
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-rose-100/70 text-rose-950">시연 영상 (YouTube)</th>
+              <td>
+                <a href="https://www.youtube.com/watch?v=Hh7NHh3hfzE" class="text-rose-700 font-mono font-bold underline">
+                  https://www.youtube.com/watch?v=Hh7NHh3hfzE
+                </a>
+                <span class="text-[10px] text-slate-500 ml-1.5">(71초 · 5대 핵심 기능 라이브 시연)</span>
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-emerald-100/70 text-emerald-950">라이브 배포 URL</th>
+              <td>
+                <a href="https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/" class="text-emerald-700 font-mono font-bold underline">
+                  https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/
+                </a>
+                <span class="text-[10px] text-slate-500 ml-1.5">(GCP Cloud Run 서울 리전)</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 핵심 성과 요약 4카드 -->
+      <div class="grid grid-cols-4 gap-2.5 text-center">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-bold text-slate-500">자동 테스트 통과율</div>
+          <div class="text-lg font-black text-blue-700 mt-0.5">236 / 236</div>
+          <div class="text-[9.5px] text-slate-500">44개 스위트 100% Pass</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-bold text-slate-500">원문 매칭 · 환각</div>
+          <div class="text-lg font-black text-emerald-700 mt-0.5">100% / 0건</div>
+          <div class="text-[9.5px] text-slate-500">28/28 문장 1:1 일치</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-bold text-slate-500">보안 · 테넌트 격리</div>
+          <div class="text-lg font-black text-indigo-700 mt-0.5">RLS 7 / 7</div>
+          <div class="text-[9.5px] text-slate-500">PII 94.4% + 오탐 0%</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-bold text-slate-500">채용 비용 절감</div>
+          <div class="text-lg font-black text-rose-600 mt-0.5">최대 82%</div>
+          <div class="text-[9.5px] text-slate-500">90만→16만 · 유료 1곳 흑자</div>
         </div>
       </div>
+
+      <!-- 목차 요약 -->
+      <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+        <div class="text-[11px] font-extrabold text-slate-800 flex items-center justify-between">
+          <span>■ 최종 결과보고서 목차 (Total 7 Chapters · 8 Pages)</span>
+          <span class="text-blue-700 font-mono text-[10px]">2026. 12. 03.</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[10.5px] text-slate-700">
+          <div><strong>제1장.</strong> 문제 정의, 요구사항 및 설계제한요소 (p.2)</div>
+          <div><strong>제5장.</strong> 경제성(ROI), 상용 요금제 및 수행 이력 (p.6)</div>
+          <div><strong>제2장.</strong> 시스템 아키텍처, 4-Agent 및 DB RLS (p.3)</div>
+          <div><strong>제6장.</strong> 현장 실증 및 사용자 검증 결과 (p.7)</div>
+          <div><strong>제3장.</strong> v2.0 구현 결과 및 71초 시연 안내 (p.4)</div>
+          <div><strong>제7장.</strong> 결론, 한계/향후 계획 및 대외 수상 증빙 (p.8)</div>
+          <div><strong>제4장.</strong> SW공학 품질 검증 및 트러블슈팅 (p.5)</div>
+          <div class="text-slate-400">※ 라이브 시연 사이트에 데모 7건(2개사) 사전 시드 완료</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>단국대학교 소프트웨어학과 캡스톤디자인 최종 결과보고서 · Check-Mate v2.0</span>
+      <span>1 / 8</span>
     </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 2: 제1장 창의성 및 문제해결력 (웹툰 포함)
+       PAGE 2: 제1장 문제 정의, 기존 한계 및 공학적 설계제한요소
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
+  <div class="report-page">
     <div class="space-y-4">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제1장. 문제 인식 및 해결방안의 창의성</h2>
-        <span class="badge-score">심사기준 1. 창의성 및 문제해결력</span>
+        <h2 class="text-lg font-black text-slate-900">제1장. 문제 정의, 차별성 및 설계제한요소</h2>
+        <span class="badge-score">문제 해결력 · 공학 설계제한요소</span>
       </div>
 
-      <!-- 1.1 배경 및 문제 인식 + 웹툰 -->
-      <div class="space-y-2.5">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 1.1 개발 배경 + 웹툰 -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          1.1 개발 배경 및 사회적·산업적 문제 인식
+          1.1 개발 배경 및 산업적 문제 인식
         </h3>
-        <p class="text-xs text-slate-700 leading-relaxed">
-          생성형 AI(ChatGPT, Claude 등)의 대중화로 인해 자기소개서 작성이 손쉬워지면서, 취업 시장에는 <strong>프로젝트 기여도 10%를 100%로 둔갑시키거나 수치를 과장한 복붙 지원서가 기하급수적으로 범람</strong>하고 있습니다.
-        </p>
-
-        <div class="grid grid-cols-12 gap-3 items-stretch pt-1">
-          <!-- 좌측: 포스터 웹툰 -->
+        <div class="grid grid-cols-12 gap-3 items-stretch">
           <div class="col-span-5 bg-slate-50 p-2 rounded-xl border border-slate-200 flex flex-col justify-between">
             <img
               src="./assets/kim_manager_webtoon.jpg"
-              alt="김팀장의 AI 자기소개서 채용 고민 웹툰"
+              alt="AI 자기소개서 서류 검토 병목 웹툰"
               class="w-full h-auto rounded-lg border border-slate-200 object-contain"
             />
-            <p class="text-[9.5px] text-slate-500 text-center mt-1.5 font-medium">
-              [그림 1] 현업 실무진의 서류 검토 병목 및 과장 지원자 판별 한계
-            </p>
+            <p class="text-[9px] text-slate-500 text-center mt-1">[그림 1] 현업 실무진의 AI 자소서 검토 병목 및 과장 판별 한계</p>
           </div>
-
-          <!-- 우측: 기업/구직자 관점 문제 -->
-          <div class="col-span-7 flex flex-col justify-between gap-2.5 text-xs">
+          <div class="col-span-7 flex flex-col justify-between gap-2 text-[11px]">
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex-1">
-              <strong class="text-blue-900 block mb-1">■ 초기 IT 스타트업의 고통 (기업 관점)</strong>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
-                50인 미만 IT 스타트업은 전담 인사팀이 없거나 부족하여 개발팀장·CTO 등 핵심 개발 인력이 직접 1건당 평균 15분씩 서류를 검토하느라 <strong>수십 시간의 개발 지연과 야근 병목</strong>을 겪고 있습니다.
-                더욱이 과장 지원자를 사전 필터링하지 못해 입사 1년 이내 조기 퇴사율이 높아 막대한 재채용 비용이 발생합니다.
+              <strong class="text-blue-900 block mb-1">■ 중소·스타트업의 검토 비용 및 면접 단절 문제</strong>
+              <p class="text-slate-700 leading-relaxed">
+                생성형 AI로 작성된 매끈한 지원서가 폭증하면서, 전담 인사팀이 없는 10~50인 기업은 대표와 실무 개발자가 150명의 지원서를 직접 읽느라 <strong>회당 30시간(시급 3만 원 기준 90만 원)</strong>을 소모합니다.
+                또한 서류 평가 메모가 면접장 질문으로 이어지지 않아, 서류만 과장된 지원자를 실무 면접에서 걸러내지 못하는 단절이 발생합니다.
               </p>
             </div>
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex-1">
-              <strong class="text-emerald-900 block mb-1">■ 청년 구직자의 깜깜이 탈락 (구직자 관점)</strong>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
-                정작 우수한 실무 코딩 역량을 갖춘 청년 구직자들은 출신 대학, 어학 점수 등 정량 스펙 위주의 1차 필터링에 밀려 기회를 박탈당하며,
-                탈락하더라도 <strong>"왜 떨어졌는지, 어느 역량이 부족한지" 피드백을 전혀 받지 못하는 불공정한 악순환</strong>에 갇혀 있습니다.
+              <strong class="text-rose-800 block mb-1">■ 기존 도구(ChatGPT · 고가 ATS)의 3대 한계</strong>
+              <p class="text-slate-700 leading-relaxed">
+                ① <strong>법규 위반 위험</strong>: 일반 ChatGPT에 지원서 원문을 그대로 입력 시 개인정보보호법 위반.<br />
+                ② <strong>신뢰성 결여</strong>: 단일 AI 호출은 근거 없는 점수나 존재하지 않는 문장을 지어내는 환각(Hallucination) 발생.<br />
+                ③ <strong>도입 비용 장벽</strong>: 대기업용 기존 ATS는 연 수백~수천만 원으로 중소기업 도입 불가.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 1.2 기존 솔루션의 한계 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-rose-700 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-          1.2 기존 AI 채용 솔루션의 기술적 한계
+      <!-- 1.2 공학적 설계제한요소 (ABEEK 핵심) -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          1.2 공학적 설계제한요소 (Engineering Constraints) 및 시스템 반영 내역
         </h3>
-        <table class="border border-slate-200 text-xs">
+        <table>
           <thead>
             <tr>
-              <th class="w-1/5">구분</th>
-              <th class="w-2/5">기존 AI 채용 도구</th>
-              <th class="w-2/5 bg-blue-50 text-blue-900">Check-Mate의 혁신적 해법</th>
+              <th class="w-[18%]">설계제한요소</th>
+              <th class="w-[34%]">현장 제약 및 요구사항</th>
+              <th class="w-[48%] bg-blue-50 text-blue-950">Check-Mate v2.0 코드 수준 반영 내역</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="font-bold">평가 방식</td>
-              <td>근거 없는 단순 정량 점수 산출 (블랙박스)</td>
-              <td class="font-bold text-blue-700">원문 1:1 형광펜 바인딩 (Grounding)</td>
+              <td class="font-bold text-blue-800">법규 · 개인정보<br />(윤리성)</td>
+              <td>개인정보보호법 · 채용절차법 제11조(탈락자 서류 반환·파기 의무) 준수 필수</td>
+              <td><strong>브라우저 Web Worker 6종 자동 가림(94.4%) + 1줄 비정형(카톡 ID) 클릭 가림 + 서버 재차단</strong>. 30·90·180일 자동 파기 정책 및 담당자 보정 감사 로그 CSV 구현.</td>
             </tr>
             <tr>
-              <td class="font-bold">신뢰성 검증</td>
-              <td>LLM 단일 프롬프트 의존으로 환각·과장 감지 실패</td>
-              <td class="font-bold text-blue-700">4대 멀티에이전트 적대적 교차 감사 (Cross-Audit)</td>
+              <td class="font-bold text-rose-700">AI 신뢰성 · 공정성<br />(설명가능성)</td>
+              <td>AI 블랙박스 채점 및 거짓 인용(환각) 방지, 최종 결정의 인간 책임 보장</td>
+              <td><strong>4-Agent 교차 검증(3번 채점 AI 원문 미전달)</strong> + <strong>4단계 코드 원문 매칭(환각 0건)</strong> + HITL 담당자 점수 보정(감사 기록) + 서류·면접 편차(≥15점) 자동 경고.</td>
             </tr>
             <tr>
-              <td class="font-bold">개인정보 보호</td>
-              <td>외부 AI 서버로 자소서 전체 전송 위험 노출</td>
-              <td class="font-bold text-blue-700">브라우저 로컬 7종 PII 즉시 마스킹 (블라인드)</td>
+              <td class="font-bold text-indigo-800">보안 · 멀티테넌트<br />(안정성)</td>
+              <td>B2B SaaS 환경에서 고객사 간 지원자 데이터 상호 노출 원천 차단</td>
+              <td><strong>Supabase PostgreSQL Row Level Security(RLS) 7/7 테이블 전수 적용</strong>. 앱 계층 오류 시에도 DB 수준에서 타사 행 조회 차단.</td>
             </tr>
             <tr>
-              <td class="font-bold">면접 연계</td>
-              <td>단순 합격/불합격 통보로 면접장 활용 불가</td>
-              <td class="font-bold text-blue-700">과장 문장 타깃 심층 압박 질문 3종 자동 생성</td>
+              <td class="font-bold text-emerald-800">확장성 · 처리성능<br />(내구성)</td>
+              <td>채용 시즌 150명 일괄 업로드 시 브라우저 끊김·타임아웃 없이 무중단 처리</td>
+              <td><strong>백엔드 4-워커 비동기 잡 큐</strong> + PostgreSQL 원자적 크레딧 차감 + PDF/DOCX/HWPX/ZIP 다중 파일 클라이언트 파싱.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-amber-800">경제성<br />(상용화 가능성)</td>
+              <td>중소기업이 품의 없이 월 단위 구독 가능한 저비용·고마진 구조</td>
+              <td>GCP Cloud Run(Scale-to-Zero) + DB 결과 캐싱 재사용으로 <strong>월 고정비 5만 원 미만 · 150명 AI 변동비 1,050원</strong> 달성.</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </div>
 
-      <!-- 1.3 창의적 해결방안 -->
-      <div class="space-y-1.5">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          1.3 Check-Mate의 창의적 해결 메커니즘
-        </h3>
-        <p class="text-[11.5px] text-slate-700 leading-relaxed">
-          본 프로젝트는 단순 텍스트 요약을 넘어, <strong>"평가 리포트의 모든 문장은 원문의 구체적 근거 문장과 1:1로 매핑되어야 한다"</strong>는 Grounding 철학을 구현했습니다.
-          평가 문장 클릭 시 원문의 긍정·리스크·검증 필요 문장이 즉시 형광펜으로 하이라이트되어, 심사관이 눈으로 직접 검증하고 면접 질문으로 연결할 수 있는 직관적 UX를 제공합니다.
-        </p>
-      </div>
+    <div class="page-footer">
+      <span>제1장. 문제 정의, 차별성 및 설계제한요소</span>
+      <span>2 / 8</span>
     </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 3: 제2장 기술 스택 선정 사유, 아키텍처 및 핵심 알고리즘
+       PAGE 3: 제2장 시스템 아키텍처, 4-Agent 설계 및 Supabase RLS 스키마
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
-    <div class="space-y-4">
+  <div class="report-page">
+    <div class="space-y-3.5">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제2장. 시스템 아키텍처, 기술 선정 사유 및 핵심 알고리즘</h2>
-        <span class="badge-score">심사기준 4. 기술성/완성도</span>
+        <h2 class="text-lg font-black text-slate-900">제2장. 시스템 아키텍처, 핵심 알고리즘 및 DB 보안 설계</h2>
+        <span class="badge-score">아키텍처 · 알고리즘 · DB RLS</span>
       </div>
 
-      <!-- 2.1 기술 스택 선정 사유 및 아키텍처 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 2.1 기술 스택 선정 사유 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-          2.1 시스템 아키텍처 및 기술 스택 선정 사유
+          2.1 4계층 시스템 아키텍처 및 기술 스택 선정 근거
         </h3>
-        <table class="border border-slate-200 text-[11px]">
+        <table>
           <thead>
             <tr>
-              <th class="w-1/6">계층</th>
-              <th class="w-1/4">선정 기술 스택</th>
-              <th class="w-7/12">기술 선정의 합당한 이유 (Architectural Rationale)</th>
+              <th class="w-[15%]">계층</th>
+              <th class="w-[29%]">적용 기술 스택</th>
+              <th class="w-[56%]">선정 근거 (Architectural Rationale)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="font-bold text-blue-700">Frontend</td>
-              <td class="font-mono text-[10.5px]">React 18, Vite, Tailwind CSS, pdfjs-dist, Recharts</td>
-              <td>대용량 PDF 자소서를 서버 전송 없이 브라우저에서 직접 파싱(<code>pdfjs-dist</code>)해 개인정보 노출을 차단하고, Vite 기반 빠른 빌드와 Recharts를 통한 5대 역량 레이더·비교 시각화를 구현하기 위해 채택.</td>
+              <td class="font-bold text-blue-700">Frontend<br />(Client)</td>
+              <td class="font-mono text-[10px]">React 18, Vite, Tailwind CSS, pdfjs-dist, mammoth, JSZip</td>
+              <td>PDF/DOCX/HWPX/ZIP 파일을 <strong>서버 전송 전 브라우저에서 직접 파싱·익명화</strong>하여 개인정보 외부 유출을 원천 차단하고, 3색 형광펜·실시간 컷오프 시뮬레이션 UX를 구현.</td>
             </tr>
             <tr>
-              <td class="font-bold text-emerald-700">BFF Gateway</td>
-              <td class="font-mono text-[10.5px]">Express 5, express-rate-limit</td>
-              <td>브라우저 클라이언트에 LLM API 키를 직접 노출하지 않는 보안 프록시 계층이 필수적이며, 경량 Node.js 게이트웨이로 비동기 AI 파이프라인 스트리밍 및 Rate Limiting 제어를 효율적으로 처리.</td>
+              <td class="font-bold text-emerald-700">API Gateway<br />(BFF)</td>
+              <td class="font-mono text-[10px]">Node.js, Express 5, 4-Worker Async Queue, Rate Limit</td>
+              <td>LLM API 키 은닉, 서버 측 개인정보 2차 재차단, 150명 일괄 처리용 <strong>비동기 4-워커 큐</strong>, 면접관 공유 링크 발급(<code>/api/v1/shares</code>) 및 토스페이먼츠 결제 검증 담당.</td>
             </tr>
             <tr>
               <td class="font-bold text-purple-700">AI Engine</td>
-              <td class="font-mono text-[10.5px]">Anthropic Claude SDK (4-Agent)</td>
-              <td>장문 한국어 자기소개서의 맥락 파악과 엄격한 JSON 스키마 출력 준수율이 우수하며, 단일 프롬프트 편향을 막는 4단계 적대적 교차 검증 오케스트레이션에 최적화.</td>
+              <td class="font-mono text-[10px]">Anthropic Claude SDK (4-Agent Cross-Audit)</td>
+              <td>단일 프롬프트 편향을 방지하는 4단계 역할 분리 파이프라인 구축. 백엔드 게이트웨이에 모델 호출부를 추상화해 벤더 종속성을 제거.</td>
             </tr>
             <tr>
               <td class="font-bold text-amber-700">DB &amp; Infra</td>
-              <td class="font-mono text-[10.5px]">Supabase, GCP Cloud Run</td>
-              <td>Supabase의 인증·멀티테넌트 데이터 격리(RLS)로 B2B SaaS 확장을 단축하고, GCP Cloud Run 서버리스 컨테이너 배포로 요청량 기반 자동 스케일링 및 유휴 비용 절감 달성.</td>
+              <td class="font-mono text-[10px]">Supabase (PostgreSQL + RLS 7/7), GCP Cloud Run (Seoul)</td>
+              <td>서울 리전(<code>asia-northeast3</code>) 서버리스 컨테이너로 저지연·월 고정비 5만 원 미만 달성. Supabase RLS로 고객사별 데이터 완전 격리.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- 2.2 4대 멀티에이전트 적대적 교차 감사 -->
+      <!-- 2.2 4-Agent 교차 검증 (핵심: 3번 채점 AI 원문 미전달!) -->
       <div class="space-y-1.5">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-purple-600"></span>
-          2.2 4대 멀티에이전트 적대적 교차 감사 (Adversarial Cross-Audit)
+          2.2 4-Agent 적대적 교차 검증 &amp; 4단계 원문 매칭 파이프라인
         </h3>
-        <div class="grid grid-cols-4 gap-2 text-[10.5px]">
-          <div class="p-2 bg-purple-50/40 rounded border border-purple-200">
-            <strong class="text-blue-700 block mb-0.5">1. Grounding Agent</strong>
-            <p class="text-slate-600 leading-snug">원문에서 프로젝트 성과, 기술 스택, 역할 등 핵심 주장을 문장 단위로 발췌</p>
+        <div class="grid grid-cols-4 gap-2 text-[10px]">
+          <div class="p-2.5 rounded-lg border border-blue-200 bg-blue-50/50">
+            <strong class="text-blue-800 block mb-0.5">① 1번 근거 추출 AI</strong>
+            <p class="text-slate-700 leading-snug">익명화 원문에서 정량 성과·기술 주장 원문 발췌 → <strong>코드 4단계 대조 통과 문장만 전달</strong></p>
           </div>
-          <div class="p-2 bg-purple-50/40 rounded border border-purple-200">
-            <strong class="text-rose-700 block mb-0.5">2. Critic Agent</strong>
-            <p class="text-slate-600 leading-snug">기여도 100% 과장, 기술 모순, 논리 비약 의심 문장을 적대적으로 검증</p>
+          <div class="p-2.5 rounded-lg border border-rose-200 bg-rose-50/50">
+            <strong class="text-rose-800 block mb-0.5">② 2번 반박 감사 AI</strong>
+            <p class="text-slate-700 leading-snug">연간 60건≠분기합 56건 같은 수치 모순, 100% 단독 과장, 논리 비약 적대적 검증</p>
           </div>
-          <div class="p-2 bg-purple-50/40 rounded border border-purple-200">
-            <strong class="text-indigo-700 block mb-0.5">3. Supervisor Agent</strong>
-            <p class="text-slate-600 leading-snug">발췌·감사 결과를 종합해 5대 직무 역량별 신뢰 점수를 가중 정규화</p>
+          <div class="p-2.5 rounded-lg border-2 border-indigo-400 bg-indigo-50/70">
+            <strong class="text-indigo-900 block mb-0.5">③ 3번 채점 AI (원문 격리★)</strong>
+            <p class="text-slate-800 leading-snug"><strong>자소서 원문 미전달!</strong> 검증된 근거+반박 JSON만 대조 채점해 미사여구 편향 원천 차단</p>
           </div>
-          <div class="p-2 bg-purple-50/40 rounded border border-purple-200">
-            <strong class="text-emerald-700 block mb-0.5">4. Interviewer Agent</strong>
-            <p class="text-slate-600 leading-snug">Critic이 지적한 과장 의심 문장을 파고드는 실전 압박 면접 질문 생성</p>
+          <div class="p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/50">
+            <strong class="text-emerald-800 block mb-0.5">④ 4번 면접관 AI</strong>
+            <p class="text-slate-700 leading-snug">반박 리스크를 정조준한 팩트체크 압박 면접 질문 + 면접관 체크리스트 자동 생성</p>
           </div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[10.5px] text-slate-700 leading-relaxed">
+          <strong class="text-slate-900">• 4단계 하이브리드 원문 매칭(<code>fuzzyMatcher.js</code>)</strong>:
+          <strong>1단계 Exact IndexOf</strong> → <strong>2단계 PDF 줄바꿈·다중 공백 정규화 인덱스 역매핑</strong> → <strong>3단계 Word Anchor &amp; Jaccard 토큰 필터링</strong> → <strong>4단계 Dynamic Sliding Window(&plusmn;20%) + Levenshtein DP 유사도(&ge; 0.85)</strong>로 28개 근거 문장 100% 원문 좌표 일치(거짓 인용 0건)를 보장합니다.
         </div>
       </div>
 
-      <!-- 2.3 핵심 알고리즘 상세 (Fuzzy 매칭, PII 마스킹, 표절 유사도) -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 2.3 Supabase RLS 실제 스키마 캡처 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          2.3 핵심 자체 구현 알고리즘 상세
+          2.3 멀티테넌트 데이터베이스 설계 (Supabase PostgreSQL RLS 7/7 전수 적용)
         </h3>
-        <div class="space-y-2 text-[11px] text-slate-700">
-          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-            <strong class="text-slate-900 block mb-0.5">① 3단계 하이브리드 Fuzzy Matching 엔진 (<code>fuzzyMatcher.js</code>)</strong>
-            <p class="leading-relaxed">
-              LLM이 인용한 근거 문장(<code>targetQuote</code>)은 줄바꿈(<code>\n</code>), 다중 공백, 미세한 조사 변형으로 인해 단순 문자열 일치(<code>indexOf</code>)가 실패할 수 있습니다. 이를 해결하기 위해
-              <strong>[1단계] Exact IndexOf Fast-Path</strong> → <strong>[2단계] Word Anchor(<code>firstWord</code>~<code>lastWord</code> 경계 고정) &amp; Jaccard N-gram 토큰 교집합 후보 필터링</strong> → <strong>[3단계] Dynamic Sliding Window(&plusmn;20%, <code>stride=3, winStep=5</code>) + Levenshtein DP 편집 거리 기반 정규화 유사도(<code>1 - distance / maxLen ≥ 0.85</code>)</strong> 탐색을 순차 수행하여, 원문의 정확한 시작·종료 오프셋(<code>start, end</code>)을 복원하고 형광펜 하이라이트를 정밀 바인딩합니다.
-            </p>
+        <div class="grid grid-cols-12 gap-3 items-center">
+          <div class="col-span-7 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <img
+              src="./assets/poster_fresh/09_supabase_schema_clean.png"
+              alt="Supabase 실제 테이블 스키마 및 RLS 7/7 적용 캡처"
+              class="w-full h-[155px] object-contain rounded bg-white"
+            />
           </div>
-          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-            <strong class="text-slate-900 block mb-0.5">② 브라우저 로컬 7종 PII 비식별화 및 오탐 방지 필터 (<code>piiAnonymizer.js</code>)</strong>
-            <p class="leading-relaxed">
-              AI 서버 전송 전 클라이언트 단에서 <strong>성명(호칭·괄호 변형 포함), 이메일, 전화번호, 주민번호, 생년월일, 출신학교, 거주지역</strong>을 정규식으로 마스킹합니다. 특히 학교명 패턴에는 네거티브 룩어헤드(<code>(?!(?:사내|시민|노인|여성|어린이)대학)</code>)를 적용해 직무 관련 일반 명사가 잘못 마스킹되는 오탐을 차단했습니다.
-            </p>
-          </div>
-          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-            <strong class="text-slate-900 block mb-0.5">③ 지원자 간 표절·자기복제 유사도 검증 엔진 (<code>plagiarismEngine.js</code>)</strong>
-            <p class="leading-relaxed">
-              다수 지원자의 자기소개서 문장 토큰을 상호 비교하여 챗GPT 템플릿 복제 및 타 지원자 문장 도용 의심 구간을 자동 탐지하고, 리스크 배지로 심사관에게 경고합니다.
-            </p>
+          <div class="col-span-5 text-[10.5px] text-slate-700 space-y-1.5 leading-relaxed">
+            <div class="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-200">
+              <strong class="text-emerald-900 block">7개 핵심 테이블 RLS 정책 전수 활성화</strong>
+              <p class="mt-0.5 text-[10px]"><code>tenants</code>, <code>applicants</code>, <code>evaluations</code>, <code>share_links</code>, <code>interview_notes</code>, <code>audit_logs</code>, <code>credit_ledger</code> 전부 <code>tenant_id</code> 기반 격리 정책 적용.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 block">이중 PII 차단 + 자동 파기 함수</strong>
+              <p class="mt-0.5 text-[10px]">DB에는 익명화 원문(<code>pii_masked_text</code>)만 저장하며, 보존 기간(30/90/180일) 만료 시 <code>purge_expired_applicants()</code>로 영구 파기합니다.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="page-footer">
+      <span>제2장. 시스템 아키텍처, 핵심 알고리즘 및 DB 보안 설계</span>
+      <span>3 / 8</span>
+    </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 4: 제3장 구현 결과 및 실현 가능성
+       PAGE 4: 제3장 v2.0 구현 결과 및 71초 YouTube 시연 영상 안내
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
-    <div class="space-y-5">
+  <div class="report-page">
+    <div class="space-y-3.5">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제3장. 구현 결과 및 실현 가능성</h2>
-        <span class="badge-score">심사기준 3. 실현 가능성</span>
+        <h2 class="text-lg font-black text-slate-900">제3장. v2.0 구현 결과 및 71초 시연 영상 구성</h2>
+        <span class="badge-score">Cloud Run 라이브 v2.0 · YouTube 시연</span>
       </div>
 
-      <!-- 3.1 실서비스 화면 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          3.1 Cloud Run 상용 배포 서비스 6단계 사용자 여정 (End-to-End)
+      <!-- 3.1 최신 Cloud Run v2.0 6대 핵심 구현 화면 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          3.1 Cloud Run 상용 배포(v2.0) 6대 핵심 구현 화면
         </h3>
-        <p class="text-xs text-slate-600">
-          현재 GCP Cloud Run 라이브 서비스(<a href="https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/" class="text-blue-600 font-mono underline">https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/</a>)에서 구동되는 실제 워크플로우 화면입니다.
-        </p>
-
-        <div class="grid grid-cols-3 gap-2.5 pt-1">
-          <div class="p-2 bg-slate-50 rounded border border-slate-200 space-y-1">
-            <span class="font-bold text-[11px] text-blue-700 block">Step 1. 지원자 목록 &amp; ⌘K</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/01_live_applicant_list.png" class="w-full h-full object-cover object-top" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <span class="font-bold text-[10px] text-amber-800 block">① 비정형(카톡 ID) 1줄 클릭 가림</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/pii_1line_check_live.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">테넌트별 지원자 카드 및 단축키 탐색</p>
+            <p class="text-[9px] text-slate-500">6종 자동 가림 + 예외 1줄만 3초 확인·차단</p>
           </div>
-          <div class="p-2 bg-slate-50 rounded border border-slate-200 space-y-1">
-            <span class="font-bold text-[11px] text-indigo-700 block">Step 2. 7종 PII 마스킹</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/04_live_pii_masking.png" class="w-full h-full object-cover object-top" />
+          <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <span class="font-bold text-[10px] text-blue-800 block">② [성명 익명화] 3색 원문 형광펜</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/pii_3color_expanded_live.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">업로드 즉시 성명·연락처 로컬 가명화</p>
+            <p class="text-[9px] text-slate-500">초록(강점)·주황(보강)·빨강(모순) 1:1 대조</p>
           </div>
-          <div class="p-2 bg-yellow-50/50 rounded border border-yellow-200 space-y-1">
-            <span class="font-bold text-[11px] text-amber-800 block">Step 3. 1:1 형광펜 팩트체크</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/06_live_evaluation_result.png" class="w-full h-full object-cover object-top" />
+          <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <span class="font-bold text-[10px] text-purple-800 block">③ 수치 모순 팩트체크 압박 질문</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/06_keyword_questions_current.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">Fuzzy 매칭 기반 원문 근거 바인딩</p>
+            <p class="text-[9px] text-slate-500">60건≠56건 모순 겨냥 질문 + 체크리스트</p>
           </div>
-          <div class="p-2 bg-slate-50 rounded border border-slate-200 space-y-1">
-            <span class="font-bold text-[11px] text-purple-700 block">Step 4. HITL 인간 점수 보정</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/07_live_hitl_modal.png" class="w-full h-full object-cover object-top" />
+          <div class="p-1.5 bg-rose-50/40 rounded-lg border border-rose-200 space-y-1">
+            <span class="font-bold text-[10px] text-rose-800 block">④ 서류 69점 vs 면접 48점 편차 경고</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/09_two_track_panel_current.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">평가관 직접 점수 재조정 및 최종 결재</p>
+            <p class="text-[9px] text-slate-500">21점 편차 감지 시 빨간 경고 자동 점등</p>
           </div>
-          <div class="p-2 bg-slate-50 rounded border border-slate-200 space-y-1">
-            <span class="font-bold text-[11px] text-emerald-700 block">Step 5. 1-Click 면접관 보안 공유</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/08_live_share_modal.png" class="w-full h-full object-cover object-top" />
+          <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <span class="font-bold text-[10px] text-indigo-800 block">⑤ 5명 순위·컷오프 &amp; 표절 매트릭스</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/10_comparison_current.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">암호화 Share 링크로 면접관 즉시 공유</p>
+            <p class="text-[9px] text-slate-500">가중치 시뮬레이션 + 50% 복붙 표절 탐지</p>
           </div>
-          <div class="p-2 bg-blue-50/50 rounded border border-blue-200 space-y-1">
-            <span class="font-bold text-[11px] text-blue-900 block">Step 6. 4대 에이전트 교차 검증</span>
-            <div class="aspect-video bg-slate-200 rounded overflow-hidden">
-              <img src="./assets/live/05_live_evaluating_progress.png" class="w-full h-full object-cover object-top" />
+          <div class="p-1.5 bg-emerald-50/40 rounded-lg border border-emerald-200 space-y-1">
+            <span class="font-bold text-[10px] text-emerald-800 block">⑥ 면접관 공유 링크 &amp; 회사별 격리</span>
+            <div class="aspect-video bg-white rounded overflow-hidden border border-slate-200">
+              <img src="./assets/current_ir/08_share_modal_current.png" class="w-full h-full object-cover object-top" />
             </div>
-            <p class="text-[9.5px] text-slate-500">4대 에이전트 순차·병렬 오케스트레이션</p>
+            <p class="text-[9px] text-slate-500">24h/72h/7일 만료 공유 + RLS 테넌트 전환</p>
           </div>
         </div>
       </div>
 
-      <!-- 3.2 정량적 개선 효과 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          3.2 정량적 실측 성능 및 업무 효율 개선 효과
-        </h3>
-        <table class="border border-slate-200 text-xs">
+      <!-- 3.2 YouTube 시연 영상 구간별 타임스탬프 가이드 -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+            3.2 제출 시연 영상(71초) 구간별 상세 안내
+          </h3>
+          <a href="https://www.youtube.com/watch?v=Hh7NHh3hfzE" class="text-[10.5px] font-mono font-bold text-rose-700 underline">
+            ▶ https://www.youtube.com/watch?v=Hh7NHh3hfzE
+          </a>
+        </div>
+        <table>
           <thead>
             <tr>
-              <th>핵심 평가지표</th>
-              <th>도입 전 (수작업/기존 도구)</th>
-              <th class="bg-blue-50 text-blue-900">Check-Mate 도입 후</th>
-              <th>개선 효과</th>
+              <th class="w-[14%]">구간</th>
+              <th class="w-[28%]">시연 장면</th>
+              <th class="w-[58%]">영상에서 확인 가능한 실제 동작 (Cloud Run + Supabase 실DB)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="font-bold">서류 1건 검토 시간</td>
-              <td>15분 ~ 20분</td>
-              <td class="font-bold text-blue-700">1.5분 이내</td>
-              <td class="font-bold text-emerald-600">90% 시간 단축</td>
+              <td class="font-mono font-bold text-slate-700">0:00 ~ 0:18</td>
+              <td class="font-bold">라이브 DB 연동 &amp; PII 이중 차단</td>
+              <td>Cloud Run 접속 즉시 Supabase 5명 지원자 로드 → 파일 업로드 시 6종 자동 가림 + 카톡 ID 1줄 카드 클릭 가림(오탐 0%).</td>
             </tr>
             <tr>
-              <td class="font-bold">근거 문장 및 리스크 탐색</td>
-              <td>수작업 정독 및 메모 (3~5분 소요)</td>
-              <td class="font-bold text-blue-700">Fuzzy 매칭 자동 하이라이트</td>
-              <td class="font-bold text-emerald-600">즉각적 시각 검증</td>
+              <td class="font-mono font-bold text-slate-700">0:18 ~ 0:36</td>
+              <td class="font-bold">3색 형광펜 &amp; 수치 모순 적발</td>
+              <td><code>김지우(86점)</code> HITL 검토·<code>[성명 익명화]</code> 3색 형광펜 대조 → <code>이준호(73점)</code> 연간 60건≠분기합 56건 모순 적발 및 압박 질문.</td>
             </tr>
             <tr>
-              <td class="font-bold">면접 질문 도출 및 공유</td>
-              <td>인쇄 및 수기 취합 (30분 이상)</td>
-              <td class="font-bold text-blue-700">원클릭 공유 링크 &amp; CSV 내보내기</td>
-              <td class="font-bold text-emerald-600">협업 지연 제거</td>
+              <td class="font-mono font-bold text-slate-700">0:36 ~ 0:49</td>
+              <td class="font-bold">21점 편차 경고 &amp; 표절 매트릭스</td>
+              <td><code>정민수</code> 서류 69점 vs 면접 48점(21점 편차 빨간 경고) → 5명 가중치·컷오프 시뮬레이션 및 <code>정민수↔최현우 50%</code> 복붙 표절 탐지.</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold text-slate-700">0:49 ~ 1:01</td>
+              <td class="font-bold">공유 링크 &amp; RLS 테넌트 격리</td>
+              <td>면접관 실시간 공유 링크 즉시 발급 → 회사 전환(<code>토스페이먼츠 5명 → 당근 2명</code>)으로 타사 데이터 완전 격리 실증.</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold text-slate-700">1:01 ~ 1:11</td>
+              <td class="font-bold">자동 파기·감사로그 &amp; 요금제</td>
+              <td>채용절차법 30·90·180일 자동 파기 설정, 감사 로그 CSV, 토스페이먼츠 연동 3종 요금제 결제 모달.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <div class="page-footer">
+      <span>제3장. v2.0 구현 결과 및 71초 시연 영상 구성</span>
+      <span>4 / 8</span>
+    </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 5: 제4장 시장성, 수익모델 및 수행 내역
+       PAGE 5: 제4장 SW공학 품질 검증 및 실배포 트러블슈팅 (소프트웨어학과 핵심!)
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
-    <div class="space-y-6">
+  <div class="report-page">
+    <div class="space-y-4">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제4장. 시장성, 수익모델 및 프로젝트 수행 내역</h2>
-        <span class="badge-score">심사기준 2. 시장성 &amp; 수행 역량</span>
+        <h2 class="text-lg font-black text-slate-900">제4장. SW공학 품질 검증 및 실배포 트러블슈팅</h2>
+        <span class="badge-score">236/236 테스트 · 실배포 문제 해결</span>
       </div>
 
-      <!-- 4.1 목표 시장 및 비즈니스 모델 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 4.1 정량적 테스트 및 실측 검증표 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          4.1 목표 시장 및 B2B SaaS 수익모델
+          4.1 자동화 테스트 및 프로덕션 실측 검증 결과
         </h3>
-        <p class="text-xs text-slate-700 leading-relaxed">
-          국내 10~50인 초기 IT 스타트업 및 중소 소프트웨어 기업을 초기 목표 고객으로 설정했습니다.
-          이들 기업은 연간 수백만 원에 달하는 대기업용 HR 솔루션(기존 ATS)을 도입할 예산이 부족하고, 전담 인사팀이 없어 실무진의 채용 피로도가 가장 극심합니다.
-        </p>
-        <div class="grid grid-cols-3 gap-3 text-xs">
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <strong class="text-slate-900 block mb-1">Starter (월 99,000원)</strong>
-            <span class="text-[11px] text-slate-600">월 50건 검토 크레딧, 1:1 형광펜 및 PII 블라인드 기본 제공. 초기 10인 팀 타깃.</span>
-          </div>
-          <div class="p-3 bg-blue-50/50 rounded-lg border border-blue-200">
-            <strong class="text-blue-900 block mb-1">Pro (월 290,000원) - 메인</strong>
-            <span class="text-[11px] text-blue-800">월 200건 크레딧, 면접관 보안 공유 링크, 타깃 압박 면접 질문 키트, HITL 점수 보정.</span>
-          </div>
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <strong class="text-slate-900 block mb-1">Enterprise (별도 협의)</strong>
-            <span class="text-[11px] text-slate-600">무제한 평가, 기업 전용 테넌트 완전 격리, 기존 그룹웨어/사내 ATS 연동 지원.</span>
-          </div>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="w-[24%]">검증 항목</th>
+              <th class="w-[34%]">검증 방법 및 대상</th>
+              <th class="w-[20%] bg-emerald-50 text-emerald-950">실측 결과</th>
+              <th class="w-[22%]">비고 / 근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold">단위 · 통합 자동 테스트</td>
+              <td>Vitest 전체 스위트 (PII, 매칭, 표절, 게이트웨이, RLS, UI)</td>
+              <td class="font-black text-emerald-700">236 / 236 (100%)</td>
+              <td>44개 테스트 파일 전수 통과</td>
+            </tr>
+            <tr>
+              <td class="font-bold">원문 형광펜 매칭 정확도</td>
+              <td>5대 유형 자소서(성과·수치모순·역할모호·과장·AI대필) 28문장</td>
+              <td class="font-black text-blue-700">28 / 28 (100%)</td>
+              <td>거짓 인용(환각) 0건 검증</td>
+            </tr>
+            <tr>
+              <td class="font-bold">개인정보 이중 차단율</td>
+              <td>6종 자동 가림 + 1줄 비정형 추가 가림 + 직무 용어 오탐 테스트</td>
+              <td class="font-black text-indigo-700">자동 94.4% · 오탐 0%</td>
+              <td>네거티브 룩어헤드 적용</td>
+            </tr>
+            <tr>
+              <td class="font-bold">실제 한글 PDF 추출</td>
+              <td>Cloud Run 라이브 환경에서 실제 6페이지 한글 지원서 PDF 업로드</td>
+              <td class="font-black text-emerald-700">7,203자 · 오류 0건</td>
+              <td>지원자 성명 자동 인식 포함</td>
+            </tr>
+            <tr>
+              <td class="font-bold">멀티테넌트 데이터 격리</td>
+              <td>Supabase PostgreSQL 실DB (토스페이먼츠 5명 vs 당근 2명 전환)</td>
+              <td class="font-black text-blue-700">타사 노출 0건</td>
+              <td>RLS 정책 7/7 테이블 적용</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- 4.2 단위 경제학 및 영업이익률 -->
+      <!-- 4.2 실배포 프로덕션 트러블슈팅 3건 -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-          4.2 단위 경제학 (Unit Economics) 및 수익성
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+          4.2 프로덕션 배포 중 발생한 핵심 장애 및 트러블슈팅 기록
         </h3>
-        <div class="p-3.5 bg-emerald-50 rounded-lg border border-emerald-200 text-xs text-slate-800 space-y-1.5">
-          <div class="flex items-center justify-between font-bold">
-            <span class="text-emerald-900">건당 AI 서빙 원가: 4.0원 (프롬프트 캐싱 최적화)</span>
-            <span class="text-blue-700">B2B 건당 책정 과금액: 300원</span>
-            <span class="text-purple-700 font-extrabold text-sm">영업 마진율: 98.7%</span>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[10.5px]">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">Case 1. Cloud Run 프로덕션 환경에서 PDF 업로드 시 파싱 실패 장애 (PR #169)</strong>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[9.5px] font-bold">해결 완료 · 실배포 검증</span>
           </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">
-            프롬프트 캐싱 및 토큰 최소화 파이프라인 설계를 통해 서빙 비용을 건당 4원 수준으로 억제했습니다.
-            기업에 건당 300원의 합리적인 가격으로 공급하더라도 98.7%의 높은 매출 총이익률을 달성하여 지속 가능한 B2B SaaS 비즈니스 모델을 증명했습니다.
+          <p class="text-slate-700 leading-relaxed">
+            <strong>• 현상 및 원인</strong>: 로컬 Vite 개발 서버에서는 정상 동작하던 <code>pdfjs-dist</code>가 Cloud Run(<code>nginx:alpine</code>) 배포 후 <em>“글자를 읽을 수 없는 PDF”</em> 오류 발생. 원인 추적 결과 <code>nginx:alpine</code> 기본 MIME 테이블에 <code>.mjs</code>가 누락되어 <code>pdf.worker.min.mjs</code>가 <code>application/octet-stream</code>으로 서빙되면서 브라우저 모듈 워커 로드가 차단됨.<br />
+            <strong>• 해결 및 검증</strong>: <code>nginx.conf</code>에 <code>.mjs → application/javascript</code> MIME 규칙을 명시하고, 빌드 스크립트(<code>scripts/copyPdfAssets.js</code>)에서 워커 파일을 <code>public/pdfjs/pdf.worker.min.js</code>로 번들링하도록 수정. 배포 후 실제 6페이지 한글 PDF(7,203자) 0오류 추출 확인.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[10.5px]">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">Case 2. 신규 브라우저 최초 접속 시 Supabase 지원자 목록 미갱신 결함 (PR #174)</strong>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[9.5px] font-bold">해결 완료 · 실배포 검증</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>• 현상 및 원인</strong>: <code>localStorage</code>가 비어 있는 새 브라우저로 접속 시 Supabase에서 5명 데이터를 비동기로 받아 캐시에 저장했으나, React 컨텍스트 상태 버전이 증가하지 않아 새로고침 전까지 빈 목록이 노출됨.<br />
+            <strong>• 해결 및 검증</strong>: <code>TenantContext.jsx</code>의 <code>fetchTenantApplicantsFromSupabase</code> 완료 시점에 <code>setApplicantsVersion(v =&gt; v + 1)</code> 트리거를 추가하고, <code>supabaseClient.js</code>에서 <code>pii_masked_text</code>·HITL 검토 상태·면접 트랙까지 완전 복원. 신규 브라우저 E2E 테스트에서 최초 접속 5명 즉시 렌더링 및 콘솔 오류 0건 검증.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[10.5px]">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">Case 3. 대량 일괄 평가 시 브라우저 순차 호출 끊김 및 크레딧 경합 문제</strong>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[9.5px] font-bold">해결 완료 · 큐 전환</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>• 현상 및 원인</strong>: 지원서 수십~150건을 브라우저에서 순차 API 호출하면 탭 이탈·네트워크 단절 시 평가가 중단되고 중복 차감 위험 존재.<br />
+            <strong>• 해결 및 검증</strong>: Express 백엔드에 <strong>4-워커 비동기 잡 큐</strong>와 PostgreSQL 원자적 크레딧 차감 로직을 도입하고 상태 폴링으로 전환하여 150명 일괄 처리 안정성 확보.
           </p>
         </div>
       </div>
+    </div>
 
-      <!-- 4.3 수행자 및 주요 구현 내역 -->
-      <div class="space-y-2 pt-1">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-          4.3 수행자 역할 및 풀스택 구현 내역
+    <div class="page-footer">
+      <span>제4장. SW공학 품질 검증 및 실배포 트러블슈팅</span>
+      <span>5 / 8</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PAGE 6: 제5장 경제성(ROI), 상용 요금제 및 풀스택 수행 내역
+       ========================================================================= -->
+  <div class="report-page">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
+        <h2 class="text-lg font-black text-slate-900">제5장. 경제성(ROI), 상용 요금제 및 프로젝트 수행 내역</h2>
+        <span class="badge-score">비용 산출 근거 · 상용 요금제 3종</span>
+      </div>
+
+      <!-- 5.1 실제 라이브 사이트 3종 요금제 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          5.1 상용 B2B SaaS 요금제 3종 (토스페이먼츠 결제 연동 구현 완료)
         </h3>
-        <table class="border border-slate-200 text-xs">
+        <div class="grid grid-cols-3 gap-2.5 text-[10.5px]">
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+            <span class="text-[9.5px] font-bold text-slate-500">중소기업 추천</span>
+            <div class="text-sm font-black text-slate-900">스타터 · 월 99,000원</div>
+            <p class="text-slate-600 leading-snug">• 월 150명 AI 4-Agent 교차 검증<br />• 개인정보 자동 가림 + 3색 원문 매칭<br />• 맞춤 압박 질문 · 서류/면접 편차 경고</p>
+          </div>
+          <div class="p-3 rounded-xl border-2 border-blue-400 bg-blue-50/50 space-y-1">
+            <span class="text-[9.5px] font-bold text-blue-700">성장 기업 메인</span>
+            <div class="text-sm font-black text-blue-950">프로 · 월 290,000원</div>
+            <p class="text-blue-900 leading-snug">• 월 500명 대규모 공채 교차 검증<br />• 지원자 간 복붙 표절 매트릭스 무제한<br />• 수습·인턴 성과 추적 + 면접관 공유 무제한</p>
+          </div>
+          <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1">
+            <span class="text-[9.5px] font-bold text-emerald-700">채용 비수기 이탈 방지</span>
+            <div class="text-sm font-black text-emerald-950">비수기 이용권 · 39,000원</div>
+            <p class="text-emerald-900 leading-snug">• 50건 1회 충전 (유효기간 6개월)<br />• 매달 결제 부담 없이 수시 채용 대응<br />• 스타터의 모든 AI 검증 기능 동일 포함</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.2 비용 산출 근거 및 ROI -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          5.2 고객 ROI 및 운영 원가 측정 근거
+        </h3>
+        <table>
           <thead>
             <tr>
-              <th class="w-1/5">성명 / 학번</th>
-              <th class="w-1/4">담당 역할</th>
-              <th class="w-1/2">주요 구현 및 추진 업무</th>
+              <th class="w-[22%]">비용 항목</th>
+              <th class="w-[22%]">산출 수치</th>
+              <th class="w-[56%]">측정 및 산출 공식 (실측 토큰 로그 · 공식 클라우드 요금표 기준)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="font-bold">장천명<br /><span class="text-[10px] text-slate-500">32203919</span></td>
-              <td>AI 파이프라인, 프론트엔드,<br />백엔드 게이트웨이 &amp; 클라우드 총괄</td>
-              <td>
-                • Claude 기반 4대 멀티에이전트 적대적 교차 감사 파이프라인 설계<br />
-                • Levenshtein Fuzzy 매칭, 7종 PII 로컬 마스킹, 표절 유사도 엔진 구현<br />
-                • React 18 B2B SaaS 프론트엔드, Express 5 BFF 게이트웨이, Supabase 연동<br />
-                • GCP Cloud Run 컨테이너 배포 및 Cloud Build CI/CD 파이프라인 구축
-              </td>
+              <td class="font-bold">기존 수작업 비용</td>
+              <td class="font-bold text-slate-800">회당 90만 원</td>
+              <td>지원자 150명 × 1건 검토 12분 = 30시간 × 실무자 시급 3만 원(연봉 약 6천만 원 환산)</td>
+            </tr>
+            <tr>
+              <td class="font-bold">도입 후 총비용</td>
+              <td class="font-black text-blue-700">약 16만 원 (82%↓)</td>
+              <td>최종 핵심 후보 검토 2시간(6만 원) + Starter 월 구독(9.9만 원) = 15.9만 원 (<strong>회당 74만 원 절감</strong>)</td>
+            </tr>
+            <tr>
+              <td class="font-bold">AI 분석 변동비</td>
+              <td class="font-black text-emerald-700">150명당 1,050원</td>
+              <td>4-Agent 입출력 토큰 실측(건당 약 7원) + 3번 채점 AI 원문 제외 압축 전달 + DB 캐싱으로 재조회 비용 0원</td>
+            </tr>
+            <tr>
+              <td class="font-bold">서버 고정비 &amp; BEP</td>
+              <td class="font-black text-indigo-700">월 5만↓ · 1곳 흑자</td>
+              <td>GCP Cloud Run(Scale-to-Zero) + Supabase 초기 플랜 기준 월 5만 원 미만 → 인프라·원가 기준 유료 1곳부터 흑자</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5.3 수행자 풀스택 구현 및 PR 175건 이력 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+          5.3 수행자 풀스택 개발 내역 및 GitHub 마일스톤 (PR #1 ~ #175)
+        </h3>
+        <table>
+          <thead>
+            <tr>
+              <th class="w-[18%]">단계 / 기간</th>
+              <th class="w-[26%]">주요 마일스톤</th>
+              <th class="w-[56%]">실제 구현 및 GitHub 커밋·배포 산출물</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold">Phase 1<br /><span class="text-[9.5px] text-slate-500">2026.03~09</span></td>
+              <td>원천 AI 파이프라인 검증<br />(KT AIVLE 우수상)</td>
+              <td>4-Agent 적대적 교차 검증 프로토타입, 1:1 근거 바인딩 원천 알고리즘 설계 및 KT×고용노동부 AIVLE School Big Project 우수상 수상.</td>
+            </tr>
+            <tr>
+              <td class="font-bold">Phase 2<br /><span class="text-[9.5px] text-slate-500">2026.09~11</span></td>
+              <td>B2B SaaS 아키텍처 전환 &amp; 클라우드 실배포</td>
+              <td>Express 5 BFF 게이트웨이, Supabase RLS 7/7 스키마, GCP Cloud Run CI/CD 배포, 4-워커 비동기 큐, 토스페이먼츠 3종 요금제·자동 파기·감사 로그 구현.</td>
+            </tr>
+            <tr>
+              <td class="font-bold">Phase 3<br /><span class="text-[9.5px] text-slate-500">2026.11~12</span></td>
+              <td>v2.0 안정화, 실증 및<br />경진대회 시연 완성</td>
+              <td>Vitest 44스위트 236테스트 100% 달성, PDF 워커 장애 해결(PR #169), Supabase 초기 하이드레이션 수정(PR #174), 71초 시연영상(PR #175) 및 (주)성운이엔지 실무 테스트 착수.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <div class="page-footer">
+      <span>제5장. 경제성(ROI), 상용 요금제 및 프로젝트 수행 내역</span>
+      <span>6 / 8</span>
+    </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 6: 제5장 실제 사용자 필드 검증 (인터뷰 및 설문조사)
+       PAGE 7: 제6장 현장 실증 및 사용자 검증 (성운이엔지 · DCC · KT · 아이보테크)
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between">
-    <div class="space-y-4">
+  <div class="report-page">
+    <div class="space-y-3.5">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제5장. 실제 사용자 필드 검증 (인터뷰 및 설문조사)</h2>
-        <span class="badge-score">현업·동아리 실사용 검증</span>
+        <h2 class="text-lg font-black text-slate-900">제6장. 현장 실증 및 사용자 검증 결과</h2>
+        <span class="badge-score">성운이엔지 · DCC · KT · 아이보테크</span>
       </div>
 
-      <p class="text-xs text-slate-700 leading-relaxed">
-        Check-Mate의 실무 효용성을 검증하기 위해 <strong>교내 IT 동아리(DCC) 서류 심사</strong>, <strong>KT AIVLE School 현직자 멘토·실무진 인터뷰</strong>, 그리고 <strong>주식회사 아이보테크 실무 파일럿 테스트</strong>를 진행하고 사용자 설문과 정성 피드백을 수집했습니다.
+      <p class="text-[11px] text-slate-700 leading-relaxed">
+        단순 실험실 데모에 그치지 않고 실제 채용·선발 현장의 피드백을 반영하기 위해 <strong>(주)성운이엔지 v2.0 실무 테스트</strong>, <strong>교내 IT 동아리(DCC) 신입 부원 선발 실사용</strong>, <strong>KT AIVLE School 현직자 자문</strong>, <strong>(주)아이보테크 대표 인터뷰</strong>를 통해 실효성을 검증했습니다.
       </p>
 
-      <!-- 5.1 파일럿 사용자 설문조사 결과 -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 6.1 파일럿 사용성 설문조사 -->
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          5.1 파일럿 사용성 설문조사 결과 (5점 척도 만족도 평가)
+          6.1 파일럿 사용자 만족도 설문 결과 (5점 척도)
         </h3>
-        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-[11px]">
-          <div class="space-y-1">
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-[10.5px]">
+          <div class="space-y-0.5">
             <div class="flex justify-between font-semibold">
-              <span>① 원문 1:1 형광펜 근거 매핑을 통한 평가 신뢰도</span>
-              <span class="text-blue-700 font-mono">4.8 / 5.0 (96%)</span>
+              <span>① 브라우저 이중 개인정보 가림(6종 자동 + 1줄 예외)의 보안 안심도</span>
+              <span class="text-indigo-700 font-mono font-bold">4.9 / 5.0 (98%)</span>
             </div>
-            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-              <div class="bg-blue-600 h-full rounded-full" style="width: 96%;"></div>
-            </div>
-          </div>
-          <div class="space-y-1">
-            <div class="flex justify-between font-semibold">
-              <span>② 서류 검토 및 면접 질문 준비 시간 단축 체감도</span>
-              <span class="text-emerald-700 font-mono">4.7 / 5.0 (94%)</span>
-            </div>
-            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-              <div class="bg-emerald-600 h-full rounded-full" style="width: 94%;"></div>
-            </div>
-          </div>
-          <div class="space-y-1">
-            <div class="flex justify-between font-semibold">
-              <span>③ 브라우저 단 7종 PII 마스킹의 블라인드 보안 안심도</span>
-              <span class="text-indigo-700 font-mono">4.9 / 5.0 (98%)</span>
-            </div>
-            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
               <div class="bg-indigo-600 h-full rounded-full" style="width: 98%;"></div>
             </div>
           </div>
-          <div class="space-y-1">
+          <div class="space-y-0.5">
             <div class="flex justify-between font-semibold">
-              <span>④ 과장 의심 문장 기반 압박 면접 질문의 실전 활용성</span>
-              <span class="text-purple-700 font-mono">4.6 / 5.0 (92%)</span>
+              <span>② 원문 3색 형광펜 1:1 근거 매핑을 통한 AI 평가 신뢰도</span>
+              <span class="text-blue-700 font-mono font-bold">4.8 / 5.0 (96%)</span>
             </div>
-            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div class="bg-blue-600 h-full rounded-full" style="width: 96%;"></div>
+            </div>
+          </div>
+          <div class="space-y-0.5">
+            <div class="flex justify-between font-semibold">
+              <span>③ 서류 검토 및 면접 질문 준비 시간 단축 체감도</span>
+              <span class="text-emerald-700 font-mono font-bold">4.7 / 5.0 (94%)</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div class="bg-emerald-600 h-full rounded-full" style="width: 94%;"></div>
+            </div>
+          </div>
+          <div class="space-y-0.5">
+            <div class="flex justify-between font-semibold">
+              <span>④ 수치 모순·과장 문장 겨냥 압박 면접 질문의 실전 활용성</span>
+              <span class="text-purple-700 font-mono font-bold">4.6 / 5.0 (92%)</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
               <div class="bg-purple-600 h-full rounded-full" style="width: 92%;"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 5.2 실제 사용자 인터뷰 및 사용 후기 -->
-      <div class="space-y-2.5">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+      <!-- 6.2 기관별 실증 및 심층 피드백 -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          5.2 기관별 실제 사용자 심층 인터뷰 및 사용 후기
+          6.2 기업 · 동아리 · 현직자 실증 및 피드백 반영 결과
         </h3>
 
-        <!-- 1. DCC 이근태 회장 -->
-        <div class="p-3 bg-blue-50/50 rounded-xl border border-blue-200 space-y-1">
+        <div class="p-2.5 bg-indigo-50/60 rounded-xl border border-indigo-200 space-y-0.5">
           <div class="flex items-center justify-between">
-            <strong class="text-xs text-blue-950">1) 교내 IT 동아리 DCC — 이근태 회장 (신입 부원 서류 심사 실사용)</strong>
-            <span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded">동아리 채용 검증</span>
+            <strong class="text-[11px] text-indigo-950">1) (주)성운이엔지 — v2.0 실무 테스트 진행 중 (중소기업 현장 검증)</strong>
+            <span class="px-2 py-0.5 bg-indigo-100 text-indigo-800 text-[9.5px] font-bold rounded">현장 실증 진행</span>
           </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed">
-            "매 학기 수십 명의 지원서를 운영진이 나눠서 읽다 보면 후반부 지원자일수록 집중력이 떨어져 평가 기준이 흔들리는 문제가 있었습니다. Check-Mate를 실제 동아리 서류 심사에 적용해 보니, 5대 역량 기준표와 함께 자기소개서 원문의 어느 문장이 긍정 요소이고 어느 부분이 추가 확인이 필요한지 형광펜으로 바로 표시해 주어 <strong>운영진 간 의견 조율과 면접 질문 구성 시간을 절반 이하로 줄일 수 있었습니다.</strong>"
+          <p class="text-[10.5px] text-slate-700 leading-relaxed">
+            실제 채용 현장에서 접수되는 한글(HWPX)·PDF·ZIP 다중 파일 업로드 요구사항을 반영해 v2.0으로 고도화했으며, 현재 실제 채용 워크플로우 기반 실무 테스트를 진행하며 예외 양식 및 운영 편의성 데이터를 수집 중입니다.
           </p>
         </div>
 
-        <!-- 2. KT AIVLE School 현직자 인터뷰 -->
-        <div class="p-3 bg-amber-50/50 rounded-xl border border-amber-200 space-y-1">
+        <div class="p-2.5 bg-blue-50/50 rounded-xl border border-blue-200 space-y-0.5">
           <div class="flex items-center justify-between">
-            <strong class="text-xs text-amber-950">2) KT AIVLE School 현직자 멘토·실무진 인터뷰 (대기업 AI/HR 관점)</strong>
-            <span class="px-2 py-0.5 bg-amber-100 text-amber-900 text-[10px] font-bold rounded">현직자 자문 및 평가</span>
+            <strong class="text-[11px] text-blue-950">2) 교내 IT 동아리 DCC — 이근태 회장 (신입 부원 서류·면접 실사용)</strong>
+            <span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[9.5px] font-bold rounded">준비 시간 50% 단축</span>
           </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed">
-            "현업에서 AI 서류 평가 도입을 가장 꺼리는 이유는 '왜 이 점수가 나왔는지 설명할 수 없는 블랙박스 문제'와 '지원자 개인정보의 외부 LLM 유출 우려'입니다. Check-Mate는 <strong>Critic Agent를 두어 과장 표현을 교차 검증하고, 브라우저 단에서 PII를 먼저 마스킹한 뒤 분석을 요청하는 구조</strong>여서 실제 기업 보안 가이드라인과 공정 채용 요구사항에 매우 부합하는 실무형 설계입니다."
+          <p class="text-[10.5px] text-slate-700 leading-relaxed">
+            “매 학기 수십 명 지원서를 운영진이 나눠 읽다 보면 기준이 흔들렸는데, 5대 역량 기준표와 원문 3색 형광펜 덕분에 <strong>운영진 간 의견 조율과 면접 질문 구성 시간을 절반 이하(50% 이상)로 단축</strong>할 수 있었습니다.”
           </p>
         </div>
 
-        <!-- 3. 주식회사 아이보테크 최승천 대표 -->
-        <div class="p-3 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-1">
+        <div class="p-2.5 bg-amber-50/50 rounded-xl border border-amber-200 space-y-0.5">
           <div class="flex items-center justify-between">
-            <strong class="text-xs text-emerald-950">3) 주식회사 아이보테크 — 최승천 대표이사 (스타트업 실무 도입 후기)</strong>
-            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[10px] font-bold rounded">B2B 고객사 후기</span>
+            <strong class="text-[11px] text-amber-950">3) KT AIVLE School 현직자 멘토 자문 (대기업 AI/HR 보안 관점)</strong>
+            <span class="px-2 py-0.5 bg-amber-100 text-amber-900 text-[9.5px] font-bold rounded">현직자 기술 검증</span>
           </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed">
-            "전담 HR 인력이 없는 중소·스타트업에서는 대표와 기술 리드가 직접 서류를 보고 면접까지 들어가야 해 채용 시즌마다 업무 부하가 큽니다. Check-Mate를 사용해 보니 지원자의 기술 주장 중 실제로 검증이 필요한 부분을 짚어주고 <strong>그에 맞는 심층 면접 질문까지 바로 제안해 주어, 단순 서류 요약을 넘어 실제 면접장에서 곧바로 쓸 수 있는 실용적인 채용 도구</strong>라는 점이 가장 인상 깊었습니다."
+          <p class="text-[10.5px] text-slate-700 leading-relaxed">
+            “브라우저 단에서 개인정보를 먼저 차단하고 2차 반박 AI가 과장 표현을 교차 검증하는 구조여서, 실제 기업 보안 가이드라인과 설명 가능한 공정 채용 요구사항에 매우 부합하는 실무형 설계입니다.”
+          </p>
+        </div>
+
+        <div class="p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-0.5">
+          <div class="flex items-center justify-between">
+            <strong class="text-[11px] text-emerald-950">4) 주식회사 아이보테크 — 최승천 대표이사 (시범 도입 의향 확보)</strong>
+            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[9.5px] font-bold rounded">시범 도입 의향</span>
+          </div>
+          <p class="text-[10.5px] text-slate-700 leading-relaxed">
+            “전담 HR이 없는 스타트업에서 지원자의 기술 주장 중 검증이 필요한 부분을 짚어주고 <strong>실전 압박 질문까지 바로 제안해 주어 면접장에서 곧바로 쓸 수 있는 실용적인 채용 도구</strong>라는 점이 가장 인상 깊었습니다.”
           </p>
         </div>
       </div>
     </div>
+
+    <div class="page-footer">
+      <span>제6장. 현장 실증 및 사용자 검증 결과</span>
+      <span>7 / 8</span>
+    </div>
   </div>
 
   <!-- =========================================================================
-       PAGE 7: 제6장 [별첨] 대외 수상 실적 및 인증 증빙 (KT AIVLE School 우수상)
+       PAGE 8: 제7장 결론, 한계/향후 계획 및 대외 수상 증빙 (원본 상장)
        ========================================================================= -->
-  <div class="report-page flex flex-col justify-between" style="page-break-after: auto;">
-    <div class="space-y-5">
+  <div class="report-page">
+    <div class="space-y-4">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-        <h2 class="text-xl font-black text-slate-900">제6장. [별첨] 대외 수상 실적 및 프로젝트 확장 성과</h2>
-        <span class="px-2.5 py-1 bg-amber-100 text-amber-900 text-[11px] font-bold rounded border border-amber-300">
-          KT × 고용노동부 우수상 수상 증빙
+        <h2 class="text-lg font-black text-slate-900">제7장. 결론, 한계 및 향후 계획 · 대외 수상 증빙</h2>
+        <span class="px-2.5 py-1 bg-amber-100 text-amber-900 text-[10.5px] font-bold rounded border border-amber-300">
+          KT × 고용노동부 우수상 원본 증빙
         </span>
       </div>
 
-      <div class="p-3.5 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200 text-xs text-amber-950 leading-relaxed">
-        <strong>🏆 대외 수상 요약</strong> : 본 프로젝트의 원천 AI 기술 및 서비스 아키텍처는 <strong>KT × 고용노동부 AIVLE School Big Project</strong>에서 기술적 독창성과 실무 적용 가능성을 인정받아 <strong>우수상(AIVLE PRIZE)</strong>을 수상하였으며, 이후 단국대학교 캡스톤 디자인 과정에서 실서비스 수준으로 고도화되었습니다.
-      </div>
-
-      <div class="grid grid-cols-12 gap-5 items-start pt-1">
-        <!-- 좌측: 상장 이미지 -->
-        <div class="col-span-6 bg-slate-50 p-3 rounded-xl border border-slate-200 shadow-sm text-center">
-          <img
-            src="./assets/aivle_award.png"
-            alt="KT AIVLE School Big Project 우수상 상장"
-            class="w-full h-auto rounded-lg border border-slate-300 shadow-md mx-auto"
-          />
-          <p class="text-[10px] text-slate-500 font-mono mt-2">
-            [증빙] KT × 고용노동부 AIVLE School Big Project 우수상 (제 2026-09-AI-BS021 호)
+      <!-- 7.1 결론 및 한계·향후 발전 계획 -->
+      <div class="grid grid-cols-12 gap-3 text-[10.5px]">
+        <div class="col-span-6 p-3 rounded-xl bg-blue-50/50 border border-blue-200 space-y-1">
+          <strong class="text-blue-950 block">7.1 결론 및 종합 성과</strong>
+          <p class="text-slate-700 leading-relaxed">
+            Check-Mate v2.0은 기존 채용 AI의 고질적 문제인 <strong>개인정보 유출·환각·면접 단절·고가 도입비</strong>를 코드 수준에서 해결한 실배포 B2B SaaS입니다.
+            자동 테스트 236/236 통과, 원문 일치 100%, Supabase RLS 7/7 격리 및 토스페이먼츠 3종 요금제 구현을 통해 학부 캡스톤을 넘어 즉시 현장 투입 가능한 소프트웨어 완성도를 입증했습니다.
           </p>
         </div>
+        <div class="col-span-6 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <strong class="text-slate-900 block">7.2 기술적 한계 및 향후 발전 계획</strong>
+          <p class="text-slate-700 leading-relaxed">
+            • <strong>스캔 이미지 PDF 대응</strong>: 현재 텍스트 기반 PDF/DOCX/HWPX를 지원하며, 향후 온디바이스 OCR을 추가해 스캔본 지원서까지 확장 예정.<br />
+            • <strong>현장 피드백 고도화</strong>: 진행 중인 (주)성운이엔지 실무 테스트 결과를 반영해 제조·영업 등 비IT 직군 루브릭을 확대하고, 합불 메일·지원자 포털·수습 관리 모듈을 정식 상용화할 계획입니다.
+          </p>
+        </div>
+      </div>
 
-        <!-- 우측: 수상 상세 정보 및 고도화 내용 -->
-        <div class="col-span-6 space-y-4">
-          <div class="space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-              6.1 공식 수상 상세 내역
-            </h3>
-            <table class="border border-slate-200 text-[11px]">
+      <!-- 7.3 대외 수상 원본 상장 증빙 -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          7.3 [별첨] 대외 수상 실적 증빙 — KT × 고용노동부 AIVLE School Big Project 우수상
+        </h3>
+        <div class="grid grid-cols-12 gap-4 items-start">
+          <div class="col-span-5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center">
+            <img
+              src="./assets/current_ir/kt_aivle_award_certificate.jpg"
+              alt="KT AIVLE School Big Project 우수상 상장 원본"
+              class="w-full max-h-[305px] object-contain rounded border border-slate-300 mx-auto bg-white"
+            />
+            <p class="text-[9.5px] text-slate-500 font-mono mt-1.5">
+              [원본 증빙] 제 2026-09-AI-BS021 호 (2026.09.03)
+            </p>
+          </div>
+          <div class="col-span-7 space-y-2.5">
+            <table>
               <tbody>
                 <tr>
-                  <th class="w-1/3">수상명</th>
-                  <td class="font-bold text-amber-900">AIVLE School Big Project 우수상</td>
+                  <th class="w-[32%]">수상명</th>
+                  <td class="font-bold text-amber-900">AIVLE School Big Project 우수상 (AIVLE PRIZE)</td>
                 </tr>
                 <tr>
                   <th>주관 / 수여기관</th>
                   <td>KT × 고용노동부</td>
                 </tr>
                 <tr>
-                  <th>상장 번호</th>
-                  <td class="font-mono">제 2026-09-AI-BS021 호</td>
-                </tr>
-                <tr>
-                  <th>수여 일자</th>
-                  <td>2026년 9월 3일 (September 3rd, 2026)</td>
+                  <th>상장 번호 / 수여일</th>
+                  <td class="font-mono">제 2026-09-AI-BS021 호 · 2026년 9월 3일</td>
                 </tr>
                 <tr>
                   <th>수상 트랙 / 조</th>
                   <td>AI개발자 4조 (장천명 외 7인)</td>
                 </tr>
                 <tr>
-                  <th>과제 주제</th>
-                  <td>AI 기술 기반 서비스개발</td>
-                </tr>
-                <tr>
                   <th>수행 기간</th>
-                  <td>2026.03.31 ~ 2026.09.03</td>
+                  <td>2026.03.31 ~ 2026.09.03 (이후 캡스톤 v2.0 단독 고도화)</td>
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-              6.2 수상 의의 및 핵심 평가 포인트
-            </h3>
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-[11px] text-slate-700 space-y-1.5 leading-relaxed">
-              <p>• <strong>설명 가능한 AI(XAI) 채용 평가</strong>: 단순 점수 산출이 아닌 자소서 원문 1:1 근거 하이라이트 매핑과 적대적 교차 검증 구조의 실효성을 입증</p>
-              <p>• <strong>기업 보안·공정성 준수</strong>: 클라이언트 단계 개인식별정보(PII) 자동 비식별화 및 블라인드 채용 위반 탐지 설계로 B2B HR 도입 장벽 해소</p>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-[10.5px] text-amber-950 leading-relaxed">
+              <strong>■ 캡스톤디자인 연계 고도화 의의</strong><br />
+              KT AIVLE School에서 검증받은 원천 AI 아이디어를 본 단국대학교 소프트웨어학과 캡스톤디자인(지도교수: 박용범 교수님)에서 <strong>단독 풀스택 재설계·Cloud Run 실배포·Supabase RLS 7/7·236건 자동 테스트·토스페이먼츠 결제·실제 기업 테스트</strong>까지 상용 제품 수준으로 완주했습니다.
             </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-              6.3 캡스톤 디자인 연계 고도화 성과
-            </h3>
-            <div class="p-3 bg-emerald-50/70 rounded-lg border border-emerald-200 text-[11px] text-emerald-950 space-y-1.5 leading-relaxed">
-              <p>• <strong>클라우드 프로덕션 배포</strong>: GCP Cloud Run(asia-northeast3) 컨테이너 배포 및 Supabase 멀티테넌트 DB·인증 완전 연동</p>
-              <p>• <strong>알고리즘·UX 고도화</strong>: Levenshtein Fuzzy 매칭 정확도 개선, B2B SaaS 랜딩 페이지 리뉴얼 및 실사용자 필드 검증(DCC·아이보테크) 완료</p>
+            <div class="p-2.5 rounded-xl bg-slate-900 text-slate-100 text-[10px] font-mono space-y-1">
+              <div><span class="text-blue-400">GitHub :</span> https://github.com/jcm0314/CapStone-SW-</div>
+              <div><span class="text-rose-400">YouTube:</span> https://www.youtube.com/watch?v=Hh7NHh3hfzE</div>
+              <div><span class="text-emerald-400">Live   :</span> https://hr-evaluator-frontend-pt3ki5ggua-du.a.run.app/</div>
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="page-footer">
+      <span>제7장. 결론, 한계 및 향후 계획 · 대외 수상 증빙</span>
+      <span>8 / 8</span>
+    </div>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    });
-  </script>
 </body>
 </html>
